@@ -147,7 +147,7 @@ test('information pages have canonical URLs and current-page navigation', () => 
   }
 });
 
-test('the privacy page documents storage, URL fragments, traffic counts, and hosting logs', () => {
+test('the privacy page documents storage, URL fragments, and hosting logs', () => {
   const html = readPage('privacy.html');
 
   for (const phrase of [
@@ -157,15 +157,12 @@ test('the privacy page documents storage, URL fragments, traffic counts, and hos
     'localStorage',
     '#apps=',
     'GitHub Pages',
-    'GoatCounter',
-    'installer-copied',
-    'does not store IP addresses',
     'fsamod@proton.me'
   ]) {
     assert.ok(html.includes(phrase), `privacy page mentions ${phrase}`);
   }
 
-  assert.match(html, /no accounts, cookies, ads, or personal tracking/i);
+  assert.match(html, /no accounts, cookies, analytics, ads, or tracking/i);
 });
 
 test('the security page separates OpenWin checks from winget and Store checks', () => {

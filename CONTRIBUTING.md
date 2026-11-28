@@ -29,6 +29,6 @@ Don't add a package that doesn't resolve. Don't claim an app is malware-free or 
 
 ## Pull requests
 
-Keep the change focused, run `npm run check`, and update the tests if behavior changes. Don't commit `dist/` or `node_modules/`. No ad networks, personal tracking scripts, or fake forms. GoatCounter is the only analytics call; keep it that way.
+Keep the change focused, run `npm run check`, and update the tests if behavior changes. Don't commit `dist/` or `node_modules/`. No analytics, ads, tracking scripts, or fake forms.
 
 If you add browser storage or a URL parameter, document it on the privacy page.

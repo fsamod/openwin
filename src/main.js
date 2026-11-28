@@ -1,6 +1,5 @@
 import appData from './data/apps.json';
 import presetData from './data/presets.json';
-import { trackInstallerCopy } from './analytics.js';
 import { copyText } from './clipboard.js';
 import { isSafeHttpUrl, isValidApp } from './catalog.js';
 import { buildInstallerScript } from './installer-script.js';
@@ -584,9 +583,6 @@ async function copyCommand() {
   }
 
   const copied = await copyText(buildInstallerScript(list));
-  if (copied) {
-    trackInstallerCopy();
-  }
   showStatus(
     copied
       ? t('status.copied', { count: countLabel(list.length) })

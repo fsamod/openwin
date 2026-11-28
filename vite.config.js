@@ -1,5 +1,4 @@
 import { createLogger, defineConfig } from 'vite';
-import { GOATCOUNTER_URL } from './src/config.js';
 
 const logger = createLogger();
 const warn = logger.warn;
@@ -14,61 +13,17 @@ logger.warn = (message, options) => {
   warn(message, options);
 };
 
-const GOATCOUNTER_ORIGIN = 'https://gc.zgo.at';
-const GOATCOUNTER_SCRIPT = `${GOATCOUNTER_ORIGIN}/count.js`;
-
-function goatCounterSite(value) {
-  if (typeof value !== 'string') {
-    return '';
-  }
-
-  const trimmed = value.trim().replace(/\/+$/, '');
-  if (trimmed === '') {
-    return '';
-  }
-
-  try {
-    const url = new URL(trimmed);
-    return url.protocol === 'https:' ? url.origin : '';
-  } catch {
-    return '';
-  }
-}
-
-export function contentSecurityPolicy(goatcounterUrl = GOATCOUNTER_URL) {
-  const site = goatCounterSite(goatcounterUrl);
-
-  return [
-    "default-src 'self'",
-    "base-uri 'none'",
-    "form-action 'none'",
-    "object-src 'none'",
-    `script-src 'self'${site ? ` ${GOATCOUNTER_ORIGIN}` : ''}`,
-    "style-src 'self'",
-    "img-src 'self' data:",
-    "font-src 'self'",
-    `connect-src 'self'${site ? ` ${site}` : ''}`
-  ].join('; ');
-}
-
-export function goatCounterTags(goatcounterUrl = GOATCOUNTER_URL) {
-  const site = goatCounterSite(goatcounterUrl);
-  if (!site) {
-    return null;
-  }
-
-  return [
-    {
-      tag: 'script',
-      attrs: {
-        'data-goatcounter': `${site}/count`,
-        async: true,
-        src: GOATCOUNTER_SCRIPT
-      },
-      injectTo: 'head'
-    }
-  ];
-}
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'"
+].join('; ');
 
 function contentSecurityPolicyPlugin() {
   return {
@@ -82,7 +37,7 @@ function contentSecurityPolicyPlugin() {
             tag: 'meta',
             attrs: {
               'http-equiv': 'Content-Security-Policy',
-              content: contentSecurityPolicy()
+              content: CONTENT_SECURITY_POLICY
             },
             injectTo: 'head-prepend'
           }
@@ -92,22 +47,11 @@ function contentSecurityPolicyPlugin() {
   };
 }
 
-function goatCounterPlugin() {
-  return {
-    name: 'openwin-goatcounter',
-    apply: 'build',
-    transformIndexHtml(html) {
-      const tags = goatCounterTags();
-      return tags ? { html, tags } : html;
-    }
-  };
-}
-
 export default defineConfig({
   base: './',
   publicDir: 'public',
   customLogger: logger,
-  plugins: [contentSecurityPolicyPlugin(), goatCounterPlugin()],
+  plugins: [contentSecurityPolicyPlugin()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

@@ -37,7 +37,7 @@ If you want to add or change something, read [`CONTRIBUTING.md`](CONTRIBUTING.md
 
 ## Notes
 
-The site is plain HTML, CSS, and JavaScript built with Vite. There is no backend or database. The only browser storage is local: selected apps, language, and theme. GoatCounter provides aggregate page views and one `installer-copied` event; it is disabled until `GOATCOUNTER_URL` is set in `src/config.js`. See the privacy page.
+The site is plain HTML, CSS, and JavaScript built with Vite. There is no backend or database, and the only browser storage is local: selected apps, language, and theme. See the privacy page.
 
 The generated installer refreshes winget sources first, retries a failed app once, and treats reboot-required exit codes as a successful install with a restart reminder.
 
@@ -46,22 +46,6 @@ The picker is available in English and German. The information pages are English
 Privacy, security, and the longer explanation are on the site: [privacy](https://fsamod.github.io/openwin/privacy.html), [security](https://fsamod.github.io/openwin/security.html), [why OpenWin](https://fsamod.github.io/openwin/why.html).
 
 For questions or catalog fixes, email [fsamod@proton.me](mailto:fsamod@proton.me) or open an issue. Don't put exploit details in a public issue; see [`SECURITY.md`](SECURITY.md).
-
-## Traffic
-
-OpenWin can send aggregate page views and one `installer-copied` event to
-[GoatCounter](https://www.goatcounter.com/). It is off by default. To enable it:
-
-1. Create a free site at [goatcounter.com](https://www.goatcounter.com/).
-2. Put the site URL in `src/config.js`:
-   ```js
-   export const GOATCOUNTER_URL = 'https://YOURCODE.goatcounter.com';
-   ```
-3. Run `npm run check` and deploy.
-
-The production CSP allows only `gc.zgo.at` and the configured GoatCounter origin. GoatCounter
-uses no cookies and does not store IP addresses in its database. If you leave the URL empty, the
-site makes no analytics requests.
 
 ## Support
 
