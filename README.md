@@ -2,11 +2,11 @@
 
 <img src="docs/logo.png" alt="OpenWin logo" width="96" />
 
-A small app picker for Windows. Tick what you need, copy the `winget` commands, and paste them into Windows Terminal. No account, no installer, no analytics.
+A small app picker for Windows. Tick what you need, copy the installer script, and paste it into Windows Terminal. The script asks for administrator rights once, installs every app silently, and shows progress in the terminal. No account, no installer, no analytics.
 
 [![OpenWin demo](docs/openwin-demo.gif)](docs/openwin-demo.mp4)
 
-231 apps in 11 categories. Search by name, publisher, package ID, description, or category. Each app has a details dialog with its package ID and homepage, and the selection can be shared through the URL. The site follows your system theme. Pull the cord in the header to switch, or use the small button on a phone.
+271 apps in 11 categories. Search by name, publisher, package ID, description, or category. Each app has a details dialog with its package ID and homepage, and the selection can be shared through the URL. The site follows your system theme. Pull the cord in the header to switch, or use the small button on a phone.
 
 ## Running it
 
@@ -27,7 +27,7 @@ Open `http://localhost:5173`.
 
 The list lives in [`src/data/apps.json`](src/data/apps.json). Each entry has a package ID, name, publisher, description, homepage, category, source, and icon. `preview: true` marks beta or preview releases. Icons are in `public/icons/`.
 
-Package IDs were last checked against winget 1.29.380 on 9 November 2026. To check one yourself:
+Package IDs were last checked against winget 1.29.380 on 23 November 2026. To check one yourself:
 
 ```cmd
 winget show --id <package-id> --exact --source <winget-or-msstore> --accept-source-agreements

@@ -11,7 +11,7 @@ test('builds an exact winget command for a catalog app', () => {
 
   assert.equal(
     command,
-    'winget install --id "Brave.Brave" --source winget --exact ' +
+    'winget install --id "Brave.Brave" --source winget --exact --silent ' +
       '--accept-package-agreements --accept-source-agreements --disable-interactivity'
   );
 });

@@ -1,7 +1,8 @@
 import appData from './data/apps.json';
 import { copyText } from './clipboard.js';
 import { isSafeHttpUrl, isValidApp } from './catalog.js';
-import { buildCommandText } from './install-commands.js';
+import { buildInstallerScript } from './installer-script.js';
+import { tokenizePowerShell } from './highlight.js';
 import { countLabel, getLanguage, initI18n, t, onLanguageChange } from './i18n.js';
 import { buildSearchText, matchesQuery, tokenize } from './search.js';
 import { buildAppsHash, parseAppsHash } from './share.js';
@@ -57,6 +58,7 @@ const elements = {
   shareBtn: byIdElement('shareBtn'),
   actionStatus: byIdElement('actionStatus'),
   previewCount: byIdElement('previewCount'),
+  commandPanel: byIdElement('commandPanel'),
   commandPreview: byIdElement('commandPreview'),
   stickyBar: byIdElement('stickyBar'),
   stickyCount: byIdElement('stickyCount'),
@@ -94,6 +96,7 @@ let installSectionVisible = false;
 let statusTimer = null;
 let dialogStatusTimer = null;
 let supportStatusTimer = null;
+let previewTimer = null;
 
 function iconUrl(app) {
   return `${ICON_BASE}${app.icon}`;
@@ -335,14 +338,50 @@ function updateSelectionUI() {
   elements.stickyCount.textContent = label;
   elements.previewCount.textContent = count === 0 ? '' : label;
 
-  elements.commandPreview.textContent =
-    count === 0
-      ? t('preview.empty')
-      : buildCommandText(list);
+  if (count === 0) {
+    window.clearTimeout(previewTimer);
+    elements.commandPreview.textContent = t('preview.empty');
+    updatePreviewOverflow();
+  } else {
+    schedulePreview(list);
+  }
 
   updateStickyBar();
   updateDialogToggle();
   clearStatus();
+}
+
+function updatePreviewOverflow() {
+  const preview = elements.commandPreview;
+  const overflows = preview.scrollHeight > preview.clientHeight + 4;
+  const atEnd = preview.scrollTop + preview.clientHeight >= preview.scrollHeight - 4;
+  elements.commandPanel.classList.toggle('is-faded', overflows && !atEnd);
+}
+
+function schedulePreview(list) {
+  window.clearTimeout(previewTimer);
+  previewTimer = window.setTimeout(() => {
+    renderPreview(buildInstallerScript(list));
+    updatePreviewOverflow();
+  }, 80);
+}
+
+function renderPreview(script) {
+  const fragment = document.createDocumentFragment();
+
+  for (const token of tokenizePowerShell(script)) {
+    if (token.type === 'plain') {
+      fragment.append(document.createTextNode(token.text));
+      continue;
+    }
+
+    const span = document.createElement('span');
+    span.className = `tok-${token.type}`;
+    span.textContent = token.text;
+    fragment.append(span);
+  }
+
+  elements.commandPreview.replaceChildren(fragment);
 }
 
 function setSelection(id, shouldSelect) {
@@ -458,7 +497,7 @@ async function copyCommand() {
     return;
   }
 
-  const copied = await copyText(buildCommandText(list));
+  const copied = await copyText(buildInstallerScript(list));
   showStatus(
     copied
       ? t('status.copied', { count: countLabel(list.length) })
@@ -758,6 +797,8 @@ renderCatalog();
 initializeSearch();
 initializeSelectionEvents();
 initializeSupport();
+elements.commandPreview.addEventListener('scroll', updatePreviewOverflow);
+window.addEventListener('resize', updatePreviewOverflow);
 initializeInstallObserver();
 initializeFooter();
 initializeSelection();

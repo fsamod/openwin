@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 - 2026-11-23
+
+- The picker now builds one PowerShell installer. It asks for administrator rights once, installs every app silently, and shows a live terminal list of what finished and what is left.
+- The installer preview is syntax highlighted. The elevated window has a boxed header, per-app timing, a legend, and a summary.
+- The header rope got a softer mount, a tapered cord, click and keyboard toggling, magnetic cursor follow, and progressive pull resistance.
+- Better icon contrast in both themes, restored focus rings, clearer selected rows, and a calmer footer.
+- Added 40 apps from the Ninite and WinUtil lists, including Spotify, Opera, Krita, Inkscape, KeePass, CCleaner, R, Arduino IDE, and Temurin JDK.
+- Catalog entries are sorted alphabetically inside each category.
+
 ## 1.1.0 - 2026-11-12
 
 - Light and dark themes. Pull the header cord to switch instantly; phones get a small theme button.

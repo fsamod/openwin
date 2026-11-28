@@ -21,7 +21,7 @@ export function applyTheme(theme, { persist = false } = {}) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', next === 'light' ? '#f6f8fb' : '#0b0d10');
+    meta.setAttribute('content', next === 'light' ? '#f6f8fb' : '#0b0e12');
   }
 
   if (persist) {

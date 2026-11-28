@@ -20,7 +20,7 @@
   function updateThemeColor() {
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'light' ? '#f6f8fb' : '#0b0d10');
+      meta.setAttribute('content', theme === 'light' ? '#f6f8fb' : '#0b0e12');
     }
   }
 

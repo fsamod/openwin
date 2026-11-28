@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#0b0d10" />
+    <meta name="theme-color" content="#0b0e12" />
     <script src="./theme-init.js"></script>
     <meta
       name="description"
@@ -63,16 +63,17 @@
           <p class="page-kicker">Why OpenWin</p>
           <h1 class="page-title">A picker, not another installer</h1>
           <p class="page-lede">
-            OpenWin helps you choose a set of Windows apps and gives you the winget commands. It
-            does not download, bundle, or run anything itself.
+            OpenWin helps you choose a set of Windows apps and builds one installer script that runs
+            the winget installs for you. It does not download, bundle, or run anything itself.
           </p>
-          <p class="page-meta">Last updated: 10 November 2026</p>
+          <p class="page-meta">Last updated: 23 November 2026</p>
 
           <h2>What you get</h2>
           <ul>
-            <li>A fixed catalog of 231 apps in 11 categories.</li>
-            <li>One exact <code>winget install</code> command per selected app.</li>
-            <li>The full command block before you copy or run anything.</li>
+            <li>A fixed catalog of 271 apps in 11 categories.</li>
+            <li>One PowerShell installer that requests administrator rights once and installs every selected app silently.</li>
+            <li>The full installer script before you copy or run anything.</li>
+            <li>A terminal progress view that shows each app as it finishes and what is left.</li>
             <li>Search across names, publishers, package IDs, descriptions, categories, and source labels.</li>
             <li>A shareable selection stored in the URL fragment.</li>
             <li>No account, no analytics, and no advertising.</li>
@@ -89,7 +90,7 @@
           <p>
             <code>winget search</code> returns live search results, which can include similar names
             or multiple packages from the same publisher. OpenWin uses exact package IDs from a
-            fixed catalog, so the command you copy points at the package the catalog lists. The
+            fixed catalog, so every install in the script points at the package the catalog lists. The
             tradeoff is that OpenWin is not a live mirror of winget. New apps and changes arrive
             through repository updates.
           </p>
@@ -104,7 +105,7 @@
 
           <h2>What it does not do</h2>
           <ul>
-            <li>It does not install, update, or uninstall apps for you.</li>
+            <li>It does not install anything by itself. The installer runs only when you paste it into a terminal and approve the administrator prompt.</li>
             <li>It does not run commands in the background.</li>
             <li>It does not bundle installers or offers.</li>
             <li>It does not require an account or collect analytics.</li>
@@ -114,7 +115,7 @@
           <h2>Who it is for</h2>
           <p>
             OpenWin is for people who know roughly which apps they want on a fresh Windows install
-            and would rather copy a short command list than click through a series of download
+            and would rather copy one short installer than click through a series of download
             wizards. It is also useful when you want to send someone a reproducible list of apps.
           </p>
 

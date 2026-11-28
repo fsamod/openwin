@@ -2,11 +2,11 @@
   "meta": {
     "name": "OpenWin app picker",
     "description": "A fixed, curated set of Windows apps installed with winget or the Microsoft Store.",
-    "count": 231,
+    "count": 271,
     "categories": 11,
-    "verifiedOn": "2026-11-09",
+    "verifiedOn": "2026-11-23",
     "wingetVersion": "1.29.380",
-    "source": "Fixed catalog curated from the WinUtil and Win11 Creator community app lists."
+    "source": "Fixed catalog curated from the WinUtil, Ninite, and Win11 Creator community app lists."
   },
   "categories": [
     {
@@ -156,6 +156,16 @@
       "icon": "icons/mullvadvpn.mullvadbrowser.png"
     },
     {
+      "id": "Opera.Opera",
+      "name": "Opera",
+      "publisher": "Opera Software",
+      "description": "Opera is a Chromium-based browser with a built-in ad blocker, VPN, and sidebar messaging.",
+      "homepage": "https://www.opera.com/browsers/opera",
+      "category": "browsers",
+      "source": "winget",
+      "icon": "icons/opera.opera.png"
+    },
+    {
       "id": "TorProject.TorBrowser",
       "name": "Tor Browser",
       "publisher": "Tor Project",
@@ -256,6 +266,16 @@
       "icon": "icons/element.element.png"
     },
     {
+      "id": "Pidgin.Pidgin",
+      "name": "Pidgin",
+      "publisher": "Pidgin IM",
+      "description": "Pidgin is a multi-protocol chat client that connects to XMPP, IRC, and other networks.",
+      "homepage": "https://pidgin.im/",
+      "category": "communications",
+      "source": "winget",
+      "icon": "icons/pidgin.pidgin.png"
+    },
+    {
       "id": "Proton.ProtonMail",
       "name": "Proton Mail",
       "publisher": "Proton",
@@ -347,6 +367,16 @@
       "icon": "icons/mozilla.thunderbird.png"
     },
     {
+      "id": "CeruleanStudios.Trillian",
+      "name": "Trillian",
+      "publisher": "Cerulean Studios, LLC",
+      "description": "Trillian is a messaging client for XMPP, IRC, and other chat networks on Windows.",
+      "homepage": "https://trillian.im/get/windows/",
+      "category": "communications",
+      "source": "winget",
+      "icon": "icons/ceruleanstudios.trillian.png"
+    },
+    {
       "id": "Vencord.Vesktop",
       "name": "Vesktop",
       "publisher": "Vencord",
@@ -385,6 +415,46 @@
       "category": "communications",
       "source": "winget",
       "icon": "icons/zoom.zoom.svg"
+    },
+    {
+      "id": "Amazon.Corretto.8.JDK",
+      "name": "Amazon Corretto 8",
+      "publisher": "Amazon",
+      "description": "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).",
+      "homepage": "https://aws.amazon.com/corretto",
+      "category": "development",
+      "source": "winget",
+      "icon": "icons/amazon.corretto.8.jdk.png"
+    },
+    {
+      "id": "Amazon.Corretto.21.JDK",
+      "name": "Amazon Corretto 21",
+      "publisher": "Amazon",
+      "description": "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).",
+      "homepage": "https://aws.amazon.com/corretto",
+      "category": "development",
+      "source": "winget",
+      "icon": "icons/amazon.corretto.21.jdk.png"
+    },
+    {
+      "id": "Amazon.Corretto.25.JDK",
+      "name": "Amazon Corretto 25",
+      "publisher": "Amazon",
+      "description": "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).",
+      "homepage": "https://aws.amazon.com/corretto",
+      "category": "development",
+      "source": "winget",
+      "icon": "icons/amazon.corretto.25.jdk.png"
+    },
+    {
+      "id": "ArduinoSA.IDE.stable",
+      "name": "Arduino IDE",
+      "publisher": "Arduino SA",
+      "description": "Arduino IDE is the editor for writing and uploading sketches to Arduino boards.",
+      "homepage": "https://www.arduino.cc/en/software",
+      "category": "development",
+      "source": "winget",
+      "icon": "icons/arduinosa.ide.stable.png"
     },
     {
       "id": "Bruno.Bruno",
@@ -527,34 +597,24 @@
       "icon": "icons/golang.go.svg"
     },
     {
-      "id": "Amazon.Corretto.21.JDK",
-      "name": "Amazon Corretto 21",
-      "publisher": "Amazon",
-      "description": "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).",
-      "homepage": "https://aws.amazon.com/corretto",
+      "id": "Hugo.Hugo.Extended",
+      "name": "Hugo",
+      "publisher": "The Hugo Authors",
+      "description": "Hugo is a fast static site generator written in Go.",
+      "homepage": "https://gohugo.io/",
       "category": "development",
       "source": "winget",
-      "icon": "icons/amazon.corretto.21.jdk.png"
+      "icon": "icons/hugo.hugo.extended.png"
     },
     {
-      "id": "Amazon.Corretto.25.JDK",
-      "name": "Amazon Corretto 25",
-      "publisher": "Amazon",
-      "description": "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).",
-      "homepage": "https://aws.amazon.com/corretto",
+      "id": "WerWolv.ImHex",
+      "name": "ImHex",
+      "publisher": "WerWolv",
+      "description": "ImHex is a hex editor for reverse engineering with a pattern language and data inspector.",
+      "homepage": "https://github.com/WerWolv/ImHex",
       "category": "development",
       "source": "winget",
-      "icon": "icons/amazon.corretto.25.jdk.png"
-    },
-    {
-      "id": "Amazon.Corretto.8.JDK",
-      "name": "Amazon Corretto 8",
-      "publisher": "Amazon",
-      "description": "Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK).",
-      "homepage": "https://aws.amazon.com/corretto",
-      "category": "development",
-      "source": "winget",
-      "icon": "icons/amazon.corretto.8.jdk.png"
+      "icon": "icons/werwolv.imhex.png"
     },
     {
       "id": "JetBrains.Toolbox",
@@ -617,16 +677,6 @@
       "icon": "icons/openjs.nodejs.lts.png"
     },
     {
-      "id": "pnpm.pnpm",
-      "name": "pnpm",
-      "publisher": "pnpm",
-      "description": "pnpm is a fast and disk space efficient package manager for JavaScript and Node.js applications.",
-      "homepage": "https://pnpm.io/",
-      "category": "development",
-      "source": "winget",
-      "icon": "icons/pnpm.pnpm.svg"
-    },
-    {
       "id": "JanDeDobbeleer.OhMyPosh",
       "name": "Oh My Posh",
       "publisher": "Jan De Dobbeleer",
@@ -635,6 +685,16 @@
       "category": "development",
       "source": "winget",
       "icon": "icons/jandedobbeleer.ohmyposh.png"
+    },
+    {
+      "id": "pnpm.pnpm",
+      "name": "pnpm",
+      "publisher": "pnpm",
+      "description": "pnpm is a fast and disk space efficient package manager for JavaScript and Node.js applications.",
+      "homepage": "https://pnpm.io/",
+      "category": "development",
+      "source": "winget",
+      "icon": "icons/pnpm.pnpm.svg"
     },
     {
       "id": "Postman.Postman",
@@ -655,6 +715,16 @@
       "category": "development",
       "source": "winget",
       "icon": "icons/python.python.3.14.png"
+    },
+    {
+      "id": "RProject.R",
+      "name": "R",
+      "publisher": "R Core Team",
+      "description": "R is a language and environment for statistical computing and graphics.",
+      "homepage": "https://cloud.r-project.org",
+      "category": "development",
+      "source": "winget",
+      "icon": "icons/rproject.r.png"
     },
     {
       "id": "RubyInstallerTeam.Ruby.4.0",
@@ -697,14 +767,14 @@
       "icon": "icons/sublimehq.sublimetext.4.svg"
     },
     {
-      "id": "WinsiderSS.SystemInformer",
-      "name": "System Informer",
-      "publisher": "Winsider Seminars & Solutions, Inc.",
-      "description": "System Informer is a system monitoring and debugging tool for Windows.",
-      "homepage": "https://system-informer.com/",
-      "category": "system",
+      "id": "EclipseAdoptium.Temurin.21.JDK",
+      "name": "Temurin JDK 21",
+      "publisher": "Eclipse Adoptium",
+      "description": "Eclipse Temurin is a free OpenJDK build for running and developing Java applications.",
+      "homepage": "https://adoptium.net/",
+      "category": "development",
       "source": "winget",
-      "icon": "icons/winsiderss.systeminformer.png"
+      "icon": "icons/eclipseadoptium.temurin.21.jdk.png"
     },
     {
       "id": "Unity.UnityHub",
@@ -777,6 +847,16 @@
       "icon": "icons/vscodium.vscodium.svg"
     },
     {
+      "id": "WinMerge.WinMerge",
+      "name": "WinMerge",
+      "publisher": "Thingamahoochie Software",
+      "description": "WinMerge compares files and folders and shows differences side by side.",
+      "homepage": "https://winmerge.org/",
+      "category": "development",
+      "source": "winget",
+      "icon": "icons/winmerge.winmerge.png"
+    },
+    {
       "id": "Yarn.Yarn",
       "name": "Yarn",
       "publisher": "Yarn Contributors",
@@ -805,6 +885,36 @@
       "category": "documents",
       "source": "winget",
       "icon": "icons/adobe.acrobat.reader.64-bit.png"
+    },
+    {
+      "id": "AcroSoftware.CutePDFWriter",
+      "name": "CutePDF Writer",
+      "publisher": "Acro Software Inc.",
+      "description": "CutePDF Writer adds a PDF printer so any Windows app can save documents as PDF files.",
+      "homepage": "https://www.cutepdf.com/Products/CutePDF/writer.asp",
+      "category": "documents",
+      "source": "winget",
+      "icon": "icons/acrosoftware.cutepdfwriter.png"
+    },
+    {
+      "id": "JGraph.Draw",
+      "name": "draw.io",
+      "publisher": "JGraph",
+      "description": "draw.io is a diagram editor for flowcharts, network diagrams, and whiteboards.",
+      "homepage": "https://github.com/jgraph/drawio-desktop",
+      "category": "documents",
+      "source": "winget",
+      "icon": "icons/jgraph.draw.png"
+    },
+    {
+      "id": "Evernote.Evernote",
+      "name": "Evernote",
+      "publisher": "Evernote Corporation",
+      "description": "Evernote is a note-taking app for capturing notes, tasks, and web clippings.",
+      "homepage": "https://evernote.com/download",
+      "category": "documents",
+      "source": "winget",
+      "icon": "icons/evernote.evernote.png"
     },
     {
       "id": "Foxit.FoxitReader",
@@ -875,6 +985,16 @@
       "category": "documents",
       "source": "winget",
       "icon": "icons/onlyoffice.desktopeditors.png"
+    },
+    {
+      "id": "Apache.OpenOffice",
+      "name": "OpenOffice",
+      "publisher": "Apache Software Foundation",
+      "description": "Apache OpenOffice is an office suite with word processing, spreadsheets, and presentations.",
+      "homepage": "https://www.openoffice.org/",
+      "category": "documents",
+      "source": "winget",
+      "icon": "icons/apache.openoffice.png"
     },
     {
       "id": "geeksoftwareGmbH.PDF24Creator",
@@ -987,6 +1107,16 @@
       "icon": "icons/cemu.cemu.png"
     },
     {
+      "id": "Overwolf.CurseForge",
+      "name": "CurseForge",
+      "publisher": "Overwolf",
+      "description": "Popular platform for game overlays and companion apps (mod managers, trackers, etc.), widely used by gamers.",
+      "homepage": "https://www.overwolf.com/app/overwolf-curseforge",
+      "category": "games",
+      "source": "winget",
+      "icon": "icons/overwolf.curseforge.png"
+    },
+    {
       "id": "ElectronicArts.EADesktop",
       "name": "EA App",
       "publisher": "Electronic Arts",
@@ -1065,16 +1195,6 @@
       "category": "games",
       "source": "winget",
       "icon": "icons/modrinth.modrinthapp.png"
-    },
-    {
-      "id": "Overwolf.CurseForge",
-      "name": "CurseForge",
-      "publisher": "Overwolf",
-      "description": "Popular platform for game overlays and companion apps (mod managers, trackers, etc.), widely used by gamers.",
-      "homepage": "https://www.overwolf.com/app/overwolf-curseforge",
-      "category": "games",
-      "source": "winget",
-      "icon": "icons/overwolf.curseforge.png"
     },
     {
       "id": "Playnite.Playnite",
@@ -1157,16 +1277,6 @@
       "icon": "icons/codingwonderssoftware.dismtools.stable.png"
     },
     {
-      "id": "Microsoft.DotNet.DesktopRuntime.10",
-      "name": ".NET Desktop Runtime 10",
-      "publisher": "Microsoft Corporation",
-      "description": ".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10.",
-      "homepage": "https://dotnet.microsoft.com/download/dotnet/10.0",
-      "category": "microsoft",
-      "source": "winget",
-      "icon": "icons/microsoft.dotnet.desktopruntime.10.jpg"
-    },
-    {
       "id": "Microsoft.DotNet.DesktopRuntime.8",
       "name": ".NET Desktop Runtime 8",
       "publisher": "Microsoft Corporation",
@@ -1185,6 +1295,16 @@
       "category": "microsoft",
       "source": "winget",
       "icon": "icons/microsoft.dotnet.desktopruntime.9.jpg"
+    },
+    {
+      "id": "Microsoft.DotNet.DesktopRuntime.10",
+      "name": ".NET Desktop Runtime 10",
+      "publisher": "Microsoft Corporation",
+      "description": ".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10.",
+      "homepage": "https://dotnet.microsoft.com/download/dotnet/10.0",
+      "category": "microsoft",
+      "source": "winget",
+      "icon": "icons/microsoft.dotnet.desktopruntime.10.jpg"
     },
     {
       "id": "Nlitesoft.NTLite",
@@ -1277,14 +1397,14 @@
       "icon": "icons/microsoft.sysinternals.tcpview.png"
     },
     {
-      "id": "Microsoft.WindowsTerminal",
-      "name": "Windows Terminal",
+      "id": "Microsoft.VCRedist.2015+.x64",
+      "name": "Visual C++ 2015-2022 (x64)",
       "publisher": "Microsoft Corporation",
-      "description": "Windows Terminal is a modern, fast, and efficient terminal application for command-line users, supporting multiple tabs, panes, and more.",
-      "homepage": "https://aka.ms/terminal",
+      "description": "Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.",
+      "homepage": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
       "category": "microsoft",
       "source": "winget",
-      "icon": "icons/microsoft.windowsterminal.png"
+      "icon": "icons/microsoft.vcredist.2015-.x64.svg"
     },
     {
       "id": "Microsoft.VCRedist.2015+.x86",
@@ -1297,14 +1417,24 @@
       "icon": "icons/microsoft.vcredist.2015-.x86.svg"
     },
     {
-      "id": "Microsoft.VCRedist.2015+.x64",
-      "name": "Visual C++ 2015-2022 (x64)",
-      "publisher": "Microsoft Corporation",
-      "description": "Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.",
-      "homepage": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "id": "Microsoft.WindowsApp",
+      "name": "Windows App",
+      "publisher": "Microsoft Corp.",
+      "description": "Windows App connects to remote PCs and cloud desktops from Windows.",
+      "homepage": "https://learn.microsoft.com/windows-app/overview",
       "category": "microsoft",
       "source": "winget",
-      "icon": "icons/microsoft.vcredist.2015-.x64.svg"
+      "icon": "icons/microsoft.windowsapp.png"
+    },
+    {
+      "id": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "publisher": "Microsoft Corporation",
+      "description": "Windows Terminal is a modern, fast, and efficient terminal application for command-line users, supporting multiple tabs, panes, and more.",
+      "homepage": "https://aka.ms/terminal",
+      "category": "microsoft",
+      "source": "winget",
+      "icon": "icons/microsoft.windowsterminal.png"
     },
     {
       "id": "AIMP.AIMP",
@@ -1357,6 +1487,16 @@
       "icon": "icons/file-new-project.eartrumpet.png"
     },
     {
+      "id": "FastStone.Viewer",
+      "name": "FastStone Image Viewer",
+      "publisher": "FastStone Corporation",
+      "description": "FastStone Image Viewer browses, edits, and converts images with a full-screen viewer.",
+      "homepage": "https://www.faststone.org/FSViewerDetail.htm",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/faststone.viewer.png"
+    },
+    {
       "id": "AdrienAllard.FileConverter",
       "name": "File Converter",
       "publisher": "Adrien Allard",
@@ -1407,6 +1547,16 @@
       "icon": "icons/duongdieuphap.imageglass.png"
     },
     {
+      "id": "Inkscape.Inkscape",
+      "name": "Inkscape",
+      "publisher": "Inkscape",
+      "description": "Inkscape is a vector graphics editor for SVG illustrations and logos.",
+      "homepage": "https://inkscape.org/release/",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/inkscape.inkscape.png"
+    },
+    {
       "id": "IrfanSkiljan.IrfanView",
       "name": "IrfanView",
       "publisher": "Irfan Skiljan",
@@ -1427,6 +1577,16 @@
       "icon": "icons/apple.itunes.png"
     },
     {
+      "id": "sylikc.JPEGView",
+      "name": "JPEG View",
+      "publisher": "Kevin M (sylikc)",
+      "description": "JPEGView is a lightweight image viewer with basic editing and slideshow features.",
+      "homepage": "https://github.com/sylikc/jpegview",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/sylikc.jpegview.png"
+    },
+    {
       "id": "CodecGuide.K-LiteCodecPack.Standard",
       "name": "K-Lite Codec Standard",
       "publisher": "KLCP",
@@ -1435,6 +1595,36 @@
       "category": "multimedia",
       "source": "winget",
       "icon": "icons/codecguide.klitecodecpack.standard.png"
+    },
+    {
+      "id": "XBMCFoundation.Kodi",
+      "name": "Kodi",
+      "publisher": "XBMC Foundation",
+      "description": "Kodi is an open-source media center for playing local and network media.",
+      "homepage": "https://kodi.tv/",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/xbmcfoundation.kodi.png"
+    },
+    {
+      "id": "KDE.Krita",
+      "name": "Krita",
+      "publisher": "Krita Foundation",
+      "description": "Krita is a digital painting app for illustration, concept art, and comics.",
+      "homepage": "https://krita.org/",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/kde.krita.png"
+    },
+    {
+      "id": "Nevcairiel.LAVFilters",
+      "name": "LAV Filters",
+      "publisher": "Hendrik Leppkes",
+      "description": "LAV Filters are DirectShow filters for playing common audio and video formats.",
+      "homepage": "https://github.com/Nevcairiel/LAVFilters",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/nevcairiel.lavfilters.png"
     },
     {
       "id": "clsid2.mpc-hc",
@@ -1517,6 +1707,16 @@
       "icon": "icons/sharex.sharex.png"
     },
     {
+      "id": "Spotify.Spotify",
+      "name": "Spotify",
+      "publisher": "Spotify AB",
+      "description": "Spotify is a music and podcast streaming app with playlists and offline downloads.",
+      "homepage": "https://www.spotify.com/download/windows/",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/spotify.spotify.png"
+    },
+    {
       "id": "VideoLAN.VLC",
       "name": "VLC",
       "publisher": "VideoLAN",
@@ -1525,6 +1725,26 @@
       "category": "multimedia",
       "source": "winget",
       "icon": "icons/videolan.vlc.ico"
+    },
+    {
+      "id": "Winamp.Winamp",
+      "name": "Winamp",
+      "publisher": "Winamp SA",
+      "description": "Winamp is a classic media player for local music files and playlists.",
+      "homepage": "https://www.winamp.com/",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/winamp.winamp.png"
+    },
+    {
+      "id": "XnSoft.XnViewMP",
+      "name": "XnView MP",
+      "publisher": "Pierre-e Gougelet",
+      "description": "XnView MP views, converts, and organizes images in many formats.",
+      "homepage": "https://www.xnview.com/en/xnviewmp/",
+      "category": "multimedia",
+      "source": "winget",
+      "icon": "icons/xnsoft.xnviewmp.png"
     },
     {
       "id": "Famatech.AdvancedIPScanner",
@@ -1545,6 +1765,16 @@
       "category": "pro",
       "source": "winget",
       "icon": "icons/angryziber.angryipscanner.png"
+    },
+    {
+      "id": "Bambulab.Bambustudio",
+      "name": "Bambu Studio",
+      "publisher": "Bambulab",
+      "description": "Bambu Studio is a 3D printing slicer for Bambu Lab printers and other FDM printers.",
+      "homepage": "https://github.com/bambulab/BambuStudio",
+      "category": "pro",
+      "source": "winget",
+      "icon": "icons/bambulab.bambustudio.png"
     },
     {
       "id": "Maxon.CinebenchR23",
@@ -1617,6 +1847,16 @@
       "icon": "icons/cpuid.hwmonitor.svg"
     },
     {
+      "id": "Malwarebytes.Malwarebytes",
+      "name": "Malwarebytes",
+      "publisher": "Malwarebytes",
+      "description": "Malwarebytes scans for and removes malware, potentially unwanted programs, and threats.",
+      "homepage": "https://www.malwarebytes.com/mwb-download",
+      "category": "pro",
+      "source": "winget",
+      "icon": "icons/malwarebytes.malwarebytes.png"
+    },
+    {
       "id": "MullvadVPN.MullvadVPN",
       "name": "Mullvad VPN",
       "publisher": "Mullvad VPN",
@@ -1677,6 +1917,16 @@
       "icon": "icons/henry-.simplewall.png"
     },
     {
+      "id": "Ultimaker.Cura",
+      "name": "Ultimaker Cura",
+      "publisher": "UltiMaker",
+      "description": "Ultimaker Cura is a 3D printing slicer for preparing models and G-code.",
+      "homepage": "https://ultimaker.com/software/ultimaker-cura",
+      "category": "pro",
+      "source": "winget",
+      "icon": "icons/ultimaker.cura.png"
+    },
+    {
       "id": "Ventoy.Ventoy",
       "name": "Ventoy",
       "publisher": "Ventoy",
@@ -1717,6 +1967,16 @@
       "icon": "icons/wiresharkfoundation.wireshark.png"
     },
     {
+      "id": "ZeroTier.ZeroTierOne",
+      "name": "ZeroTier One",
+      "publisher": "ZeroTier, Inc.",
+      "description": "ZeroTier One creates virtual private networks between devices.",
+      "homepage": "https://www.zerotier.com/download",
+      "category": "pro",
+      "source": "winget",
+      "icon": "icons/zerotier.zerotierone.png"
+    },
+    {
       "id": "Jellyfin.JellyfinMediaPlayer",
       "name": "Jellyfin Media Player",
       "publisher": "Jellyfin",
@@ -1735,26 +1995,6 @@
       "category": "selfhosted",
       "source": "winget",
       "icon": "icons/jellyfin.server.png"
-    },
-    {
-      "id": "XBMCFoundation.Kodi",
-      "name": "Kodi",
-      "publisher": "XBMC Foundation",
-      "description": "Kodi is an open-source media center for playing local and network media.",
-      "homepage": "https://kodi.tv/",
-      "category": "multimedia",
-      "source": "winget",
-      "icon": "icons/xbmcfoundation.kodi.png"
-    },
-    {
-      "id": "LocalSend.LocalSend",
-      "name": "LocalSend",
-      "publisher": "Tien Do Nam",
-      "description": "LocalSend shares files and text with nearby devices over the local network without an account.",
-      "homepage": "https://localsend.org/",
-      "category": "utilities",
-      "source": "winget",
-      "icon": "icons/localsend.localsend.png"
     },
     {
       "id": "MoonlightGameStreamingProject.Moonlight",
@@ -1787,16 +2027,6 @@
       "icon": "icons/nextcloud.nextclouddesktop.png"
     },
     {
-      "id": "Plex.PlexMediaServer",
-      "name": "Plex Media Server",
-      "publisher": "Plex, Inc.",
-      "description": "Plex Media Server organizes and streams your media library to Plex clients.",
-      "homepage": "https://www.plex.tv/your-media/",
-      "category": "selfhosted",
-      "source": "winget",
-      "icon": "icons/plex.plexmediaserver.png"
-    },
-    {
       "id": "Plex.Plex",
       "name": "Plex",
       "publisher": "Plex, Inc.",
@@ -1805,6 +2035,16 @@
       "category": "selfhosted",
       "source": "winget",
       "icon": "icons/plex.plex.png"
+    },
+    {
+      "id": "Plex.PlexMediaServer",
+      "name": "Plex Media Server",
+      "publisher": "Plex, Inc.",
+      "description": "Plex Media Server organizes and streams your media library to Plex clients.",
+      "homepage": "https://www.plex.tv/your-media/",
+      "category": "selfhosted",
+      "source": "winget",
+      "icon": "icons/plex.plexmediaserver.png"
     },
     {
       "id": "LizardByte.Sunshine",
@@ -1947,14 +2187,44 @@
       "icon": "icons/google.googledrive.png"
     },
     {
-      "id": "Hugo.Hugo.Extended",
-      "name": "Hugo",
-      "publisher": "The Hugo Authors",
-      "description": "Hugo is a fast static site generator written in Go.",
-      "homepage": "https://gohugo.io/",
-      "category": "development",
+      "id": "Google.EarthPro",
+      "name": "Google Earth Pro",
+      "publisher": "Google",
+      "description": "Google Earth Pro explores satellite imagery, maps, and 3D terrain.",
+      "homepage": "https://www.google.com/earth/about/",
+      "category": "utilities",
       "source": "winget",
-      "icon": "icons/hugo.hugo.extended.png"
+      "icon": "icons/google.earthpro.png"
+    },
+    {
+      "id": "Grammarly.Grammarly",
+      "name": "Grammarly",
+      "publisher": "Grammarly",
+      "description": "Grammarly checks spelling, grammar, and tone while you type in Windows apps.",
+      "homepage": "https://www.grammarly.com/desktop/windows",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/grammarly.grammarly.png"
+    },
+    {
+      "id": "Greenshot.Greenshot",
+      "name": "Greenshot",
+      "publisher": "Greenshot",
+      "description": "Greenshot captures screenshots and lets you annotate, crop, or upload them.",
+      "homepage": "https://getgreenshot.org/",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/greenshot.greenshot.png"
+    },
+    {
+      "id": "LIGHTNINGUK.ImgBurn",
+      "name": "ImgBurn",
+      "publisher": "LIGHTNING UK!",
+      "description": "ImgBurn writes and creates CD, DVD, and Blu-ray images.",
+      "homepage": "https://www.imgburn.com/index.php?act=download",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/lightninguk.imgburn.png"
     },
     {
       "id": "Tonec.InternetDownloadManager",
@@ -1967,6 +2237,16 @@
       "icon": "icons/tonec.internetdownloadmanager.png"
     },
     {
+      "id": "DominikReichl.KeePass",
+      "name": "KeePass",
+      "publisher": "Dominik Reichl",
+      "description": "KeePass is an offline password manager that stores credentials in an encrypted database.",
+      "homepage": "https://keepass.info/",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/dominikreichl.keepass.png"
+    },
+    {
       "id": "KeePassXCTeam.KeePassXC",
       "name": "KeePassXC",
       "publisher": "KeePassXC Team",
@@ -1977,6 +2257,26 @@
       "icon": "icons/keepassxcteam.keepassxc.png"
     },
     {
+      "id": "CodeJelly.Launchy",
+      "name": "Launchy",
+      "publisher": "Code Jelly",
+      "description": "Launchy is a keyboard launcher that opens apps, files, and bookmarks from a quick search.",
+      "homepage": "https://www.launchy.net/",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/codejelly.launchy.png"
+    },
+    {
+      "id": "LocalSend.LocalSend",
+      "name": "LocalSend",
+      "publisher": "Tien Do Nam",
+      "description": "LocalSend shares files and text with nearby devices over the local network without an account.",
+      "homepage": "https://localsend.org/",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/localsend.localsend.png"
+    },
+    {
       "id": "M2Team.NanaZip",
       "name": "NanaZip",
       "publisher": "Kenji Mouri",
@@ -1985,6 +2285,16 @@
       "category": "utilities",
       "source": "winget",
       "icon": "icons/m2team.nanazip.png"
+    },
+    {
+      "id": "NVAccess.NVDA",
+      "name": "NVDA",
+      "publisher": "NV Access",
+      "description": "NVDA is a free screen reader for Windows for blind and low-vision users.",
+      "homepage": "https://www.nvaccess.org",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/nvaccess.nvda.png"
     },
     {
       "id": "Oracle.VirtualBox",
@@ -2087,6 +2397,26 @@
       "icon": "icons/teamviewer.teamviewer.svg"
     },
     {
+      "id": "CodeSector.TeraCopy",
+      "name": "TeraCopy",
+      "publisher": "Code Sector",
+      "description": "TeraCopy copies and moves large files with verification and pause and resume support.",
+      "homepage": "https://codesector.com/teracopy",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/codesector.teracopy.png"
+    },
+    {
+      "id": "GlavSoft.TightVNC",
+      "name": "TightVNC",
+      "publisher": "GlavSoft LLC.",
+      "description": "TightVNC is a remote desktop tool for accessing another computer over a network.",
+      "homepage": "https://www.tightvnc.com/",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/glavsoft.tightvnc.png"
+    },
+    {
       "id": "Ghisler.TotalCommander",
       "name": "Total Commander",
       "publisher": "Ghisler Software GmbH",
@@ -2105,6 +2435,16 @@
       "category": "utilities",
       "source": "winget",
       "icon": "icons/jamsoftware.treesize.free.png"
+    },
+    {
+      "id": "uvncbvba.UltraVNC",
+      "name": "UltraVNC",
+      "publisher": "uvnc bvba",
+      "description": "UltraVNC is a remote desktop tool for viewing and controlling another Windows PC.",
+      "homepage": "https://uvnc.com/downloads/ultravnc.html",
+      "category": "utilities",
+      "source": "winget",
+      "icon": "icons/uvncbvba.ultravnc.png"
     },
     {
       "id": "Devolutions.UniGetUI",
@@ -2157,6 +2497,16 @@
       "icon": "icons/klocman.bulkcrapuninstaller.png"
     },
     {
+      "id": "Piriform.CCleaner",
+      "name": "CCleaner",
+      "publisher": "Piriform",
+      "description": "CCleaner removes temporary files and cleans browser and system traces.",
+      "homepage": "https://www.ccleaner.com/ccleaner",
+      "category": "system",
+      "source": "winget",
+      "icon": "icons/piriform.ccleaner.png"
+    },
+    {
       "id": "CrystalDewWorld.CrystalDiskInfo",
       "name": "CrystalDiskInfo",
       "publisher": "Crystal Dew World",
@@ -2197,6 +2547,16 @@
       "icon": "icons/flux.flux.png"
     },
     {
+      "id": "Glarysoft.GlaryUtilities",
+      "name": "Glary Utilities",
+      "publisher": "Glarysoft Ltd",
+      "description": "Glary Utilities bundles cleanup, registry, and system maintenance tools.",
+      "homepage": "https://www.glarysoft.com/",
+      "category": "system",
+      "source": "winget",
+      "icon": "icons/glarysoft.glaryutilities.png"
+    },
+    {
       "id": "glzr-io.glazewm",
       "name": "GlazeWM",
       "publisher": "Glzr Software Pte. Ltd.",
@@ -2207,14 +2567,14 @@
       "icon": "icons/glzr-io.glazewm.svg"
     },
     {
-      "id": "sylikc.JPEGView",
-      "name": "JPEG View",
-      "publisher": "Kevin M (sylikc)",
-      "description": "JPEGView is a lightweight image viewer with basic editing and slideshow features.",
-      "homepage": "https://github.com/sylikc/jpegview",
-      "category": "multimedia",
+      "id": "MHNexus.HxD",
+      "name": "HxD",
+      "publisher": "Maël Hörz",
+      "description": "HxD is a free hex editor that allows you to edit, view, search, and analyze binary files.",
+      "homepage": "https://mh-nexus.de/en/hxd/",
+      "category": "system",
       "source": "winget",
-      "icon": "icons/sylikc.jpegview.png"
+      "icon": "icons/mhnexus.hxd.png"
     },
     {
       "id": "MiniTool.PartitionWizard.Free",
@@ -2287,6 +2647,16 @@
       "icon": "icons/openrgb.openrgb.png"
     },
     {
+      "id": "Open-Shell.Open-Shell-Menu",
+      "name": "Open-Shell",
+      "publisher": "The Open-Shell Team",
+      "description": "Open-Shell restores the classic Start menu and Explorer features in Windows.",
+      "homepage": "https://open-shell.github.io/Open-Shell-Menu/",
+      "category": "system",
+      "source": "winget",
+      "icon": "icons/open-shell.open-shell-menu.png"
+    },
+    {
       "id": "Fleex255.PolicyPlus",
       "name": "Policy Plus",
       "publisher": "Fleex255",
@@ -2305,6 +2675,16 @@
       "category": "system",
       "source": "winget",
       "icon": "icons/bitsum.processlasso.png"
+    },
+    {
+      "id": "RevoUninstaller.RevoUninstaller",
+      "name": "Revo Uninstaller",
+      "publisher": "VS Revo Group, Ltd.",
+      "description": "Revo Uninstaller removes programs and leftover files and registry entries.",
+      "homepage": "https://www.revouninstaller.com/products/revo-uninstaller-free/",
+      "category": "system",
+      "source": "winget",
+      "icon": "icons/revouninstaller.revouninstaller.png"
     },
     {
       "id": "WhirlwindFX.SignalRgb",
@@ -2337,6 +2717,16 @@
       "icon": "icons/startisback.startallback.png"
     },
     {
+      "id": "WinsiderSS.SystemInformer",
+      "name": "System Informer",
+      "publisher": "Winsider Seminars & Solutions, Inc.",
+      "description": "System Informer is a system monitoring and debugging tool for Windows.",
+      "homepage": "https://system-informer.com/",
+      "category": "system",
+      "source": "winget",
+      "icon": "icons/winsiderss.systeminformer.png"
+    },
+    {
       "id": "CharlesMilette.TranslucentTB",
       "name": "TranslucentTB",
       "publisher": "Charles Milette",
@@ -2345,6 +2735,16 @@
       "category": "system",
       "source": "winget",
       "icon": "icons/charlesmilette.translucenttb.png"
+    },
+    {
+      "id": "WinDirStat.WinDirStat",
+      "name": "WinDirStat",
+      "publisher": "The WinDirStat Team",
+      "description": "WinDirStat shows disk usage as a treemap so you can find large files and folders.",
+      "homepage": "https://github.com/windirstat/windirstat/releases/",
+      "category": "system",
+      "source": "winget",
+      "icon": "icons/windirstat.windirstat.png"
     },
     {
       "id": "WiseCleaner.WiseProgramUninstaller",
@@ -2357,14 +2757,14 @@
       "icon": "icons/wisecleaner.wiseprogramuninstaller.png"
     },
     {
-      "id": "MHNexus.HxD",
-      "name": "HxD",
-      "publisher": "Maël Hörz",
-      "description": "HxD is a free hex editor that allows you to edit, view, search, and analyze binary files.",
-      "homepage": "https://mh-nexus.de/en/hxd/",
+      "id": "AntibodySoftware.WizTree",
+      "name": "WizTree",
+      "publisher": "Antibody Software",
+      "description": "WizTree scans drives and shows which files and folders use the most disk space.",
+      "homepage": "https://diskanalyzer.com/",
       "category": "system",
       "source": "winget",
-      "icon": "icons/mhnexus.hxd.png"
+      "icon": "icons/antibodysoftware.wiztree.png"
     }
   ]
 }

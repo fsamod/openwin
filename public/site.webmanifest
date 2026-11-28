@@ -1,7 +1,7 @@
 {
   "name": "OpenWin",
   "short_name": "OpenWin",
-  "description": "Pick Windows apps and copy exact winget install commands.",
+  "description": "Pick Windows apps and build one silent PowerShell installer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#0b0d10" />
+    <meta name="theme-color" content="#0b0e12" />
     <script src="./theme-init.js"></script>
     <meta
       name="description"
@@ -66,7 +66,7 @@
             OpenWin checks its own catalog and command generation. It does not verify that an app is
             safe, and it does not replace winget or the Microsoft Store.
           </p>
-          <p class="page-meta">Last updated: 10 November 2026</p>
+          <p class="page-meta">Last updated: 23 November 2026</p>
 
           <h2>What OpenWin checks</h2>
           <ul>
@@ -77,7 +77,7 @@
               resolved at that time.
             </li>
             <li>Icons are served from this site. The app picker makes no third-party requests.</li>
-            <li>Commands are generated in your browser and shown before you copy them.</li>
+            <li>The installer script is generated in your browser and shown before you copy it.</li>
           </ul>
           <p>
             Resolving a package ID means winget or the Microsoft Store recognizes it. It does not
@@ -104,14 +104,20 @@
             checks.
           </p>
 
-          <h2>What the generated command does</h2>
-          <pre>winget install --id "Brave.Brave" --source winget --exact --accept-package-agreements --accept-source-agreements --disable-interactivity</pre>
+          <h2>What the installer does</h2>
+          <pre>winget install --id "Brave.Brave" --source winget --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity</pre>
           <ul>
+            <li>
+              The script writes itself to a temporary file and asks Windows for administrator
+              rights once. Every install then runs in that one elevated window, so Windows does not
+              prompt for each app.
+            </li>
             <li>
               <code>--id</code> and <code>--exact</code> select the exact package ID instead of a
               search result.
             </li>
             <li><code>--source</code> selects the winget or Microsoft Store source.</li>
+            <li><code>--silent</code> asks each installer to run without its own windows.</li>
             <li>
               <code>--accept-package-agreements</code> and
               <code>--accept-source-agreements</code> accept the publisher and source agreements
@@ -120,8 +126,13 @@
             <li><code>--disable-interactivity</code> prevents interactive prompts during the install.</li>
           </ul>
           <p>
-            OpenWin never runs these commands. Your browser cannot run winget. The command changes
-            your PC only when you paste it into a terminal and run it.
+            The script shows a terminal progress view and lists each app as it finishes. The winget
+            output goes to a log file in <code>%TEMP%</code>, and the summary lists anything that
+            failed.
+          </p>
+          <p>
+            OpenWin never runs the script. Your browser cannot run winget. The script changes your
+            PC only when you paste it into a terminal and run it.
           </p>
 
           <h2>Site security</h2>

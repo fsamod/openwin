@@ -1,44 +1,46 @@
 import { toggleTheme } from './theme.js';
 
 const canvas = document.getElementById('ropeCanvas');
+const hit = document.getElementById('ropeHit');
 
-if (canvas) {
-  initRope(canvas);
+if (canvas && hit) {
+  initRope(canvas, hit);
 }
 
-function initRope(canvasElement) {
+function initRope(canvasElement, hitElement) {
   const context = canvasElement.getContext('2d');
   if (!context) {
     return;
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const width = 140;
-  const height = 104;
+  const width = 260;
+  const height = 170;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const anchor = { x: width / 2, y: 9 };
-  const segmentCount = 10;
-  const segmentLength = 6.6;
+  const anchor = { x: 150, y: 8 };
+  const pullRadiusX = 100;
+  const pullRadiusY = 150;
+  const segmentCount = 12;
+  const segmentLength = 5.9;
   const restLength = segmentCount * segmentLength;
-  const stiffness = 0.32;
-  const gravity = 0.24;
-  const damping = 0.985;
-  const restStiffness = 0.08;
-  const grabRadius = 30;
-  const repelRadius = 30;
-  const repelStart = 2;
-  const repelEnd = segmentCount - 3;
-  const darkColorStops = [
+  const restTipY = anchor.y + restLength;
+  const gravity = 0.2;
+  const damping = 0.994;
+  const iterations = 6;
+  const stiffness = 0.55;
+  const grabRadius = 26;
+  const magnetRadius = 70;
+  const darkStops = [
     { at: 0, rgb: [139, 152, 169] },
-    { at: 0.35, rgb: [231, 237, 245] },
-    { at: 0.65, rgb: [139, 152, 169] },
-    { at: 1, rgb: [42, 54, 68] }
+    { at: 0.45, rgb: [231, 237, 245] },
+    { at: 0.78, rgb: [110, 168, 255] },
+    { at: 1, rgb: [59, 130, 246] }
   ];
-  const lightColorStops = [
+  const lightStops = [
     { at: 0, rgb: [100, 116, 139] },
-    { at: 0.35, rgb: [37, 99, 235] },
-    { at: 0.65, rgb: [71, 85, 105] },
-    { at: 1, rgb: [15, 23, 42] }
+    { at: 0.45, rgb: [37, 99, 235] },
+    { at: 0.78, rgb: [29, 78, 216] },
+    { at: 1, rgb: [30, 58, 138] }
   ];
 
   canvasElement.width = width * dpr;
@@ -56,38 +58,42 @@ function initRope(canvasElement) {
     });
   }
 
-  const pointer = { x: anchor.x, y: anchor.y + restLength };
-  const pointerVelocity = { x: 0, y: 0 };
+  const pointer = { x: anchor.x, y: restTipY };
+  const velocity = { x: 0, y: 0 };
 
   let grabbedIndex = null;
   let hovering = false;
+  let magnetic = false;
   let frame = null;
-  let lastFrameTime = 0;
+  let lastTime = 0;
   let accumulator = 0;
   let idleFrames = 0;
-  let settleFrames = 0;
-  let frameCount = 0;
-  let baselineReady = false;
-  let baselineLength = restLength;
-  let baselineTipY = anchor.y + restLength;
   let displayedPull = 0;
+  let knobScale = 1;
   let dragDistance = 0;
-  let motionX = Number.isFinite(window.screenX) ? window.screenX : 0;
-  let motionY = Number.isFinite(window.screenY) ? window.screenY : 0;
-  let motionTime = 0;
-  let motionVelocityX = 0;
-  let motionVelocityY = 0;
-  let leanX = 0;
-  let leanY = 0;
-  let motionTimer = null;
+  let lastMoveTime = 0;
 
   function toCanvasPoint(event) {
     const rect = canvasElement.getBoundingClientRect();
     const scaleX = width / rect.width;
     const scaleY = height / rect.height;
+    const rawX = (event.clientX - rect.left) * scaleX;
+    const rawY = (event.clientY - rect.top) * scaleY;
+    const deltaX = rawX - anchor.x;
+    const deltaY = rawY - anchor.y;
+    const radiusX = deltaX / pullRadiusX;
+    const radiusY = deltaY / pullRadiusY;
+    const norm = Math.sqrt(radiusX * radiusX + radiusY * radiusY);
+    let scale = 1;
+
+    if (norm > 0.55) {
+      const eased = 0.55 + 0.45 * (1 - Math.exp(-(norm - 0.55) / 0.45));
+      scale = eased / norm;
+    }
+
     return {
-      x: Math.min(width - 6, Math.max(6, (event.clientX - rect.left) * scaleX)),
-      y: Math.min(height - 6, Math.max(6, (event.clientY - rect.top) * scaleY))
+      x: anchor.x + deltaX * scale,
+      y: Math.max(anchor.y + 2, anchor.y + deltaY * scale)
     };
   }
 
@@ -95,10 +101,9 @@ function initRope(canvasElement) {
     return document.documentElement.dataset.theme === 'light';
   }
 
-  function colorForPull(pull) {
+  function colorAt(pull) {
     const clamped = Math.min(1, Math.max(0, pull));
-    const light = isLightTheme();
-    const colorStops = light ? lightColorStops : darkColorStops;
+    const colorStops = isLightTheme() ? lightStops : darkStops;
 
     for (let index = 1; index < colorStops.length; index += 1) {
       const previous = colorStops[index - 1];
@@ -113,7 +118,7 @@ function initRope(canvasElement) {
       }
     }
 
-    return light ? 'rgb(15, 23, 42)' : 'rgb(42, 54, 68)';
+    return isLightTheme() ? 'rgb(30, 58, 138)' : 'rgb(59, 130, 246)';
   }
 
   function totalLength() {
@@ -127,17 +132,12 @@ function initRope(canvasElement) {
     return length;
   }
 
-  function captureBaseline() {
-    baselineLength = totalLength();
-    baselineTipY = points[points.length - 1].y;
-    baselineReady = true;
-  }
-
   function pullAmount() {
     const tip = points[points.length - 1];
-    const displacement = Math.hypot(tip.x - anchor.x, tip.y - baselineTipY);
-    const stretch = Math.max(0, totalLength() - baselineLength);
-    return Math.min(1, displacement / 48 + stretch / 36);
+    const drop = Math.max(0, tip.y - restTipY);
+    const side = Math.abs(tip.x - anchor.x);
+    const stretch = Math.max(0, totalLength() - restLength);
+    return Math.min(1, drop / 24 + side / 64 + stretch / 42);
   }
 
   function solveConstraint(first, second) {
@@ -169,34 +169,24 @@ function initRope(canvasElement) {
 
       point.previousX = point.x;
       point.previousY = point.y;
-      point.x += velocityX + leanX;
-      point.y += velocityY + gravity + leanY;
+      point.x += velocityX;
+      point.y += velocityY + gravity;
+    }
 
-      if (
-        hovering &&
-        grabbedIndex === null &&
-        index >= repelStart &&
-        index <= repelEnd &&
-        pointer.y < height * 0.68
-      ) {
-        const deltaX = point.x - pointer.x;
-        const deltaY = point.y - pointer.y;
-        const distance = Math.hypot(deltaX, deltaY);
+    if (magnetic && grabbedIndex === null) {
+      const tip = points[points.length - 1];
+      const deltaX = pointer.x - tip.x;
+      const deltaY = pointer.y - tip.y;
+      const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
 
-        if (distance > 0.001 && distance < repelRadius) {
-          const force = (1 - distance / repelRadius) * 1.4;
-          point.x += (deltaX / distance) * force;
-          point.y += (deltaY / distance) * force;
-        }
-      }
-
-      if (grabbedIndex === null && !hovering) {
-        point.x += (anchor.x - point.x) * restStiffness;
-        point.y += (anchor.y + index * segmentLength - point.y) * restStiffness;
+      if (distance > 2 && distance < magnetRadius) {
+        const pull = (1 - distance / magnetRadius) * 0.07;
+        tip.x += Math.min(1.4, Math.max(-1.4, deltaX * pull));
+        tip.y += Math.min(1.4, Math.max(-1.4, deltaY * pull));
       }
     }
 
-    for (let iteration = 0; iteration < 8; iteration += 1) {
+    for (let iteration = 0; iteration < iterations; iteration += 1) {
       for (let index = 0; index < points.length - 1; index += 1) {
         solveConstraint(points[index], points[index + 1]);
       }
@@ -208,13 +198,6 @@ function initRope(canvasElement) {
         points[grabbedIndex].x = pointer.x;
         points[grabbedIndex].y = pointer.y;
       }
-    }
-
-    const tip = points[points.length - 1];
-    const previous = points[points.length - 2];
-
-    if (grabbedIndex !== points.length - 1 && tip.y < previous.y) {
-      tip.x += tip.x >= previous.x ? 0.6 : -0.6;
     }
 
     for (const point of points) {
@@ -231,58 +214,92 @@ function initRope(canvasElement) {
     }
   }
 
+  function drawMount(light) {
+    context.beginPath();
+    if (typeof context.roundRect === 'function') {
+      context.roundRect(anchor.x - 9, 1, 18, 6.5, 2.5);
+    } else {
+      context.rect(anchor.x - 9, 1, 18, 6.5);
+    }
+    context.fillStyle = light ? '#cbd5e1' : '#2c3847';
+    context.fill();
+    context.lineWidth = 0.6;
+    context.strokeStyle = light ? '#aebbc9' : '#3d4d60';
+    context.stroke();
+
+    context.fillStyle = light ? '#8fa0b2' : '#5c6b7d';
+    context.beginPath();
+    context.arc(anchor.x - 4.5, 4.2, 0.9, 0, Math.PI * 2);
+    context.fill();
+    context.beginPath();
+    context.arc(anchor.x + 4.5, 4.2, 0.9, 0, Math.PI * 2);
+    context.fill();
+  }
+
   function draw() {
     context.clearRect(0, 0, width, height);
 
-    const tip = points[points.length - 1];
     const light = isLightTheme();
-    const color = colorForPull(displayedPull);
+    const tip = points[points.length - 1];
+    const tipColor = colorAt(displayedPull);
 
-    context.fillStyle = light ? '#94a3b8' : '#2b3745';
-    context.fillRect(anchor.x - 7, 2, 14, 4);
-    context.beginPath();
-    context.arc(anchor.x, 6, 2.2, 0, Math.PI * 2);
-    context.fillStyle = light ? '#64748b' : '#748396';
-    context.fill();
+    drawMount(light);
 
-    traceRope();
     context.lineCap = 'round';
     context.lineJoin = 'round';
-    context.strokeStyle = 'rgba(0, 0, 0, 0.4)';
-    context.lineWidth = 4.5;
-    context.stroke();
+
+    for (let index = 1; index < points.length; index += 1) {
+      const previous = points[index - 1];
+      const point = points[index];
+      const progress = index / segmentCount;
+      const lineWidth = 3 - progress * 0.5;
+
+      context.beginPath();
+      context.moveTo(previous.x, previous.y);
+      context.lineTo(point.x, point.y);
+      context.lineWidth = lineWidth + 1.5;
+      context.strokeStyle = light ? 'rgba(15, 23, 42, 0.18)' : 'rgba(0, 0, 0, 0.5)';
+      context.stroke();
+    }
+
+    for (let index = 1; index < points.length; index += 1) {
+      const previous = points[index - 1];
+      const point = points[index];
+      const progress = index / segmentCount;
+
+      context.beginPath();
+      context.moveTo(previous.x, previous.y);
+      context.lineTo(point.x, point.y);
+      context.lineWidth = 3 - progress * 0.5;
+      context.strokeStyle = colorAt(displayedPull * progress);
+      context.stroke();
+    }
 
     traceRope();
-    context.strokeStyle = color;
-    context.lineWidth = 3;
-    context.stroke();
-
-    traceRope();
-    context.setLineDash([2, 3]);
-    context.strokeStyle = light ? 'rgba(255, 255, 255, 0.5)' : 'rgba(255, 255, 255, 0.22)';
+    context.strokeStyle = light ? 'rgba(255, 255, 255, 0.5)' : 'rgba(255, 255, 255, 0.14)';
     context.lineWidth = 0.8;
     context.stroke();
-    context.setLineDash([]);
+
+    const radius = 5.4 * knobScale;
 
     context.beginPath();
-    context.arc(tip.x, tip.y, 4.4, 0, Math.PI * 2);
-    context.fillStyle = color;
+    context.arc(tip.x, tip.y, radius, 0, Math.PI * 2);
+    context.fillStyle = tipColor;
     context.fill();
-    context.strokeStyle = light ? 'rgba(255, 255, 255, 0.75)' : 'rgba(255, 255, 255, 0.35)';
+    context.strokeStyle = light ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.45)';
     context.lineWidth = 1;
     context.stroke();
 
     context.beginPath();
-    context.arc(tip.x, tip.y, 1.7, 0, Math.PI * 2);
-    context.fillStyle = light ? '#ffffff' : '#090c10';
+    context.arc(tip.x - radius * 0.34, tip.y - radius * 0.38, radius * 0.28, 0, Math.PI * 2);
+    context.fillStyle = light ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.38)';
     context.fill();
   }
 
-  function updateRopeLabel() {
-    canvasElement.setAttribute(
-      'aria-label',
-      isLightTheme() ? 'Switch to dark theme' : 'Switch to light theme'
-    );
+  function updateLabel() {
+    const light = isLightTheme();
+    hitElement.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    hitElement.setAttribute('aria-pressed', String(light));
   }
 
   function kineticEnergy() {
@@ -295,87 +312,28 @@ function initRope(canvasElement) {
     return energy;
   }
 
-  function sampleWindowMotion(now) {
-    const nextX = Number.isFinite(window.screenX) ? window.screenX : motionX;
-    const nextY = Number.isFinite(window.screenY) ? window.screenY : motionY;
-    const deltaX = nextX - motionX;
-    const deltaY = nextY - motionY;
-    const elapsed = Math.min(250, Math.max(8, now - motionTime));
-    motionX = nextX;
-    motionY = nextY;
-    motionTime = now;
-
-    if (deltaX === 0 && deltaY === 0) {
-      const decay = Math.exp(-elapsed / 100);
-      motionVelocityX *= decay;
-      motionVelocityY *= decay;
-    } else {
-      const blend = 1 - Math.exp(-elapsed / 90);
-      motionVelocityX += ((deltaX / elapsed) * 1000 - motionVelocityX) * blend;
-      motionVelocityY += ((deltaY / elapsed) * 1000 - motionVelocityY) * blend;
-    }
-
-    const targetLeanX = Math.max(-0.12, Math.min(0.12, -motionVelocityX * 0.0001));
-    const targetLeanY = Math.max(-0.3, Math.min(0.3, -motionVelocityY * 0.0003));
-    const follow = 1 - Math.exp(-elapsed / 90);
-    leanX += (targetLeanX - leanX) * follow;
-    leanY += (targetLeanY - leanY) * follow;
-
-    return deltaX !== 0 || deltaY !== 0;
-  }
-
-  function watchWindowMotion() {
-    if (sampleWindowMotion(window.performance.now())) {
-      idleFrames = 0;
-      start();
-    }
-  }
-
-  function startMotionWatch() {
-    if (reduceMotion || motionTimer !== null) {
-      return;
-    }
-
-    motionX = Number.isFinite(window.screenX) ? window.screenX : 0;
-    motionY = Number.isFinite(window.screenY) ? window.screenY : 0;
-    motionVelocityX = 0;
-    motionVelocityY = 0;
-    leanX = 0;
-    leanY = 0;
-    motionTime = window.performance.now();
-    motionTimer = window.setInterval(watchWindowMotion, 90);
-    start();
-  }
-
-  function stopMotionWatch() {
-    if (motionTimer === null) {
-      return;
-    }
-
-    window.clearInterval(motionTimer);
-    motionTimer = null;
-  }
-
   function shouldContinue() {
-    if (grabbedIndex !== null || hovering) {
+    if (grabbedIndex !== null) {
       return true;
     }
 
-    if (kineticEnergy() > 0.02 || Math.abs(leanX) > 0.001 || Math.abs(leanY) > 0.001) {
+    if (
+      kineticEnergy() > 0.015 ||
+      displayedPull > 0.002 ||
+      Math.abs(knobScale - 1) > 0.005
+    ) {
       idleFrames = 0;
       return true;
     }
 
     idleFrames += 1;
-    return idleFrames < 60;
+    return idleFrames < 30;
   }
 
   function tick(now) {
     frame = null;
-    sampleWindowMotion(now);
-    frameCount += 1;
-    const elapsed = Math.max(0, Math.min(now - lastFrameTime, 50));
-    lastFrameTime = now;
+    const elapsed = Math.max(0, Math.min(now - lastTime, 50));
+    lastTime = now;
     accumulator += elapsed;
 
     let steps = 0;
@@ -385,22 +343,11 @@ function initRope(canvasElement) {
       steps += 1;
     }
 
-    if (!baselineReady) {
-      if (grabbedIndex === null && !hovering && kineticEnergy() < 0.08) {
-        settleFrames += 1;
-      } else {
-        settleFrames = 0;
-      }
+    const targetPull = grabbedIndex !== null ? pullAmount() : 0;
+    displayedPull += (targetPull - displayedPull) * 0.2;
 
-      if (settleFrames > 20 || (frameCount > 120 && grabbedIndex === null && !hovering)) {
-        captureBaseline();
-      }
-    }
-
-    if (baselineReady) {
-      const targetPull = grabbedIndex !== null || hovering ? pullAmount() : 0;
-      displayedPull += (targetPull - displayedPull) * 0.25;
-    }
+    const targetKnob = grabbedIndex !== null ? 1.18 : hovering ? 1.14 : magnetic ? 1.06 : 1;
+    knobScale += (targetKnob - knobScale) * 0.2;
 
     draw();
 
@@ -416,17 +363,56 @@ function initRope(canvasElement) {
       return;
     }
 
-    lastFrameTime = window.performance.now();
+    lastTime = window.performance.now();
     frame = window.requestAnimationFrame(tick);
+  }
+
+  function nearestPoint(position) {
+    let nearestIndex = null;
+    let nearestSquared = Infinity;
+
+    for (let index = 1; index < points.length; index += 1) {
+      const deltaX = points[index].x - position.x;
+      const deltaY = points[index].y - position.y;
+      const squared = deltaX * deltaX + deltaY * deltaY;
+
+      if (squared < nearestSquared) {
+        nearestSquared = squared;
+        nearestIndex = index;
+      }
+    }
+
+    return { index: nearestIndex, distance: Math.sqrt(nearestSquared) };
+  }
+
+  function updateHover(position) {
+    if (grabbedIndex !== null) {
+      return;
+    }
+
+    const nearest = nearestPoint(position);
+    hovering = nearest.distance < grabRadius;
+    magnetic = nearest.distance < magnetRadius;
+    hitElement.classList.toggle('is-hover', hovering);
+
+    if (hovering || magnetic) {
+      start();
+    }
   }
 
   function handlePointerMove(event) {
     const next = toCanvasPoint(event);
-    pointerVelocity.x = next.x - pointer.x;
-    pointerVelocity.y = next.y - pointer.y;
+    const now = window.performance.now();
+    const elapsed = Math.max(8, now - lastMoveTime);
+    const deltaX = next.x - pointer.x;
+    const deltaY = next.y - pointer.y;
+
+    velocity.x += (deltaX / elapsed - velocity.x) * 0.55;
+    velocity.y += (deltaY / elapsed - velocity.y) * 0.55;
+    lastMoveTime = now;
 
     if (grabbedIndex !== null) {
-      dragDistance += Math.hypot(pointerVelocity.x, pointerVelocity.y);
+      dragDistance += Math.hypot(deltaX, deltaY);
     }
 
     pointer.x = next.x;
@@ -435,11 +421,8 @@ function initRope(canvasElement) {
     if (grabbedIndex !== null) {
       points[grabbedIndex].x = pointer.x;
       points[grabbedIndex].y = pointer.y;
-    }
-
-    if (grabbedIndex === null) {
-      hovering = true;
-      start();
+    } else {
+      updateHover(next);
     }
   }
 
@@ -450,38 +433,28 @@ function initRope(canvasElement) {
     }
 
     const position = toCanvasPoint(event);
-    let nearestIndex = null;
-    let nearestDistance = grabRadius;
+    const nearest = nearestPoint(position);
 
-    for (let index = 1; index < points.length; index += 1) {
-      const distance = Math.hypot(points[index].x - position.x, points[index].y - position.y);
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = index;
-      }
-    }
-
-    if (nearestIndex === null) {
+    if (nearest.index === null || nearest.distance > grabRadius) {
       return;
     }
 
     event.preventDefault();
-    if (!baselineReady) {
-      captureBaseline();
-    }
     pointer.x = position.x;
     pointer.y = position.y;
-    pointerVelocity.x = 0;
-    pointerVelocity.y = 0;
+    velocity.x = 0;
+    velocity.y = 0;
     dragDistance = 0;
-    grabbedIndex = nearestIndex;
+    lastMoveTime = window.performance.now();
+    grabbedIndex = nearest.index;
     points[grabbedIndex].invMass = 0;
-    canvasElement.setPointerCapture(event.pointerId);
-    canvasElement.classList.add('is-pulling');
+    hitElement.setPointerCapture(event.pointerId);
+    hitElement.classList.add('is-pulling');
+    hitElement.classList.remove('is-hover');
     start();
   }
 
-  function releasePointer(event) {
+  function releasePointer(event, cancelled) {
     if (grabbedIndex === null) {
       return;
     }
@@ -489,45 +462,52 @@ function initRope(canvasElement) {
     const pull = pullAmount();
     const point = points[grabbedIndex];
     point.invMass = 1;
-    point.previousX = point.x - Math.max(-14, Math.min(14, pointerVelocity.x)) * 0.9;
-    point.previousY = point.y - Math.max(-14, Math.min(14, pointerVelocity.y)) * 0.9;
+    point.previousX = point.x - Math.max(-10, Math.min(10, velocity.x * 16));
+    point.previousY = point.y - Math.max(-10, Math.min(10, velocity.y * 16));
     grabbedIndex = null;
-    hovering = false;
     idleFrames = 0;
-    canvasElement.classList.remove('is-pulling');
+    hitElement.classList.remove('is-pulling');
 
-    if (canvasElement.hasPointerCapture(event.pointerId)) {
-      canvasElement.releasePointerCapture(event.pointerId);
+    if (hitElement.hasPointerCapture(event.pointerId)) {
+      hitElement.releasePointerCapture(event.pointerId);
     }
 
-    if (pull > 0.55 && dragDistance > 12) {
+    if (!cancelled && (dragDistance < 8 || (pull > 0.5 && dragDistance > 10))) {
       toggleTheme();
+    }
+
+    const rect = hitElement.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+
+    if (inside) {
+      updateHover(pointer);
+    } else {
+      hovering = false;
+      magnetic = false;
+      hitElement.classList.remove('is-hover');
     }
 
     start();
   }
 
-  canvasElement.addEventListener('pointerenter', (event) => {
-    if (grabbedIndex !== null) {
-      return;
-    }
-
+  hitElement.addEventListener('pointerenter', (event) => {
     const position = toCanvasPoint(event);
     pointer.x = position.x;
     pointer.y = position.y;
-    hovering = true;
-    start();
+    updateHover(position);
   });
 
-  canvasElement.addEventListener('pointermove', handlePointerMove);
-  canvasElement.addEventListener('pointerdown', handlePointerDown);
-  canvasElement.addEventListener('pointerup', releasePointer);
-  canvasElement.addEventListener('pointercancel', releasePointer);
-  canvasElement.addEventListener('pointerleave', () => {
+  hitElement.addEventListener('pointermove', handlePointerMove);
+  hitElement.addEventListener('pointerdown', handlePointerDown);
+  hitElement.addEventListener('pointerup', (event) => releasePointer(event, false));
+  hitElement.addEventListener('pointercancel', (event) => releasePointer(event, true));
+  hitElement.addEventListener('pointerleave', () => {
     if (grabbedIndex === null) {
       hovering = false;
+      magnetic = false;
+      hitElement.classList.remove('is-hover');
+      start();
     }
-    start();
   });
 
   window.addEventListener('resize', () => {
@@ -537,7 +517,13 @@ function initRope(canvasElement) {
     draw();
   });
 
-  canvasElement.addEventListener('keydown', (event) => {
+  hitElement.addEventListener('click', (event) => {
+    if (event.detail === 0) {
+      toggleTheme();
+    }
+  });
+
+  hitElement.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       toggleTheme();
@@ -545,22 +531,13 @@ function initRope(canvasElement) {
   });
 
   window.addEventListener('openwin:themechange', () => {
-    updateRopeLabel();
+    updateLabel();
+    points[points.length - 1].previousY += 1.2;
     draw();
     start();
   });
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopMotionWatch();
-      return;
-    }
-
-    startMotionWatch();
-  });
-
-  updateRopeLabel();
+  updateLabel();
   draw();
   start();
-  startMotionWatch();
 }

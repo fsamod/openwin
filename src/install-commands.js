@@ -1,13 +1,14 @@
 import { SAFE_PACKAGE_ID, SOURCES } from './catalog.js';
 
-const WINGET_FLAGS = [
+export const WINGET_FLAGS = [
   '--exact',
+  '--silent',
   '--accept-package-agreements',
   '--accept-source-agreements',
   '--disable-interactivity'
 ];
 
-function assertApp(app) {
+export function assertInstallableApp(app) {
   if (!app || typeof app.id !== 'string' || !SAFE_PACKAGE_ID.test(app.id)) {
     throw new TypeError(`Invalid package ID: ${app && app.id}`);
   }
@@ -17,7 +18,7 @@ function assertApp(app) {
 }
 
 export function buildInstallCommand(app) {
-  assertApp(app);
+  assertInstallableApp(app);
   return `winget install --id "${app.id}" --source ${app.source} ${WINGET_FLAGS.join(' ')}`;
 }
 

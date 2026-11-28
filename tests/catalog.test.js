@@ -12,10 +12,10 @@ const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
 const categoryIds = new Set(catalog.categories.map((category) => category.id));
 const appsById = new Map(catalog.apps.map((app) => [app.id, app]));
 
-test('catalog contains the fixed 231 apps in 11 categories', () => {
-  assert.equal(catalog.apps.length, 231);
+test('catalog contains the fixed 271 apps in 11 categories', () => {
+  assert.equal(catalog.apps.length, 271);
   assert.equal(catalog.categories.length, 11);
-  assert.equal(catalog.meta.count, 231);
+  assert.equal(catalog.meta.count, 271);
   assert.equal(catalog.meta.categories, 11);
 });
 
@@ -131,12 +131,13 @@ test('only known beta entries are marked as previews', () => {
   assert.deepEqual(previews, ['TeamSpeakSystems.TeamSpeakClient.Beta.6']);
 });
 
-test('all 231 catalog apps generate exact winget commands', () => {
+test('all 271 catalog apps generate exact silent winget commands', () => {
   const commands = buildCommandText(catalog.apps).split('\n');
 
-  assert.equal(commands.length, 231);
+  assert.equal(commands.length, 271);
 
   for (const [index, app] of catalog.apps.entries()) {
     assert.equal(commands[index], buildInstallCommand(app), `command mismatch for ${app.id}`);
+    assert.match(commands[index], / --silent /, `${app.id} installs silently`);
   }
 });
