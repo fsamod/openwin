@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 - 2026-11-28
+
+- Added quick-pick bundles for a fresh PC, development, gaming, and student setups. They add their apps to the current selection without clearing it.
+- Added select-all-shown and clear-selection tools. Select all follows the active search and category filter.
+- The installer now refreshes winget sources first, retries a failed app once, and treats reboot-required exit codes as a successful install with a restart reminder.
+- App details now show the catalog check date and link to a pre-filled GitHub issue with the package name, ID, and source.
+- Added optional GoatCounter traffic counts for page views and the `installer-copied` event. It is off until `GOATCOUNTER_URL` is set, and the CSP only allows the configured site.
+- Updated the privacy page and site copy for the new traffic counts.
+
 ## 1.2.0 - 2026-11-23
 
 - The picker now builds one PowerShell installer. It asks for administrator rights once, installs every app silently, and shows a live terminal list of what finished and what is left.

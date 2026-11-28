@@ -73,6 +73,11 @@ test('the app picker has canonical and social metadata', () => {
   assert.match(html, /name="referrer" content="strict-origin-when-cross-origin"/);
   assert.match(html, /id="categorySelect"/);
   assert.match(html, /id="dialogPreview"/);
+  assert.match(html, /id="presetBar"/);
+  assert.match(html, /id="selectAllBtn"/);
+  assert.match(html, /id="clearSelectionBtn"/);
+  assert.match(html, /id="dialogVerified"/);
+  assert.match(html, /id="dialogReport"/);
 });
 
 test('every page uses the open-window icon set', () => {
@@ -142,7 +147,7 @@ test('information pages have canonical URLs and current-page navigation', () => 
   }
 });
 
-test('the privacy page documents storage, URL fragments, and hosting logs', () => {
+test('the privacy page documents storage, URL fragments, traffic counts, and hosting logs', () => {
   const html = readPage('privacy.html');
 
   for (const phrase of [
@@ -152,12 +157,15 @@ test('the privacy page documents storage, URL fragments, and hosting logs', () =
     'localStorage',
     '#apps=',
     'GitHub Pages',
+    'GoatCounter',
+    'installer-copied',
+    'does not store IP addresses',
     'fsamod@proton.me'
   ]) {
     assert.ok(html.includes(phrase), `privacy page mentions ${phrase}`);
   }
 
-  assert.match(html, /no accounts, cookies, analytics/i);
+  assert.match(html, /no accounts, cookies, ads, or personal tracking/i);
 });
 
 test('the security page separates OpenWin checks from winget and Store checks', () => {

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "fresh",
+    "apps": [
+      "Google.Chrome",
+      "7zip.7zip",
+      "VideoLAN.VLC",
+      "Adobe.Acrobat.Reader.64-bit",
+      "Notepad++.Notepad++",
+      "voidtools.Everything",
+      "Microsoft.PowerToys"
+    ]
+  },
+  {
+    "id": "developer",
+    "apps": [
+      "Microsoft.VisualStudioCode",
+      "Git.Git",
+      "OpenJS.NodeJS.LTS",
+      "Python.Python.3.14",
+      "Microsoft.PowerShell",
+      "Microsoft.WindowsTerminal",
+      "GitHub.cli",
+      "Docker.DockerDesktop"
+    ]
+  },
+  {
+    "id": "gaming",
+    "apps": [
+      "Valve.Steam",
+      "EpicGames.EpicGamesLauncher",
+      "GOG.Galaxy",
+      "Discord.Discord",
+      "Blizzard.BattleNet",
+      "ElectronicArts.EADesktop",
+      "Ubisoft.Connect",
+      "Playnite.Playnite"
+    ]
+  },
+  {
+    "id": "student",
+    "apps": [
+      "TheDocumentFoundation.LibreOffice",
+      "DigitalScholar.Zotero",
+      "Obsidian.Obsidian",
+      "Zoom.Zoom",
+      "Microsoft.Teams",
+      "SumatraPDF.SumatraPDF",
+      "Microsoft.OneDrive"
+    ]
+  }
+]

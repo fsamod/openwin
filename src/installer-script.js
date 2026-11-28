@@ -48,6 +48,7 @@ $installed = 0
 $already = 0
 $failed = New-Object System.Collections.ArrayList
 $skipped = New-Object System.Collections.ArrayList
+$reboot = $false
 $spinner = '|/-'
 $spin = 0
 
@@ -56,6 +57,49 @@ function Get-Duration([int]$seconds) {
     return ('{0}m {1:00}s' -f [math]::Floor($seconds / 60), ($seconds % 60))
   }
   return ('{0}s' -f $seconds)
+}
+
+function Test-AlreadyInstalled([int]$code) {
+  return ($code -eq -1978335189 -or $code -eq -1978335135 -or $code -eq -1978335148 -or $code -eq -1978334963)
+}
+
+function Test-NoInstaller([int]$code) {
+  return ($code -eq -1978335216)
+}
+
+function Test-RebootRequired([int]$code) {
+  return ($code -eq -1978334967 -or $code -eq -1978334966 -or $code -eq -1978334965 -or $code -eq 3010 -or $code -eq 1641)
+}
+
+function Invoke-WingetInstall($app, [int]$index, [int]$total, [int]$percent) {
+  $arguments = @(${wingetArguments})
+  $started = Get-Date
+  $psi = New-Object System.Diagnostics.ProcessStartInfo
+  $psi.FileName = $winget.Source
+  $psi.Arguments = $arguments -join ' '
+  $psi.UseShellExecute = $false
+  $psi.CreateNoWindow = $true
+  $psi.RedirectStandardOutput = $true
+  $psi.RedirectStandardError = $true
+  $proc = New-Object System.Diagnostics.Process
+  $proc.StartInfo = $psi
+  [void]$proc.Start()
+  $outTask = $proc.StandardOutput.ReadToEndAsync()
+  $errTask = $proc.StandardError.ReadToEndAsync()
+
+  while (-not $proc.HasExited) {
+    $elapsed = [int](((Get-Date) - $started).TotalSeconds)
+    Write-Progress -Activity 'OpenWin installer' -Status ("{0} of {1}: {2} ({3}s) {4}" -f $index, $total, $app.Name, $elapsed, $spinner[$script:spin % 3]) -PercentComplete $percent
+    $script:spin++
+    Start-Sleep -Milliseconds 400
+  }
+
+  $proc.WaitForExit()
+  return @{
+    Code = $proc.ExitCode
+    Output = $outTask.Result + $errTask.Result
+    Seconds = [int](((Get-Date) - $started).TotalSeconds)
+  }
 }
 
 Clear-Host
@@ -77,61 +121,71 @@ if (-not $winget) {
 
 ('OpenWin installer  ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) | Out-File -LiteralPath $log -Encoding UTF8
 
+Write-Host '  Refreshing winget sources...' -ForegroundColor DarkGray
+$sourceExit = -1
+try {
+  & $winget.Source source update --disable-interactivity 2>&1 | Out-Null
+  $sourceExit = $LASTEXITCODE
+} catch {
+  $sourceExit = -1
+}
+('### winget source update exit ' + $sourceExit) | Out-File -LiteralPath $log -Append -Encoding UTF8
+if ($sourceExit -ne 0) {
+  Write-Host '  Could not refresh sources. Using the local winget index.' -ForegroundColor Yellow
+}
+
 $index = 0
 foreach ($app in $apps) {
   $index++
   $percent = [math]::Floor((($index - 1) / $total) * 100)
-  Write-Progress -Activity 'OpenWin installer' -Status ("{0} of {1}: {2} {3}" -f $index, $total, $app.Name, $spinner[$spin % 3]) -PercentComplete $percent
-  $spin++
+  $attempt = 0
+  $maxAttempts = 2
+  $retryable = $false
 
-  $arguments = @(${wingetArguments})
-  $started = Get-Date
-  $psi = New-Object System.Diagnostics.ProcessStartInfo
-  $psi.FileName = $winget.Source
-  $psi.Arguments = $arguments -join ' '
-  $psi.UseShellExecute = $false
-  $psi.CreateNoWindow = $true
-  $psi.RedirectStandardOutput = $true
-  $psi.RedirectStandardError = $true
-  $proc = New-Object System.Diagnostics.Process
-  $proc.StartInfo = $psi
-  [void]$proc.Start()
-  $outTask = $proc.StandardOutput.ReadToEndAsync()
-  $errTask = $proc.StandardError.ReadToEndAsync()
+  do {
+    $attempt++
+    if ($attempt -gt 1) {
+      Write-Host ("  {0,3}/{1,-3} {2,-32} retrying in 2s" -f $index, $total, $app.Name) -ForegroundColor Yellow
+      Start-Sleep -Seconds 2
+    }
 
-  while (-not $proc.HasExited) {
-    $elapsed = [int](((Get-Date) - $started).TotalSeconds)
-    Write-Progress -Activity 'OpenWin installer' -Status ("{0} of {1}: {2} ({3}s) {4}" -f $index, $total, $app.Name, $elapsed, $spinner[$spin % 3]) -PercentComplete $percent
-    $spin++
-    Start-Sleep -Milliseconds 400
-  }
+    $result = Invoke-WingetInstall $app $index $total $percent
+    $code = $result.Code
+    $output = $result.Output
+    $elapsed = $result.Seconds
 
-  $proc.WaitForExit()
-  $code = $proc.ExitCode
-  $elapsed = [int](((Get-Date) - $started).TotalSeconds)
-  $output = $outTask.Result + $errTask.Result
+    ('### {0} [{1}] attempt {2} exit {3}' -f $app.Name, $app.Id, $attempt, $code) | Out-File -LiteralPath $log -Append -Encoding UTF8
+    if ($output) { $output | Out-File -LiteralPath $log -Append -Encoding UTF8 }
 
-  ('### {0} [{1}] exit {2}' -f $app.Name, $app.Id, $code) | Out-File -LiteralPath $log -Append -Encoding UTF8
-  if ($output) { $output | Out-File -LiteralPath $log -Append -Encoding UTF8 }
+    $retryable = -not (Test-AlreadyInstalled $code) -and -not (Test-NoInstaller $code) -and -not (Test-RebootRequired $code)
+  } while ($code -ne 0 -and $retryable -and $attempt -lt $maxAttempts)
 
   if ($code -eq 0) {
     $mark = '[+]'
     $state = 'installed'
     $color = 'Green'
     $installed++
-  } elseif ($code -eq -1978335189 -or $code -eq -1978335135 -or $code -eq -1978335148) {
+  } elseif (Test-RebootRequired $code) {
+    $mark = '[+]'
+    $state = 'installed, restart needed'
+    $color = 'Green'
+    $installed++
+    $reboot = $true
+  } elseif (Test-AlreadyInstalled $code) {
     $mark = '[=]'
     $state = 'already installed'
     $color = 'DarkGray'
     $already++
-  } elseif ($code -eq -1978335216) {
+  } elseif (Test-NoInstaller $code) {
     $mark = '[-]'
     $state = 'no installer for this PC'
     $color = 'Yellow'
     [void]$skipped.Add($app.Name)
   } else {
     $mark = '[!]'
-    $state = 'failed, exit ' + $code
+    $attemptWord = 'try'
+    if ($attempt -ne 1) { $attemptWord = 'tries' }
+    $state = 'failed after ' + $attempt + ' ' + $attemptWord + ', exit ' + $code
     $color = 'Red'
     [void]$failed.Add($app.Name + '  ' + $app.Id + '  exit ' + $code)
   }
@@ -146,6 +200,11 @@ Write-Host ('  ' + ('-' * 54)) -ForegroundColor DarkCyan
 Write-Host ('  Done in ' + (Get-Duration $runSeconds)) -ForegroundColor Cyan
 Write-Host ("  {0} installed   {1} already installed   {2} skipped   {3} failed" -f $installed, $already, $skipped.Count, $failed.Count) -ForegroundColor Gray
 Write-Host ('  ' + ('-' * 54)) -ForegroundColor DarkCyan
+
+if ($reboot) {
+  Write-Host ''
+  Write-Host '  Restart Windows to finish installing one or more apps.' -ForegroundColor Yellow
+}
 
 if ($failed.Count -gt 0 -or $skipped.Count -gt 0) {
   Write-Host ''

@@ -9,7 +9,7 @@
     <script src="./theme-init.js"></script>
     <meta
       name="description"
-      content="Free, open-source Windows app picker and Ninite alternative. Choose from 271 curated apps and build one silent PowerShell installer without bloat or trackers."
+      content="Free, open-source Windows app picker and Ninite alternative. Choose from 271 curated apps and build one silent PowerShell installer without bloat or personal tracking."
     />
     <meta
       name="keywords"
@@ -19,7 +19,7 @@
     <meta property="og:title" content="OpenWin - Free, Open-Source Windows App Picker &amp; Ninite Alternative" />
     <meta
       property="og:description"
-      content="Pick from 271 curated Windows apps and build one PowerShell installer that asks for administrator rights once and installs everything silently. No account, no background trackers."
+      content="Pick from 271 curated Windows apps and build one PowerShell installer that asks for administrator rights once and installs everything silently. No account, no cookies or personal tracking."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OpenWin" />
@@ -191,6 +191,37 @@
             <p id="resultCount" class="result-count" aria-live="polite" aria-atomic="true">271 apps</p>
           </div>
 
+          <div class="picker-extras">
+            <div
+              id="presetBar"
+              class="preset-bar"
+              role="group"
+              data-i18n-aria-label="preset.label"
+            >
+              <span class="preset-label" data-i18n="preset.label">Quick picks</span>
+            </div>
+            <div class="selection-tools">
+              <button
+                id="selectAllBtn"
+                class="text-button"
+                type="button"
+                data-i18n="selection.selectAll"
+              >
+                Select all shown
+              </button>
+              <button
+                id="clearSelectionBtn"
+                class="text-button"
+                type="button"
+                data-i18n="selection.clear"
+                disabled
+              >
+                Clear selection
+              </button>
+            </div>
+            <p id="selectionStatus" class="selection-status" role="status" aria-live="polite"></p>
+          </div>
+
           <div id="categoryColumns" class="category-columns"></div>
 
           <div id="emptyState" class="empty-state" hidden>
@@ -288,6 +319,10 @@
             <dt data-i18n="dialog.category">Category</dt>
             <dd id="dialogCategory"></dd>
           </div>
+          <div>
+            <dt data-i18n="dialog.checked">Catalog checked</dt>
+            <dd id="dialogVerified"></dd>
+          </div>
           <div id="dialogHomeRow">
             <dt data-i18n="dialog.homepage">Homepage</dt>
             <dd>
@@ -297,6 +332,17 @@
         </dl>
 
         <p id="dialogCopyStatus" class="dialog-status" role="status"></p>
+
+        <p class="dialog-report">
+          <a
+            id="dialogReport"
+            href="https://github.com/fsamod/openwin/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="dialog.report"
+            >Report a broken app</a
+          >
+        </p>
 
         <div class="dialog-actions">
           <button id="dialogToggle" class="button button-primary" type="button" data-i18n="dialog.add">
@@ -362,7 +408,7 @@
           <p data-i18n="footer.will.2">
             The script calls winget with exact package IDs and the right source. It accepts the
             source and package agreements, keeps winget output in a log, and lists anything that
-            failed. No account, no analytics, no bundled offers.
+            failed. No account, no cookies, no personal tracking, no bundled offers.
           </p>
         </section>
 

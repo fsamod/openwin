@@ -1,9 +1,12 @@
 import appData from './data/apps.json';
+import presetData from './data/presets.json';
+import { trackInstallerCopy } from './analytics.js';
 import { copyText } from './clipboard.js';
 import { isSafeHttpUrl, isValidApp } from './catalog.js';
 import { buildInstallerScript } from './installer-script.js';
 import { tokenizePowerShell } from './highlight.js';
 import { countLabel, getLanguage, initI18n, t, onLanguageChange } from './i18n.js';
+import { buildReportUrl } from './report.js';
 import { buildSearchText, matchesQuery, tokenize } from './search.js';
 import { buildAppsHash, parseAppsHash } from './share.js';
 
@@ -34,6 +37,14 @@ const apps = rawApps.filter((app) => {
 
 const byId = new Map(apps.map((app) => [app.id, app]));
 const categoryNames = new Map(categories.map((category) => [category.id, category.name]));
+const rawPresets = Array.isArray(presetData) ? presetData : [];
+const presets = rawPresets
+  .filter((preset) => preset && typeof preset.id === 'string' && Array.isArray(preset.apps))
+  .map((preset) => ({
+    id: preset.id,
+    apps: [...new Set(preset.apps)].filter((id) => byId.has(id))
+  }))
+  .filter((preset) => preset.apps.length > 0);
 
 function byIdElement(id) {
   const element = document.getElementById(id);
@@ -48,6 +59,10 @@ const elements = {
   searchInput: byIdElement('searchInput'),
   categorySelect: byIdElement('categorySelect'),
   resultCount: byIdElement('resultCount'),
+  presetBar: byIdElement('presetBar'),
+  selectAllBtn: byIdElement('selectAllBtn'),
+  clearSelectionBtn: byIdElement('clearSelectionBtn'),
+  selectionStatus: byIdElement('selectionStatus'),
   categoryColumns: byIdElement('categoryColumns'),
   emptyState: byIdElement('emptyState'),
   emptyMessage: byIdElement('emptyMessage'),
@@ -75,6 +90,8 @@ const elements = {
   dialogCopyId: byIdElement('dialogCopyId'),
   dialogCopyStatus: byIdElement('dialogCopyStatus'),
   dialogCategory: byIdElement('dialogCategory'),
+  dialogVerified: byIdElement('dialogVerified'),
+  dialogReport: byIdElement('dialogReport'),
   dialogHomeRow: byIdElement('dialogHomeRow'),
   dialogHome: byIdElement('dialogHome'),
   dialogToggle: byIdElement('dialogToggle'),
@@ -94,6 +111,7 @@ const categoryStates = [];
 let activeDialogId = null;
 let installSectionVisible = false;
 let statusTimer = null;
+let selectionStatusTimer = null;
 let dialogStatusTimer = null;
 let supportStatusTimer = null;
 let previewTimer = null;
@@ -220,8 +238,77 @@ function renderCatalog() {
   }
 }
 
+function renderPresets() {
+  for (const preset of presets) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'preset-button';
+    button.dataset.preset = preset.id;
+    button.textContent = t(`preset.${preset.id}`);
+    elements.presetBar.append(button);
+  }
+}
+
+function showSelectionStatus(message) {
+  elements.selectionStatus.textContent = message;
+  window.clearTimeout(selectionStatusTimer);
+  selectionStatusTimer = window.setTimeout(() => {
+    elements.selectionStatus.textContent = '';
+  }, 6000);
+}
+
+function clearSelectionStatus() {
+  window.clearTimeout(selectionStatusTimer);
+  elements.selectionStatus.textContent = '';
+}
+
+function updateSelectionTools() {
+  const categoryId = elements.categorySelect.value;
+  const categoryName = categoryId ? categoryNames.get(categoryId) : '';
+
+  elements.selectAllBtn.disabled = visibleRecords().length === 0;
+  elements.clearSelectionBtn.disabled = selected.size === 0;
+  elements.selectAllBtn.textContent = categoryName
+    ? t('selection.selectCategory', { category: categoryName })
+    : t('selection.selectAll');
+}
+
 function selectedApps() {
   return apps.filter((app) => selected.has(app.id));
+}
+
+function visibleRecords() {
+  return rowRecords.filter((record) => !record.row.hidden);
+}
+
+function addSelection(ids) {
+  let added = 0;
+
+  for (const id of ids) {
+    if (!selected.has(id) && byId.has(id)) {
+      selected.add(id);
+      added += 1;
+    }
+  }
+
+  if (added > 0) {
+    updateSelectionUI();
+    persistSelection();
+    syncUrl();
+  }
+
+  return added;
+}
+
+function clearSelection() {
+  if (selected.size === 0) {
+    return;
+  }
+
+  selected.clear();
+  updateSelectionUI();
+  persistSelection();
+  syncUrl();
 }
 
 function persistSelection() {
@@ -348,6 +435,7 @@ function updateSelectionUI() {
 
   updateStickyBar();
   updateDialogToggle();
+  updateSelectionTools();
   clearStatus();
 }
 
@@ -395,6 +483,7 @@ function setSelection(id, shouldSelect) {
     selected.delete(id);
   }
 
+  clearSelectionStatus();
   updateSelectionUI();
   persistSelection();
   syncUrl();
@@ -450,6 +539,8 @@ function applyFilter() {
     hasQuery || hasCategory
       ? t('result.matched', { matched: matches, total: apps.length })
       : countLabel(apps.length);
+
+  updateSelectionTools();
 }
 
 function safeHttpUrl(value) {
@@ -475,6 +566,9 @@ function openDetails(app) {
   elements.dialogDesc.textContent = app.description;
   elements.dialogId.textContent = app.id;
   elements.dialogCategory.textContent = categoryNames.get(app.category) || app.category;
+  const verified = catalogVerifiedLabel();
+  elements.dialogVerified.textContent = verified;
+  elements.dialogReport.href = buildReportUrl(app, verified);
 
   const homepage = safeHttpUrl(app.homepage);
   elements.dialogHomeRow.hidden = !homepage;
@@ -498,6 +592,9 @@ async function copyCommand() {
   }
 
   const copied = await copyText(buildInstallerScript(list));
+  if (copied) {
+    trackInstallerCopy();
+  }
   showStatus(
     copied
       ? t('status.copied', { count: countLabel(list.length) })
@@ -565,6 +662,19 @@ function initializeLanguage() {
       }
     }
 
+    for (const button of elements.presetBar.querySelectorAll('.preset-button')) {
+      button.textContent = t(`preset.${button.dataset.preset}`);
+    }
+
+    if (activeDialogId) {
+      const app = byId.get(activeDialogId);
+      if (app) {
+        const verified = catalogVerifiedLabel();
+        elements.dialogVerified.textContent = verified;
+        elements.dialogReport.href = buildReportUrl(app, verified);
+      }
+    }
+
     initializeFooter();
     updateSelectionUI();
     applyFilter();
@@ -625,21 +735,26 @@ function initializeSupport() {
   });
 }
 
-function initializeFooter() {
+function catalogVerifiedLabel() {
   const meta = appData.meta || {};
   const verified = new Date(`${meta.verifiedOn || ''}T00:00:00Z`);
-  const verifiedLabel = Number.isNaN(verified.getTime())
+
+  return Number.isNaN(verified.getTime())
     ? meta.verifiedOn || t('footnote.unknown')
     : new Intl.DateTimeFormat(getLanguage(), {
         dateStyle: 'long',
         timeZone: 'UTC'
       }).format(verified);
+}
+
+function initializeFooter() {
+  const meta = appData.meta || {};
 
   elements.catalogFootnote.textContent = t('footnote.text', {
     apps: apps.length,
     categories: categories.length,
     version: meta.wingetVersion || t('footnote.unknown'),
-    date: verifiedLabel
+    date: catalogVerifiedLabel()
   });
 }
 
@@ -723,6 +838,45 @@ function initializeSelectionEvents() {
   elements.shareBtn.addEventListener('click', shareSelection);
   elements.stickyCopyBtn.addEventListener('click', copyCommand);
 
+  elements.presetBar.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const button = target ? target.closest('.preset-button') : null;
+    if (!button) {
+      return;
+    }
+
+    const preset = presets.find((item) => item.id === button.dataset.preset);
+    if (!preset) {
+      return;
+    }
+
+    const name = t(`preset.${preset.id}`);
+    const added = addSelection(preset.apps);
+    showSelectionStatus(
+      added > 0
+        ? t('preset.applied', { count: countLabel(added), preset: name })
+        : t('preset.already', { preset: name })
+    );
+  });
+
+  elements.selectAllBtn.addEventListener('click', () => {
+    const added = addSelection(visibleRecords().map((record) => record.app.id));
+    showSelectionStatus(
+      added > 0
+        ? t('selection.added', { count: countLabel(added) })
+        : t('selection.allSelected')
+    );
+  });
+
+  elements.clearSelectionBtn.addEventListener('click', () => {
+    if (selected.size === 0) {
+      return;
+    }
+
+    clearSelection();
+    showSelectionStatus(t('selection.cleared'));
+  });
+
   elements.appDialog.addEventListener('click', (event) => {
     if (event.target !== elements.appDialog) {
       return;
@@ -794,6 +948,7 @@ function initializeInstallObserver() {
 
 initializeLanguage();
 renderCatalog();
+renderPresets();
 initializeSearch();
 initializeSelectionEvents();
 initializeSupport();

@@ -277,7 +277,81 @@ img {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin: 15px 0 32px;
+  margin: 15px 0 14px;
+}
+
+.picker-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0 0 30px;
+}
+
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.preset-label {
+  margin-right: 2px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.preset-button {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.preset-button:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.selection-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 11.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.selection-status {
+  flex-basis: 100%;
+  min-height: 16px;
+  margin: 0;
+  color: var(--success);
+  font-size: 11.5px;
+  text-align: center;
 }
 
 .search-field {
@@ -1154,6 +1228,20 @@ img {
   color: var(--danger);
 }
 
+.dialog-report {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.dialog-report a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.dialog-report a:hover {
+  text-decoration: underline;
+}
+
 .site-footer {
   background: #090c10;
 }
@@ -1550,6 +1638,18 @@ html[data-theme="light"] .theme-icon-moon {
 
 :root[data-theme="light"] .search-field input::placeholder {
   color: var(--muted);
+}
+
+:root[data-theme="light"] .preset-button {
+  border-color: var(--line);
+  background: #ffffff;
+  color: var(--text-soft);
+}
+
+:root[data-theme="light"] .preset-button:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  color: var(--text);
 }
 
 :root[data-theme="light"] .search-field input:hover,

@@ -43,6 +43,44 @@ test('runs winget silently with exact package IDs', () => {
   assert.match(script, /foreach \(\$app in \$apps\)/);
 });
 
+test('refreshes winget sources before installing', () => {
+  const script = buildInstallerScript([brave, chrome]);
+
+  assert.match(script, /source update --disable-interactivity/);
+  assert.match(script, /Could not refresh sources/);
+});
+
+test('retries a failed app once and logs each attempt', () => {
+  const script = buildInstallerScript([brave, chrome]);
+
+  assert.match(script, /Invoke-WingetInstall/);
+  assert.match(script, /\$maxAttempts = 2/);
+  assert.match(script, /retrying in 2s/);
+  assert.match(script, /attempt \{2\} exit \{3\}/);
+  assert.match(script, /failed after ' \+ \$attempt/);
+});
+
+test('treats reboot-required exit codes as installed', () => {
+  const script = buildInstallerScript([brave]);
+
+  for (const code of ['-1978334967', '-1978334966', '-1978334965', '3010', '1641']) {
+    assert.ok(script.includes(code), `handles exit code ${code}`);
+  }
+
+  assert.match(script, /installed, restart needed/);
+  assert.match(script, /Restart Windows to finish installing/);
+});
+
+test('treats already-installed exit codes as success', () => {
+  const script = buildInstallerScript([brave]);
+
+  for (const code of ['-1978335189', '-1978335135', '-1978335148', '-1978334963']) {
+    assert.ok(script.includes(code), `handles exit code ${code}`);
+  }
+
+  assert.match(script, /already installed/);
+});
+
 test('writes a temporary script and launches it elevated', () => {
   const script = buildInstallerScript([brave]);
 
