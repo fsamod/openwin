@@ -733,80 +733,23 @@ img {
 }
 
 .command-panel {
-  position: relative;
   max-width: 820px;
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   background: #0a0e13;
-  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.24);
   text-align: left;
-}
-
-.command-panel.is-faded::after {
-  content: "";
-  position: absolute;
-  right: 1px;
-  bottom: 1px;
-  left: 1px;
-  height: 34px;
-  border-radius: 0 0 5px 5px;
-  background: linear-gradient(to bottom, transparent, #070a0e);
-  pointer-events: none;
-}
-
-.command-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 18px;
-  padding: 9px 12px 9px 12px;
-  border-bottom: 1px solid var(--line);
-  background: #0f161f;
-}
-
-.command-label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-
-.terminal-mark {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--muted);
-}
-
-.terminal-mark svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.command-title {
-  color: #a9b6c6;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.1px;
 }
 
 .command-actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #0f161f;
 }
 
 .command-actions .button {
@@ -821,15 +764,6 @@ img {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.55;
-}
-
-.preview-count {
-  padding: 2px 7px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
 }
 
 .command-panel pre {
@@ -1745,28 +1679,10 @@ html[data-theme="light"] .theme-icon-moon {
 
 :root[data-theme="light"] .command-panel {
   background: #ffffff;
-  box-shadow: 0 18px 54px rgba(15, 23, 42, 0.1);
 }
 
-:root[data-theme="light"] .command-panel.is-faded::after {
-  background: linear-gradient(to bottom, transparent, #f8fafc);
-}
-
-:root[data-theme="light"] .command-header {
+:root[data-theme="light"] .command-actions {
   background: #f3f6fa;
-}
-
-:root[data-theme="light"] .terminal-mark {
-  background: #eef2f7;
-  color: var(--muted);
-}
-
-:root[data-theme="light"] .preview-count {
-  background: #f1f5f9;
-}
-
-:root[data-theme="light"] .command-title {
-  color: var(--text-soft);
 }
 
 :root[data-theme="light"] .command-panel pre {
@@ -2063,12 +1979,6 @@ html[data-theme="light"] .theme-icon-moon {
   .result-count {
     min-width: 0;
     text-align: center;
-  }
-
-  .command-header {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px;
   }
 
   .command-actions {

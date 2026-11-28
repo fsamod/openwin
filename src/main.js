@@ -69,10 +69,10 @@ const elements = {
   clearSearch: byIdElement('clearSearch'),
   installSection: byIdElement('install'),
   installSummary: byIdElement('installSummary'),
+  installNote: byIdElement('installNote'),
   copyBtn: byIdElement('copyBtn'),
   shareBtn: byIdElement('shareBtn'),
   actionStatus: byIdElement('actionStatus'),
-  previewCount: byIdElement('previewCount'),
   commandPanel: byIdElement('commandPanel'),
   commandPreview: byIdElement('commandPreview'),
   stickyBar: byIdElement('stickyBar'),
@@ -422,13 +422,13 @@ function updateSelectionUI() {
     count === 0 ? t('summary.none') : t('summary.ready', { count: label });
   elements.copyBtn.disabled = count === 0;
   elements.shareBtn.disabled = count === 0;
+  elements.commandPanel.hidden = count === 0;
+  elements.installNote.hidden = count === 0;
   elements.stickyCount.textContent = label;
-  elements.previewCount.textContent = count === 0 ? '' : label;
 
   if (count === 0) {
     window.clearTimeout(previewTimer);
-    elements.commandPreview.textContent = t('preview.empty');
-    updatePreviewOverflow();
+    elements.commandPreview.textContent = '';
   } else {
     schedulePreview(list);
   }
@@ -439,18 +439,10 @@ function updateSelectionUI() {
   clearStatus();
 }
 
-function updatePreviewOverflow() {
-  const preview = elements.commandPreview;
-  const overflows = preview.scrollHeight > preview.clientHeight + 4;
-  const atEnd = preview.scrollTop + preview.clientHeight >= preview.scrollHeight - 4;
-  elements.commandPanel.classList.toggle('is-faded', overflows && !atEnd);
-}
-
 function schedulePreview(list) {
   window.clearTimeout(previewTimer);
   previewTimer = window.setTimeout(() => {
     renderPreview(buildInstallerScript(list));
-    updatePreviewOverflow();
   }, 80);
 }
 
@@ -952,8 +944,6 @@ renderPresets();
 initializeSearch();
 initializeSelectionEvents();
 initializeSupport();
-elements.commandPreview.addEventListener('scroll', updatePreviewOverflow);
-window.addEventListener('resize', updatePreviewOverflow);
 initializeInstallObserver();
 initializeFooter();
 initializeSelection();

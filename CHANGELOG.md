@@ -7,6 +7,7 @@
 - The installer now refreshes winget sources first, retries a failed app once, and treats reboot-required exit codes as a successful install with a restart reminder.
 - App details now show the catalog check date and link to a pre-filled GitHub issue with the package name, ID, and source.
 - Added optional GoatCounter traffic counts for page views and the `installer-copied` event. It is off until `GOATCOUNTER_URL` is set, and the CSP only allows the configured site.
+- The installer panel is hidden until you pick an app and now has a simpler two-action bar.
 - Updated the privacy page and site copy for the new traffic counts.
 
 ## 1.2.0 - 2026-11-23

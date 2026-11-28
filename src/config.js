@@ -1,3 +1,2 @@
-// Public GoatCounter site URL, for example 'https://openwin.goatcounter.com'.
-// Leave empty to disable traffic counting.
+// Set to your GoatCounter site, e.g. 'https://openwin.goatcounter.com'. Empty disables counting.
 export const GOATCOUNTER_URL = '';
