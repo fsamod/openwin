@@ -49,9 +49,9 @@ For questions or catalog fixes, email [fsamod@proton.me](mailto:fsamod@proton.me
 
 OpenWin is free and built in my spare time. Tips are optional:
 
-- **Solana:** `HntwBQHT4LqKMCPjib8zkvQHqcfWZQ65DJyrsTisMCSy`
-- **Ethereum:** `0x328373857c3932f9edeb0918b46884f57a99a00`
-- **Bitcoin:** `bc1pyzzlumc4j4p0khv78zfsnc04skfrvj5j80zl3actuhen247zru4js9ulj52`
+- **Solana:** `6rNLDFDZ8CFyQoazCWAb1dWMpEFbUMuv16gXTX8ZjF5R`
+- **Ethereum:** `0x144e879397559883cEb06b1788325e6d198D4369`
+- **Bitcoin:** `bc1qqmwcjct3pphtjex5puxuaxutzpkfmtmr98hfv9`
 
 ## License
 
