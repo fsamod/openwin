@@ -4,8 +4,6 @@
 
 A small app picker for Windows. Tick what you need, copy the installer script, and paste it into Windows Terminal. The script asks for administrator rights once, installs every app silently, and shows progress in the terminal. No account, no installer, no cookies or personal tracking.
 
-[![OpenWin demo](docs/openwin-demo.gif)](docs/openwin-demo.mp4)
-
 271 apps in 11 categories. Search by name, publisher, package ID, description, or category. Quick-pick bundles cover a fresh PC, development, gaming, and student setups, with select-all and clear tools for the rest. Each app has a details dialog with its package ID, homepage, catalog check date, and a pre-filled report link. The selection can be shared through the URL. The site follows your system theme. Pull the cord in the header to switch, or use the small button on a phone.
 
 ## Running it
