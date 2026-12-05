@@ -1,10 +1,37 @@
-# OpenWin
+<p align="center">
+  <img src="docs/logo.png" width="80" height="80" alt="OpenWin" />
+</p>
 
-<img src="docs/logo.png" alt="OpenWin logo" width="96" />
+<h1 align="center">OpenWin</h1>
 
-A small app picker for Windows. Tick what you need, copy the installer script, and paste it into Windows Terminal. The script asks for administrator rights once, installs every app silently, and shows progress in the terminal. No account, no installer, no cookies or personal tracking.
+<p align="center">
+  Pick Windows apps and build one silent winget installer.
+</p>
 
-271 apps in 11 categories. Search by name, publisher, package ID, description, or category. Quick-pick bundles cover a fresh PC, development, gaming, and student setups, with select-all and clear tools for the rest. Each app has a details dialog with its package ID, homepage, catalog check date, and a pre-filled report link. The selection can be shared through the URL. The site follows your system theme. Pull the cord in the header to switch, or use the small button on a phone.
+<p align="center">
+  <a href="https://fsamod.github.io/openwin/"><strong>Website</strong></a>
+  |
+  <a href="https://fsamod.github.io/openwin/why.html">Why OpenWin</a>
+  |
+  <a href="CONTRIBUTING.md">Contributing</a>
+  |
+  <a href="SECURITY.md">Security</a>
+</p>
+
+<a href="https://fsamod.github.io/openwin/">
+  <img src="docs/screenshot.png" alt="OpenWin picker with app categories and an installer console" />
+</a>
+
+OpenWin is a small app picker for Windows. Tick what you need, copy the generated installer script, and run it in Windows Terminal. The script asks for administrator rights once, installs every app silently, and shows progress and failures at the end. No account, no installer, no cookies or personal tracking.
+
+## What it includes
+
+- 271 apps in 11 categories.
+- Search by name, publisher, package ID, description, or category.
+- Quick picks for a fresh PC, development, gaming, and student setups.
+- Details for each app, including its package ID, homepage, and catalog check date.
+- Shareable selection links and an English or German interface.
+- Light and dark themes, with a header toggle on desktop.
 
 ## Running it
 
@@ -39,7 +66,7 @@ The site is plain HTML, CSS, and JavaScript built with Vite. There is no backend
 
 The generated installer refreshes winget sources first, retries a failed app once, and treats reboot-required exit codes as a successful install with a restart reminder.
 
-The picker is available in English and German. The information pages are English only.
+The site follows your system theme by default. On desktop, use the theme button in the header to switch. The picker is available in English and German. The information pages are English only.
 
 Privacy, security, and the longer explanation are on the site: [privacy](https://fsamod.github.io/openwin/privacy.html), [security](https://fsamod.github.io/openwin/security.html), [why OpenWin](https://fsamod.github.io/openwin/why.html).
 
