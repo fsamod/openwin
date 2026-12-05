@@ -36,6 +36,12 @@ const apps = rawApps.filter((app) => {
 
 const byId = new Map(apps.map((app) => [app.id, app]));
 const categoryNames = new Map(categories.map((category) => [category.id, category.name]));
+const categoryCounts = new Map(
+  categories.map((category) => [
+    category.id,
+    apps.filter((app) => app.category === category.id).length
+  ])
+);
 const rawPresets = Array.isArray(presetData) ? presetData : [];
 const presets = rawPresets
   .filter((preset) => preset && typeof preset.id === 'string' && Array.isArray(preset.apps))
@@ -57,6 +63,7 @@ const elements = {
   heroCount: byIdElement('heroCount'),
   searchInput: byIdElement('searchInput'),
   categorySelect: byIdElement('categorySelect'),
+  categoryRail: byIdElement('categoryRail'),
   resultCount: byIdElement('resultCount'),
   presetBar: byIdElement('presetBar'),
   selectAllBtn: byIdElement('selectAllBtn'),
@@ -68,6 +75,7 @@ const elements = {
   clearSearch: byIdElement('clearSearch'),
   installSection: byIdElement('install'),
   installSummary: byIdElement('installSummary'),
+  installEmpty: byIdElement('installEmpty'),
   installNote: byIdElement('installNote'),
   copyBtn: byIdElement('copyBtn'),
   shareBtn: byIdElement('shareBtn'),
@@ -194,7 +202,36 @@ function createAppRow(app, index) {
   return row;
 }
 
+function getColumnCount() {
+  if (window.matchMedia('(max-width: 560px)').matches) {
+    return 1;
+  }
+  if (window.matchMedia('(max-width: 820px)').matches) {
+    return 2;
+  }
+  if (window.matchMedia('(max-width: 1100px)').matches) {
+    return 3;
+  }
+  return 4;
+}
+
 function renderCatalog() {
+  elements.categoryColumns.replaceChildren();
+  rowRecords.length = 0;
+  checkboxById.clear();
+  categoryStates.length = 0;
+
+  const columnCount = getColumnCount();
+  const columnGap = Number.parseFloat(
+    window.getComputedStyle(elements.categoryColumns).columnGap || '0'
+  );
+  const containerWidth = elements.categoryColumns.clientWidth || 1192;
+  const columnWidth = Math.max(
+    180,
+    (containerWidth - Math.max(0, columnGap) * (columnCount - 1)) / columnCount
+  );
+  const sections = [];
+
   for (const category of categories) {
     const categoryApps = apps.filter((app) => app.category === category.id);
 
@@ -232,9 +269,74 @@ function renderCatalog() {
     });
 
     section.append(heading, list);
-    elements.categoryColumns.append(section);
     categoryStates.push(state);
+    sections.push(state);
   }
+
+  if (columnCount === 1) {
+    const column = document.createElement('div');
+    column.className = 'category-column';
+    column.append(...sections.map((state) => state.section));
+    elements.categoryColumns.append(column);
+    return;
+  }
+
+  const measure = document.createElement('div');
+  measure.style.position = 'fixed';
+  measure.style.left = '-10000px';
+  measure.style.top = '0';
+  measure.style.width = `${columnWidth}px`;
+  measure.style.visibility = 'hidden';
+  measure.style.pointerEvents = 'none';
+  document.body.append(measure);
+
+  for (const state of sections) {
+    measure.append(state.section);
+  }
+
+  const measured = sections.map((state, index) => ({
+    state,
+    index,
+    height: state.section.getBoundingClientRect().height
+  }));
+
+  measure.remove();
+
+  const columns = Array.from({ length: columnCount }, () => {
+    const column = document.createElement('div');
+    column.className = 'category-column';
+    return column;
+  });
+  const columnHeights = new Array(columnCount).fill(0);
+  const placements = new Map();
+  const seedCount = Math.min(columnCount, measured.length);
+
+  for (let index = 0; index < seedCount; index += 1) {
+    placements.set(measured[index].index, index);
+    columnHeights[index] += measured[index].height;
+  }
+
+  for (const item of measured
+    .slice(seedCount)
+    .sort((a, b) => b.height - a.height || a.index - b.index)) {
+    let targetIndex = 0;
+
+    for (let index = 1; index < columnHeights.length; index += 1) {
+      if (columnHeights[index] < columnHeights[targetIndex]) {
+        targetIndex = index;
+      }
+    }
+
+    placements.set(item.index, targetIndex);
+    columnHeights[targetIndex] += item.height;
+  }
+
+  for (const item of measured) {
+    const targetIndex = placements.get(item.index);
+    columns[targetIndex].append(item.state.section);
+  }
+
+  elements.categoryColumns.append(...columns);
 }
 
 function renderPresets() {
@@ -245,6 +347,56 @@ function renderPresets() {
     button.dataset.preset = preset.id;
     button.textContent = t(`preset.${preset.id}`);
     elements.presetBar.append(button);
+  }
+}
+
+function createCategoryChip(categoryId, label, count, activeId) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'category-chip';
+  button.dataset.category = categoryId;
+  button.classList.toggle('is-active', categoryId === activeId);
+  button.setAttribute('aria-pressed', String(categoryId === activeId));
+
+  const text = document.createElement('span');
+  text.className = 'chip-label';
+  text.textContent = label;
+
+  const total = document.createElement('span');
+  total.className = 'chip-count';
+  total.textContent = String(count);
+
+  button.append(text, total);
+  return button;
+}
+
+function renderCategoryRail() {
+  const activeId = elements.categorySelect.value;
+  const fragment = document.createDocumentFragment();
+
+  fragment.append(createCategoryChip('', t('filter.all'), apps.length, activeId));
+
+  for (const category of categories) {
+    fragment.append(
+      createCategoryChip(
+        category.id,
+        category.name,
+        categoryCounts.get(category.id) || 0,
+        activeId
+      )
+    );
+  }
+
+  elements.categoryRail.replaceChildren(fragment);
+}
+
+function syncCategoryChips() {
+  const activeId = elements.categorySelect.value;
+
+  for (const chip of elements.categoryRail.querySelectorAll('.category-chip')) {
+    const isActive = chip.dataset.category === activeId;
+    chip.classList.toggle('is-active', isActive);
+    chip.setAttribute('aria-pressed', String(isActive));
   }
 }
 
@@ -422,6 +574,7 @@ function updateSelectionUI() {
   elements.copyBtn.disabled = count === 0;
   elements.shareBtn.disabled = count === 0;
   elements.commandPanel.hidden = count === 0;
+  elements.installEmpty.hidden = count > 0;
   elements.installNote.hidden = count === 0;
   elements.stickyCount.textContent = label;
 
@@ -515,6 +668,11 @@ function applyFilter() {
   }
 
   elements.emptyState.hidden = matches !== 0;
+  elements.categoryColumns.classList.toggle('is-filtered', hasCategory);
+
+  for (const column of elements.categoryColumns.children) {
+    column.classList.toggle('is-empty', !column.querySelector('.category:not([hidden])'));
+  }
 
   if (hasQuery) {
     elements.emptyMessage.textContent = t('empty.titleQuery', {
@@ -531,6 +689,7 @@ function applyFilter() {
       ? t('result.matched', { matched: matches, total: apps.length })
       : countLabel(apps.length);
 
+  syncCategoryChips();
   updateSelectionTools();
 }
 
@@ -654,6 +813,8 @@ function initializeLanguage() {
       button.textContent = t(`preset.${button.dataset.preset}`);
     }
 
+    renderCategoryRail();
+
     if (activeDialogId) {
       const app = byId.get(activeDialogId);
       if (app) {
@@ -758,8 +919,22 @@ function initializeSearch() {
     elements.categorySelect.append(option);
   }
 
+  renderCategoryRail();
+
   elements.searchInput.addEventListener('input', applyFilter);
   elements.categorySelect.addEventListener('change', applyFilter);
+
+  elements.categoryRail.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const chip = target ? target.closest('.category-chip') : null;
+
+    if (!chip) {
+      return;
+    }
+
+    elements.categorySelect.value = chip.dataset.category || '';
+    applyFilter();
+  });
 
   elements.clearSearch.addEventListener('click', () => {
     elements.searchInput.value = '';
@@ -944,3 +1119,21 @@ initializeInstallObserver();
 initializeFooter();
 initializeSelection();
 applyFilter();
+
+let activeColumnCount = getColumnCount();
+let resizeTimer = null;
+
+window.addEventListener('resize', () => {
+  window.clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(() => {
+    const nextColumnCount = getColumnCount();
+    if (nextColumnCount === activeColumnCount) {
+      return;
+    }
+
+    activeColumnCount = nextColumnCount;
+    renderCatalog();
+    applyFilter();
+    updateSelectionUI();
+  }, 150);
+});

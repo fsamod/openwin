@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="google-site-verification" content="VviJ9vTALh9GYoayT1QInAWwYfOyw6zxJddGXYQWVkc" />
-    <meta name="theme-color" content="#0b0e12" />
+    <meta name="theme-color" content="#111318" />
     <script src="./theme-init.js"></script>
     <meta
       name="description"
@@ -63,6 +63,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/material3.css" />
   </head>
   <body>
     <a class="skip-link" href="#picker" data-i18n="skip.link">Skip to the app picker</a>
@@ -148,12 +149,81 @@
       <section class="hero" aria-labelledby="heroHeading">
         <div class="container hero-grid">
           <div class="hero-main">
+            <p class="hero-kicker" data-i18n="hero.kicker">Free and open source for Windows 10 and 11</p>
             <h1 id="heroHeading" data-i18n="hero.title">Install all your Windows apps at once.</h1>
             <p class="hero-lede">
               <span data-i18n="hero.lede.before">Pick from</span> <span id="heroCount">271</span>
               <span data-i18n="hero.lede.after">curated apps. No download wizards, no bundled
               offers, no account.</span>
             </p>
+            <div class="hero-actions">
+              <a class="button button-primary hero-button" href="#picker" data-i18n="hero.cta.pick"
+                >Pick your apps</a
+              >
+              <a class="button button-hero-secondary hero-button" href="#install" data-i18n="hero.cta.how"
+                >See how it works</a
+              >
+            </div>
+            <ul class="hero-proof">
+              <li data-i18n="hero.proof.account">No account</li>
+              <li data-i18n="hero.proof.tracking">No tracking</li>
+              <li data-i18n="hero.proof.license">MIT licensed</li>
+            </ul>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-console">
+              <div class="console-bar">
+                <span class="console-glyph">&gt;_</span>
+                <span class="console-title">OpenWin installer</span>
+                <span class="console-badge">PowerShell</span>
+              </div>
+              <div class="console-body">
+                <div class="console-command">
+                  <span class="console-prompt">PS&nbsp;C:\&gt;</span>
+                  <span class="console-cmd">.\openwin.ps1</span>
+                  <span class="console-cursor"></span>
+                </div>
+                <p class="console-note"><span class="c-green">3 apps ready.</span> One approval, then it runs.</p>
+                <ol class="console-queue">
+                  <li class="queue-item">
+                    <span class="queue-icon"><img src="./icons/mozilla.firefox.png" alt="" width="20" height="20" /></span>
+                    <span class="queue-app">
+                      <span class="queue-name">Mozilla Firefox</span>
+                      <span class="queue-id">Mozilla.Firefox</span>
+                    </span>
+                    <span class="queue-meta">18s</span>
+                    <span class="queue-state">installed</span>
+                  </li>
+                  <li class="queue-item">
+                    <span class="queue-icon"><img src="./icons/7zip.7zip.png" alt="" width="20" height="20" /></span>
+                    <span class="queue-app">
+                      <span class="queue-name">7-Zip</span>
+                      <span class="queue-id">7zip.7zip</span>
+                    </span>
+                    <span class="queue-meta">6s</span>
+                    <span class="queue-state">installed</span>
+                  </li>
+                  <li class="queue-item">
+                    <span class="queue-icon"><img src="./icons/spotify.spotify.png" alt="" width="20" height="20" /></span>
+                    <span class="queue-app">
+                      <span class="queue-name">Spotify</span>
+                      <span class="queue-id">Spotify.Spotify</span>
+                    </span>
+                    <span class="queue-meta">2s</span>
+                    <span class="queue-state">installed</span>
+                  </li>
+                </ol>
+                <div class="console-progress"><span></span></div>
+                <div class="console-summary">
+                  <span class="c-green">Done in 26s</span>
+                  <span>3 installed · 0 failed</span>
+                </div>
+              </div>
+              <div class="console-foot">
+                <span class="console-live">Runs locally</span>
+                <span>winget 1.29</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -182,14 +252,19 @@
               />
               <kbd aria-hidden="true">/</kbd>
             </div>
-            <div class="filter-field">
-              <label for="categorySelect" data-i18n="filter.label">Category</label>
-              <select id="categorySelect">
-                <option value="" data-i18n="filter.all">All categories</option>
-              </select>
-            </div>
             <p id="resultCount" class="result-count" aria-live="polite" aria-atomic="true">271 apps</p>
           </div>
+
+          <select id="categorySelect" class="visually-hidden" tabindex="-1" aria-hidden="true">
+            <option value="" data-i18n="filter.all">All categories</option>
+          </select>
+          <div
+            id="categoryRail"
+            class="category-rail"
+            role="group"
+            data-i18n-aria-label="filter.label"
+            aria-label="Category"
+          ></div>
 
           <div class="picker-extras">
             <div
@@ -241,7 +316,40 @@
           <h2 id="installHeading" class="section-heading">
             <span class="step">2.</span> <span data-i18n="install.heading">Copy your installer</span>
           </h2>
-          <p id="installSummary" class="install-summary">Pick at least one app above.</p>
+          <p id="installSummary" class="install-summary">No apps selected yet.</p>
+
+          <div id="installEmpty" class="install-empty">
+            <ol class="install-steps">
+              <li>
+                <span class="install-step-index" aria-hidden="true">1</span>
+                <div>
+                  <h3 data-i18n="install.step1.title">Pick your apps</h3>
+                  <p data-i18n="install.step1.copy">Tick what you need from the catalog.</p>
+                </div>
+              </li>
+              <li>
+                <span class="install-step-index" aria-hidden="true">2</span>
+                <div>
+                  <h3 data-i18n="install.step2.title">Copy one script</h3>
+                  <p data-i18n="install.step2.copy">
+                    OpenWin builds a PowerShell installer for exactly those apps.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="install-step-index" aria-hidden="true">3</span>
+                <div>
+                  <h3 data-i18n="install.step3.title">Paste in Terminal</h3>
+                  <p data-i18n="install.step3.copy">
+                    Approve the administrator prompt once. The rest runs silently.
+                  </p>
+                </div>
+              </li>
+            </ol>
+            <a class="button button-secondary install-empty-action" href="#picker" data-i18n="install.empty.cta"
+              >Choose apps</a
+            >
+          </div>
 
           <div id="commandPanel" class="command-panel" hidden>
             <div class="command-actions">

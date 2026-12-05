@@ -1,6 +1,11 @@
 const STORAGE_KEY = 'openwin-theme-v1';
 const root = document.documentElement;
 const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let activeTransition = null;
+let themeIntent = null;
+let revealGeneration = 0;
 
 function readStoredTheme() {
   try {
@@ -21,7 +26,7 @@ export function applyTheme(theme, { persist = false } = {}) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', next === 'light' ? '#f6f8fb' : '#0b0e12');
+    meta.setAttribute('content', next === 'light' ? '#f8fafd' : '#111318');
   }
 
   if (persist) {
@@ -35,8 +40,91 @@ export function applyTheme(theme, { persist = false } = {}) {
   return next;
 }
 
-export function toggleTheme() {
-  return applyTheme(getTheme() === 'light' ? 'dark' : 'light', { persist: true });
+function getRevealOrigin(event) {
+  const target =
+    event && event.currentTarget instanceof Element
+      ? event.currentTarget
+      : document.querySelector('#themeToggle');
+  const rect = target ? target.getBoundingClientRect() : null;
+
+  if (!rect || (rect.width === 0 && rect.height === 0)) {
+    return { x: window.innerWidth - 40, y: window.innerHeight * 0.08 };
+  }
+
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
+
+function prepareInkReveal(origin) {
+  const radius = Math.hypot(
+    Math.max(origin.x, window.innerWidth - origin.x),
+    Math.max(origin.y, window.innerHeight - origin.y)
+  );
+
+  root.style.setProperty('--md-ink-x', `${origin.x}px`);
+  root.style.setProperty('--md-ink-y', `${origin.y}px`);
+  root.style.setProperty('--md-ink-r', `${Math.ceil(radius) + 12}px`);
+}
+
+function clearInkReveal() {
+  root.style.removeProperty('--md-ink-x');
+  root.style.removeProperty('--md-ink-y');
+  root.style.removeProperty('--md-ink-r');
+  delete root.dataset.themeAnimating;
+}
+
+export function toggleTheme(event) {
+  const next = (themeIntent ?? getTheme()) === 'light' ? 'dark' : 'light';
+  themeIntent = next;
+  const generation = ++revealGeneration;
+
+  if (activeTransition) {
+    try {
+      activeTransition.skipTransition();
+    } catch {}
+    activeTransition = null;
+    themeIntent = null;
+    clearInkReveal();
+    return applyTheme(next, { persist: true });
+  }
+
+  if (reduceMotionQuery.matches || typeof document.startViewTransition !== 'function') {
+    themeIntent = null;
+    return applyTheme(next, { persist: true });
+  }
+
+  try {
+    prepareInkReveal(getRevealOrigin(event));
+
+    root.dataset.themeAnimating = '';
+
+    const transition = document.startViewTransition(() => {
+      if (generation !== revealGeneration) {
+        return;
+      }
+      themeIntent = null;
+      applyTheme(next, { persist: true });
+    });
+    activeTransition = transition;
+
+    transition.ready.catch(() => {});
+    transition.updateCallbackDone.catch(() => {});
+
+    transition.finished
+      .catch(() => {})
+      .finally(() => {
+        if (activeTransition === transition) {
+          activeTransition = null;
+          themeIntent = null;
+          clearInkReveal();
+        }
+      });
+
+    return next;
+  } catch {
+    themeIntent = null;
+    clearInkReveal();
+    return applyTheme(next, { persist: true });
+  }
 }
 
 function initTheme() {
