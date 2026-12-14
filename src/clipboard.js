@@ -11,7 +11,9 @@ export async function copyText(text) {
   area.value = text;
   area.setAttribute('readonly', '');
   area.className = 'clipboard-helper';
-  document.body.append(area);
+  const previousFocus = document.activeElement;
+  const container = previousFocus?.closest('dialog[open]') ?? document.querySelector('dialog:modal') ?? document.body;
+  container.append(area);
   area.select();
 
   let copied = false;
@@ -21,6 +23,7 @@ export async function copyText(text) {
     copied = false;
   } finally {
     area.remove();
+    if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
   }
 
   return copied;

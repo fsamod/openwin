@@ -36,7 +36,7 @@ test('every page exists with basic metadata and a stylesheet', () => {
     const html = readPage(page);
 
     assert.match(html, /^<!doctype html>/i, `${page} has a doctype`);
-    assert.match(html, /<html lang="en">/, `${page} declares English`);
+    assert.match(html, /<html\b[^>]*\blang="en"[^>]*>/, `${page} declares English`);
     assert.match(html, /<meta charset="UTF-8" \/>/, `${page} declares UTF-8`);
     assert.match(html, /name="viewport"/, `${page} has a viewport`);
     assert.match(html, /name="description"/, `${page} has a description`);
@@ -80,7 +80,7 @@ test('the app picker has canonical and social metadata', () => {
   assert.match(html, /id="dialogReport"/);
 });
 
-test('every page uses the open-window icon set', () => {
+test('every page uses the OpenWin icon set', () => {
   for (const page of allPages) {
     const html = readPage(page);
 
@@ -184,17 +184,12 @@ test('the contact page publishes the contact email and keeps GitHub Issues for p
   assert.match(html, /id="feedbackTemplate"/);
 });
 
-test('the app picker includes the header pull cord', () => {
+test('the homepage opens directly on the app catalog', () => {
   const html = readPage('index.html');
-  const headerEnd = html.indexOf('</header>');
-  const ropeIndex = html.indexOf('id="ropeCanvas"');
 
-  assert.ok(ropeIndex > 0 && ropeIndex < headerEnd);
-  assert.match(html, /src="\.\/src\/rope\.js"/);
-  assert.match(html, /role="button"/);
-  assert.match(html, /aria-label="Toggle light and dark theme"/);
-  assert.doesNotMatch(html, /rope-hint/);
-  assert.doesNotMatch(html, /footer-rope/);
+  assert.match(html, /<main>\s*<section\b[^>]*id="picker"/);
+  assert.match(html, /<h1 id="pickerHeading"/);
+  assert.doesNotMatch(html, /heroHeading|heroIndex|workstation\.webp/);
 });
 
 test('the app picker includes a compact theme toggle for small screens', () => {
