@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="google-site-verification" content="VviJ9vTALh9GYoayT1QInAWwYfOyw6zxJddGXYQWVkc" />
@@ -63,7 +65,6 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./src/style.css" />
-    <link rel="stylesheet" href="./src/material3.css" />
   </head>
   <body>
     <a class="skip-link" href="#picker" data-i18n="skip.link">Skip to the app picker</a>
@@ -73,240 +74,80 @@
     </noscript>
 
     <header class="site-header">
-      <div class="container header-inner has-rope">
-        <a class="brand" href="https://github.com/fsamod/openwin" data-i18n-aria-label="brand.aria" aria-label="OpenWin on GitHub">
-          <img class="brand-mark" src="./brand-mark.png" alt="" width="29" height="29" />
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" data-i18n-aria-label="brand.aria" aria-label="OpenWin home">
+          <img class="brand-mark" src="./brand-mark.png" alt="" width="34" height="34" />
           <span class="brand-name">OpenWin</span>
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="#picker" data-i18n="nav.apps">Apps</a>
           <a href="#install" data-i18n="nav.commands">Installer</a>
-          <a href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button
-            id="supportBtn"
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="supportDialog"
-            data-i18n="nav.support"
-          >
-            Support
-          </button>
+          <a href="./why.html" data-i18n="nav.about">About</a>
+        </nav>
+        <div class="header-controls">
+          <a class="source-link" href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-up-right" /></svg></a>
           <label class="visually-hidden" for="languageSelect" data-i18n="language.label">Language</label>
           <select id="languageSelect" class="language-select">
-            <option value="en" lang="en">English</option>
-            <option value="de" lang="de">Deutsch</option>
+            <option value="en" lang="en">EN</option>
+            <option value="de" lang="de">DE</option>
           </select>
-          <button
-            id="themeToggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Switch to light theme"
-          >
-            <svg
-              class="theme-icon theme-icon-sun"
-              viewBox="0 0 16 16"
-              width="14"
-              height="14"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <circle cx="8" cy="8" r="3.1"></circle>
-              <path
-                d="M8 1.2v1.5M8 13.3v1.5M1.2 8h1.5M13.3 8h1.5M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"
-              ></path>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"></path>
             </svg>
-            <svg
-              class="theme-icon theme-icon-moon"
-              viewBox="0 0 16 16"
-              width="14"
-              height="14"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M13 9.4A5.5 5.5 0 0 1 6.6 3a5.5 5.5 0 1 0 6.4 6.4Z"></path>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"></path>
             </svg>
           </button>
-        </nav>
-        <div class="header-rope">
-          <canvas
-            id="ropeCanvas"
-            class="rope-canvas"
-            aria-hidden="true"
-          ></canvas>
-          <div
-            id="ropeHit"
-            class="rope-hit"
-            role="button"
-            tabindex="0"
-            aria-label="Toggle light and dark theme"
-            aria-pressed="false"
-          ></div>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="heroHeading">
-        <div class="container hero-grid">
-          <div class="hero-main">
-            <p class="hero-kicker" data-i18n="hero.kicker">Free and open source for Windows 10 and 11</p>
-            <h1 id="heroHeading" data-i18n="hero.title">Install all your Windows apps at once.</h1>
-            <p class="hero-lede">
-              <span data-i18n="hero.lede.before">Pick from</span> <span id="heroCount">271</span>
-              <span data-i18n="hero.lede.after">curated apps. No download wizards, no bundled
-              offers, no account.</span>
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary hero-button" href="#picker" data-i18n="hero.cta.pick"
-                >Pick your apps</a
-              >
-              <a class="button button-hero-secondary hero-button" href="#install" data-i18n="hero.cta.how"
-                >See how it works</a
-              >
-            </div>
-            <ul class="hero-proof">
-              <li data-i18n="hero.proof.account">No account</li>
-              <li data-i18n="hero.proof.tracking">No tracking</li>
-              <li data-i18n="hero.proof.license">MIT licensed</li>
-            </ul>
-          </div>
-          <div class="hero-visual" aria-hidden="true">
-            <div class="hero-console">
-              <div class="console-bar">
-                <span class="console-glyph">&gt;_</span>
-                <span class="console-title">OpenWin installer</span>
-                <span class="console-badge">PowerShell</span>
-              </div>
-              <div class="console-body">
-                <div class="console-command">
-                  <span class="console-prompt">PS&nbsp;C:\&gt;</span>
-                  <span class="console-cmd">.\openwin.ps1</span>
-                  <span class="console-cursor"></span>
-                </div>
-                <p class="console-note"><span class="c-green">3 apps ready.</span> One approval, then it runs.</p>
-                <ol class="console-queue">
-                  <li class="queue-item">
-                    <span class="queue-icon"><img src="./icons/mozilla.firefox.png" alt="" width="20" height="20" /></span>
-                    <span class="queue-app">
-                      <span class="queue-name">Mozilla Firefox</span>
-                      <span class="queue-id">Mozilla.Firefox</span>
-                    </span>
-                    <span class="queue-meta">18s</span>
-                    <span class="queue-state">installed</span>
-                  </li>
-                  <li class="queue-item">
-                    <span class="queue-icon"><img src="./icons/7zip.7zip.png" alt="" width="20" height="20" /></span>
-                    <span class="queue-app">
-                      <span class="queue-name">7-Zip</span>
-                      <span class="queue-id">7zip.7zip</span>
-                    </span>
-                    <span class="queue-meta">6s</span>
-                    <span class="queue-state">installed</span>
-                  </li>
-                  <li class="queue-item">
-                    <span class="queue-icon"><img src="./icons/spotify.spotify.png" alt="" width="20" height="20" /></span>
-                    <span class="queue-app">
-                      <span class="queue-name">Spotify</span>
-                      <span class="queue-id">Spotify.Spotify</span>
-                    </span>
-                    <span class="queue-meta">2s</span>
-                    <span class="queue-state">installed</span>
-                  </li>
-                </ol>
-                <div class="console-progress"><span></span></div>
-                <div class="console-summary">
-                  <span class="c-green">Done in 26s</span>
-                  <span>3 installed · 0 failed</span>
-                </div>
-              </div>
-              <div class="console-foot">
-                <span class="console-live">Runs locally</span>
-                <span>winget 1.29</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="picker" id="picker" aria-labelledby="pickerHeading">
+      <section class="picker" id="picker" aria-labelledby="pickerHeading" tabindex="-1">
         <div class="container">
-          <h2 id="pickerHeading" class="section-heading">
-            <span class="step">1.</span> <span data-i18n="picker.heading">Pick the apps you want</span>
-          </h2>
-
-          <div class="picker-tools">
-            <div class="search-field">
-              <label class="visually-hidden" for="searchInput" data-i18n="search.label">Search apps</label>
-              <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true">
-                <circle cx="7" cy="7" r="4.5" />
-                <path d="M10.5 10.5L14 14" />
-              </svg>
-              <input
-                id="searchInput"
-                type="search"
-                placeholder="Search 271 apps, publishers, or descriptions"
-                autocomplete="off"
-                spellcheck="false"
-                aria-keyshortcuts="/"
-                aria-describedby="resultCount"
-              />
-              <kbd aria-hidden="true">/</kbd>
+          <h1 id="pickerHeading" class="section-heading picker-heading" data-i18n="picker.heading">App catalog</h1>
+          <div class="picker-workspace">
+            <div class="picker-tools">
+              <div class="search-tool">
+                <label class="search-label" for="searchInput" data-i18n="search.label">Search apps</label>
+                <div class="search-field">
+                  <svg class="ui-icon search-icon" aria-hidden="true"><use href="./icons/ui.svg#search" /></svg>
+                  <input id="searchInput" type="search" placeholder="App name or publisher"
+                    autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-describedby="resultCount" />
+                  <kbd aria-hidden="true">/</kbd>
+                </div>
+              </div>
+              <div class="preset-bar" id="presetBar" role="group" data-i18n-aria-label="preset.label" aria-label="Quick picks">
+                <span class="preset-label" data-i18n="preset.label">Quick picks</span>
+              </div>
             </div>
-            <p id="resultCount" class="result-count" aria-live="polite" aria-atomic="true">271 apps</p>
-          </div>
-
-          <select id="categorySelect" class="visually-hidden" tabindex="-1" aria-hidden="true">
-            <option value="" data-i18n="filter.all">All categories</option>
-          </select>
-          <div
-            id="categoryRail"
-            class="category-rail"
-            role="group"
-            data-i18n-aria-label="filter.label"
-            aria-label="Category"
-          ></div>
-
-          <div class="picker-extras">
-            <div
-              id="presetBar"
-              class="preset-bar"
-              role="group"
-              data-i18n-aria-label="preset.label"
-            >
-              <span class="preset-label" data-i18n="preset.label">Quick picks</span>
+            <div class="catalog-layout">
+              <aside class="catalog-sidebar">
+                <p class="sidebar-title" data-i18n="filter.heading">Categories</p>
+                <select id="categorySelect" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                  <option value="" data-i18n="filter.all">All categories</option>
+                </select>
+                <div id="categoryRail" class="category-rail" role="group" data-i18n-aria-label="filter.label" aria-label="Filter by category"></div>
+              </aside>
+              <div class="catalog-results">
+                <div class="selection-toolbar">
+                  <p id="resultCount" class="result-count" aria-live="polite" aria-atomic="true">271 apps</p>
+                  <div class="selection-tools">
+                    <button id="selectAllBtn" class="text-button" type="button" data-i18n="selection.selectAll">Select all shown</button>
+                    <button id="clearSelectionBtn" class="text-button" type="button" data-i18n="selection.clear" disabled>Clear selection</button>
+                  </div>
+                  <p id="selectionStatus" class="selection-status" role="status" aria-live="polite"></p>
+                </div>
+                <div id="categoryColumns" class="category-columns"></div>
+                <div id="emptyState" class="empty-state" hidden>
+                  <p id="emptyMessage" class="empty-title" data-i18n="empty.title">No apps match your search.</p>
+                  <p class="empty-copy" data-i18n="empty.copy">Try a different name, publisher, package ID, description, or category.</p>
+                  <button id="clearSearch" class="button button-secondary" type="button" data-i18n="empty.clear">Clear filters</button>
+                </div>
+              </div>
             </div>
-            <div class="selection-tools">
-              <button
-                id="selectAllBtn"
-                class="text-button"
-                type="button"
-                data-i18n="selection.selectAll"
-              >
-                Select all shown
-              </button>
-              <button
-                id="clearSelectionBtn"
-                class="text-button"
-                type="button"
-                data-i18n="selection.clear"
-                disabled
-              >
-                Clear selection
-              </button>
-            </div>
-            <p id="selectionStatus" class="selection-status" role="status" aria-live="polite"></p>
-          </div>
-
-          <div id="categoryColumns" class="category-columns"></div>
-
-          <div id="emptyState" class="empty-state" hidden>
-            <p id="emptyMessage" class="empty-title" data-i18n="empty.title">No apps match your search.</p>
-            <p class="empty-copy" data-i18n="empty.copy">
-              Try a different name, publisher, package ID, description, or category.
-            </p>
-            <button id="clearSearch" class="button button-secondary" type="button" data-i18n="empty.clear">
-              Clear filters
-            </button>
           </div>
         </div>
       </section>
@@ -314,7 +155,7 @@
       <section class="install-section" id="install" aria-labelledby="installHeading">
         <div class="container install-inner">
           <h2 id="installHeading" class="section-heading">
-            <span class="step">2.</span> <span data-i18n="install.heading">Copy your installer</span>
+            <span data-i18n="install.heading">Your PowerShell installer</span>
           </h2>
           <p id="installSummary" class="install-summary">No apps selected yet.</p>
 
@@ -352,15 +193,19 @@
           </div>
 
           <div id="commandPanel" class="command-panel" hidden>
-            <div class="command-actions">
-              <button id="shareBtn" class="button button-quiet" type="button" disabled data-i18n="share.btn">
-                Share selection
-              </button>
-              <button id="copyBtn" class="button button-primary" type="button" disabled data-i18n="copy.btn">
-                Copy installer
-              </button>
+            <div class="command-top">
+              <span class="command-label"><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#terminal" /></svg> PowerShell</span>
+              <div class="command-actions">
+                <button id="shareBtn" class="button button-quiet" type="button" disabled>
+                  <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#share-2" /></svg><span data-i18n="share.btn">Share selection</span>
+                </button>
+                <button id="copyBtn" class="button button-primary" type="button" disabled>
+                  <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#copy" /></svg><span data-i18n="copy.btn">Copy installer</span>
+                </button>
+              </div>
+              <p id="actionStatus" class="action-status" role="status"></p>
             </div>
-            <pre id="commandPreview" tabindex="0"></pre>
+            <pre id="commandPreview" tabindex="0" aria-label="PowerShell"></pre>
           </div>
 
           <p id="installNote" class="install-note" data-i18n="install.note" hidden>
@@ -368,17 +213,19 @@
             silently.
           </p>
 
-          <p id="actionStatus" class="action-status" role="status" aria-live="polite"></p>
         </div>
       </section>
     </main>
 
     <div id="stickyBar" class="sticky-bar" hidden>
       <div class="container sticky-inner">
-        <p class="sticky-summary"><span id="stickyCount">0 apps</span> <span data-i18n="sticky.selected">selected</span></p>
+        <div class="sticky-selection">
+          <p class="sticky-summary"><span id="stickyCount">0 apps</span> <span data-i18n="sticky.selected">selected</span></p>
+          <p id="stickyStatus" class="sticky-status" role="status"></p>
+        </div>
         <div class="sticky-actions">
-          <button id="stickyCopyBtn" class="button button-quiet" type="button" data-i18n="copy.btn">Copy installer</button>
-          <a class="button button-primary" href="#install" data-i18n="view.commands">View installer</a>
+          <button id="stickyCopyBtn" class="button button-quiet" type="button"><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#copy" /></svg><span data-i18n="copy.btn">Copy installer</span></button>
+          <a class="button button-primary" href="#install"><span data-i18n="view.commands">View installer</span><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-right" /></svg></a>
         </div>
       </div>
     </div>
@@ -389,65 +236,51 @@
       aria-labelledby="dialogName"
       aria-describedby="dialogDesc"
     >
-      <div class="dialog-inner">
-        <button id="dialogClose" class="dialog-close" type="button" data-i18n-aria-label="dialog.close" aria-label="Close app details">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
-        </button>
-
+      <div class="dialog-inner app-details">
         <div class="dialog-head">
           <div id="dialogIcon" class="dialog-icon"></div>
           <div class="dialog-title">
-            <h2 id="dialogName"></h2>
+            <h2 id="dialogName" tabindex="-1" autofocus></h2>
             <p id="dialogPublisher" class="dialog-publisher"></p>
-            <p class="dialog-tags">
-              <span id="dialogSource" class="dialog-source"></span>
-              <span id="dialogPreview" class="dialog-source is-preview" hidden></span>
-            </p>
           </div>
         </div>
+        <button id="dialogClose" class="dialog-close" type="button" data-i18n-aria-label="dialog.close" aria-label="Close app details">
+          <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#x" /></svg>
+        </button>
 
         <p id="dialogDesc" class="dialog-desc"></p>
 
+        <div class="dialog-package">
+          <div>
+            <p class="dialog-package-label" data-i18n="dialog.package">Package ID</p>
+            <code id="dialogId"></code>
+          </div>
+          <button id="dialogCopyId" class="mini-button" type="button" data-i18n-aria-label="dialog.copyPackage" aria-label="Copy package ID"><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#copy" /></svg><span data-i18n="dialog.copy">Copy</span></button>
+          <p id="dialogCopyStatus" class="dialog-status" role="status"></p>
+        </div>
+
         <dl class="dialog-meta">
           <div>
-            <dt data-i18n="dialog.package">Package ID</dt>
-            <dd>
-              <code id="dialogId"></code>
-              <button id="dialogCopyId" class="mini-button" type="button" data-i18n="dialog.copy">Copy</button>
-            </dd>
+            <dt><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#package" /></svg><span data-i18n="dialog.source">Source</span></dt>
+            <dd><span id="dialogSource"></span> <span id="dialogPreview" class="app-badge" hidden></span></dd>
           </div>
           <div>
-            <dt data-i18n="dialog.category">Category</dt>
+            <dt><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#layout-grid" /></svg><span data-i18n="dialog.category">Category</span></dt>
             <dd id="dialogCategory"></dd>
           </div>
           <div>
-            <dt data-i18n="dialog.checked">Catalog checked</dt>
+            <dt><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#calendar-check" /></svg><span data-i18n="dialog.checked">Catalog checked</span></dt>
             <dd id="dialogVerified"></dd>
-          </div>
-          <div id="dialogHomeRow">
-            <dt data-i18n="dialog.homepage">Homepage</dt>
-            <dd>
-              <a id="dialogHome" href="#" target="_blank" rel="noopener noreferrer"></a>
-            </dd>
           </div>
         </dl>
 
-        <p id="dialogCopyStatus" class="dialog-status" role="status"></p>
-
-        <p class="dialog-report">
-          <a
-            id="dialogReport"
-            href="https://github.com/fsamod/openwin/issues/new"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="dialog.report"
-            >Report a broken app</a
-          >
-        </p>
-
         <div class="dialog-actions">
-          <button id="dialogToggle" class="button button-primary" type="button" data-i18n="dialog.add">
-            Add to selection
+          <div class="dialog-links">
+            <a id="dialogHome" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="dialog.homepage">Homepage</span><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-up-right" /></svg></a>
+            <a id="dialogReport" href="https://github.com/fsamod/openwin/issues/new" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#flag" /></svg><span data-i18n="dialog.report">Report issue</span></a>
+          </div>
+          <button id="dialogToggle" class="button button-primary" type="button">
+            <svg class="ui-icon" aria-hidden="true"><use id="dialogToggleIcon" href="./icons/ui.svg#plus" /></svg><span id="dialogToggleLabel" data-i18n="dialog.add">Add to selection</span>
           </button>
         </div>
       </div>
@@ -461,13 +294,13 @@
     >
       <div class="dialog-inner">
         <button id="supportClose" class="dialog-close" type="button" data-i18n-aria-label="support.close" aria-label="Close support">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#x" /></svg>
         </button>
 
         <h2 id="supportHeading" class="support-heading" data-i18n="support.heading">Support OpenWin</h2>
         <p id="supportIntro" class="dialog-desc" data-i18n="support.intro">
           OpenWin is free and built in my spare time. If it saved you a fresh-install headache, you
-          can tip in crypto. Tips are voluntary and never unlock anything.
+          can tip in crypto. Tips are optional.
         </p>
 
         <div class="donate-list">
@@ -500,18 +333,13 @@
 
     <footer class="site-footer">
       <div class="container footer-main">
-        <section class="footer-will" aria-labelledby="footerWillHeading">
-          <h2 id="footerWillHeading" data-i18n="footer.willHeading">How it works</h2>
-          <p data-i18n="footer.will.1">
-            Pick the apps you want and copy one installer script. It requests administrator rights
-            once, installs every app silently, and shows each app as it finishes.
-          </p>
-          <p data-i18n="footer.will.2">
-            The script calls winget with exact package IDs and the right source. It accepts the
-            source and package agreements, keeps winget output in a log, and lists anything that
-            failed. No account, no cookies, no personal tracking, no bundled offers.
-          </p>
-        </section>
+        <div class="footer-brand">
+          <a class="brand" href="./index.html" aria-label="OpenWin home">
+            <img class="brand-mark" src="./brand-mark.png" alt="" width="34" height="34" />
+            <span class="brand-name">OpenWin</span>
+          </a>
+          <button id="supportBtn" class="text-button" type="button" aria-haspopup="dialog" aria-controls="supportDialog" data-i18n="nav.support">Support</button>
+        </div>
 
         <section class="footer-catalog" aria-labelledby="footerCatalogHeading">
           <h2 id="footerCatalogHeading" data-i18n="footer.catalogHeading">The catalog</h2>
@@ -570,6 +398,5 @@
     </footer>
 
     <script type="module" src="./src/main.js"></script>
-    <script type="module" src="./src/rope.js"></script>
   </body>
 </html>

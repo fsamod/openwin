@@ -12,7 +12,7 @@
   }
 
   if (!theme) {
-    theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    theme = 'dark';
   }
 
   root.dataset.theme = theme;
@@ -20,7 +20,7 @@
   function updateThemeColor() {
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'light' ? '#f8fafd' : '#111318');
+      meta.setAttribute('content', theme === 'light' ? '#f8f9fa' : '#101112');
     }
   }
 

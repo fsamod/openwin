@@ -15,7 +15,6 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./src/style.css" />
-    <link rel="stylesheet" href="./src/material3.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -34,12 +33,21 @@
           <a href="./contact.html">Contact</a>
           <a href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"></path>
+            </svg>
+          </button>
       </div>
     </header>
 
     <main id="main" class="page-main">
       <div class="container">
-        <article class="prose">
+        <article class="prose" data-enter>
           <p class="page-kicker">404</p>
           <h1 class="page-title">Page not found</h1>
           <p class="page-lede">
@@ -79,5 +87,6 @@
         </div>
       </div>
     </footer>
+    <script type="module" src="./src/theme.js"></script>
   </body>
 </html>

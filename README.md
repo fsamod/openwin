@@ -5,11 +5,11 @@
 <h1 align="center">OpenWin</h1>
 
 <p align="center">
-  Pick Windows apps and build one silent winget installer.
+  Choose your Windows apps and install them with one PowerShell script.
 </p>
 
 <p align="center">
-  <a href="https://fsamod.github.io/openwin/"><strong>Website</strong></a>
+  <a href="https://fsamod.github.io/openwin/"><strong>Open the app picker</strong></a>
   |
   <a href="https://fsamod.github.io/openwin/why.html">Why OpenWin</a>
   |
@@ -19,21 +19,25 @@
 </p>
 
 <a href="https://fsamod.github.io/openwin/">
-  <img src="docs/screenshot.png" alt="OpenWin picker with app categories and an installer console" />
+  <img src="docs/screenshot.png" alt="OpenWin catalog on desktop with app search, category filters, and quick picks" />
 </a>
 
-OpenWin is a small app picker for Windows. Tick what you need, copy the generated installer script, and run it in Windows Terminal. The script asks for administrator rights once, installs every app silently, and shows progress and failures at the end. No account, no installer, no cookies or personal tracking.
+## Use OpenWin
 
-## What it includes
+1. Open the [GitHub Pages app](https://fsamod.github.io/openwin/) and select the apps you want. Start with a quick pick or search the catalog.
+2. Open the installer section, review the generated script, and select **Copy installer**.
+3. Paste the script into PowerShell on a Windows PC with `winget`. The installer shows progress and reports which apps need attention.
 
-- 271 apps in 11 categories.
-- Search by name, publisher, package ID, description, or category.
-- Quick picks for a fresh PC, development, gaming, and student setups.
-- Details for each app, including its package ID, homepage, and catalog check date.
-- Shareable selection links and an English or German interface.
-- Light and dark themes, with a header toggle on desktop.
+Use **Share selection** to send someone the same app list. The picker has 271 apps across 11 categories, quick picks for common setups, English and German controls, and light and dark themes.
 
-## Running it
+<details>
+  <summary>Mobile catalog and installer screenshots</summary>
+
+  <p><img src="docs/screenshot-mobile.png" width="390" alt="OpenWin catalog on mobile with search, quick picks, and a scrollable category filter" /></p>
+  <p><img src="docs/screenshot-installer.png" alt="PowerShell installer preview with Share selection and Copy installer controls" /></p>
+</details>
+
+## Run locally
 
 Node.js 20.19 or newer, or 22.12 or newer.
 
@@ -46,7 +50,7 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-`npm run check` runs the tests and a production build. `npm run preview` serves the built site.
+`npm run check` runs the tests and production build. Use `npm run preview` to serve the build locally. The [Pages workflow](.github/workflows/deploy-pages.yml) publishes the same build to GitHub Pages from `main`.
 
 ## Catalog
 
@@ -60,17 +64,11 @@ winget show --id <package-id> --exact --source <winget-or-msstore> --accept-sour
 
 If you want to add or change something, read [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## Notes
+## Privacy and security
 
-The site is plain HTML, CSS, and JavaScript built with Vite. There is no backend or database, and the only browser storage is local: selected apps, language, and theme. See the privacy page.
+OpenWin runs in the browser and stores selections, language, and theme locally. The app details panel lists the exact package ID, publisher, source, and catalog check date. The generated installer calls WinGet for the apps you select.
 
-The generated installer refreshes winget sources first, retries a failed app once, and treats reboot-required exit codes as a successful install with a restart reminder.
-
-The site follows your system theme by default. On desktop, use the theme button in the header to switch. The picker is available in English and German. The information pages are English only.
-
-Privacy, security, and the longer explanation are on the site: [privacy](https://fsamod.github.io/openwin/privacy.html), [security](https://fsamod.github.io/openwin/security.html), [why OpenWin](https://fsamod.github.io/openwin/why.html).
-
-For questions or catalog fixes, email [fsamod@proton.me](mailto:fsamod@proton.me) or open an issue. Don't put exploit details in a public issue; see [`SECURITY.md`](SECURITY.md).
+See the [privacy page](https://fsamod.github.io/openwin/privacy.html) and [security page](https://fsamod.github.io/openwin/security.html) for details. For a catalog fix, [open an issue](https://github.com/fsamod/openwin/issues). For security reports, follow [the private reporting instructions](SECURITY.md).
 
 ## Support
 
