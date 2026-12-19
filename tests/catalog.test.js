@@ -12,10 +12,10 @@ const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
 const categoryIds = new Set(catalog.categories.map((category) => category.id));
 const appsById = new Map(catalog.apps.map((app) => [app.id, app]));
 
-test('catalog contains the fixed 271 apps in 11 categories', () => {
-  assert.equal(catalog.apps.length, 271);
+test('catalog contains the fixed 272 apps in 11 categories', () => {
+  assert.equal(catalog.apps.length, 272);
   assert.equal(catalog.categories.length, 11);
-  assert.equal(catalog.meta.count, 271);
+  assert.equal(catalog.meta.count, 272);
   assert.equal(catalog.meta.categories, 11);
 });
 
@@ -124,6 +124,18 @@ test('known catalog corrections are preserved', () => {
 
   assert.equal(appsById.get('ES-DE.EmulationStation-DE').homepage, 'https://www.es-de.org/');
   assert.equal(appsById.has('Emulationstation.Emulationstation'), false);
+
+  const rockstar = appsById.get('RockstarGames.Launcher');
+  assert.ok(rockstar, 'Rockstar Games Launcher is in the catalog');
+  assert.equal(rockstar.name, 'Rockstar Games Launcher');
+  assert.equal(rockstar.publisher, 'Rockstar Games Inc.');
+  assert.equal(rockstar.category, 'games');
+  assert.equal(rockstar.source, 'winget');
+  assert.equal(
+    rockstar.homepage,
+    'https://socialclub.rockstargames.com/rockstar-games-launcher'
+  );
+  assert.equal(rockstar.icon, 'icons/rockstargames.launcher.png');
 });
 
 test('only known beta entries are marked as previews', () => {
@@ -131,10 +143,10 @@ test('only known beta entries are marked as previews', () => {
   assert.deepEqual(previews, ['TeamSpeakSystems.TeamSpeakClient.Beta.6']);
 });
 
-test('all 271 catalog apps generate exact silent winget commands', () => {
+test('all 272 catalog apps generate exact silent winget commands', () => {
   const commands = buildCommandText(catalog.apps).split('\n');
 
-  assert.equal(commands.length, 271);
+  assert.equal(commands.length, 272);
 
   for (const [index, app] of catalog.apps.entries()) {
     assert.equal(commands[index], buildInstallCommand(app), `command mismatch for ${app.id}`);

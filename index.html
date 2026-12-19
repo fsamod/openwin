@@ -11,7 +11,7 @@
     <script src="./theme-init.js"></script>
     <meta
       name="description"
-      content="Free, open-source Windows app picker and Ninite alternative. Choose from 271 curated apps and build one silent PowerShell installer without bloat or personal tracking."
+      content="Free, open-source Windows app picker and Ninite alternative. Choose from 272 curated apps and copy the winget commands, or use the optional PowerShell installer. No bloat, no tracking."
     />
     <meta
       name="keywords"
@@ -21,7 +21,7 @@
     <meta property="og:title" content="OpenWin - Free, Open-Source Windows App Picker &amp; Ninite Alternative" />
     <meta
       property="og:description"
-      content="Pick from 271 curated Windows apps and build one PowerShell installer that asks for administrator rights once and installs everything silently. No account, no cookies or personal tracking."
+      content="Pick from 272 curated Windows apps and copy visible winget commands, or use the optional one-prompt PowerShell installer. No account, no cookies or personal tracking."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OpenWin" />
@@ -34,7 +34,7 @@
     <meta name="twitter:title" content="OpenWin - Windows App Picker &amp; Winget Command Generator" />
     <meta
       name="twitter:description"
-      content="Pick from 271 curated Windows apps and build one silent PowerShell installer. Free and open source."
+      content="Pick from 272 curated Windows apps and copy visible winget commands, or use the optional silent PowerShell installer. Free and open source."
     />
     <meta name="twitter:image" content="https://fsamod.github.io/openwin/og-image.png" />
     <title>OpenWin - Install your Windows apps at once | Open-Source Ninite Alternative</title>
@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "OpenWin",
       "url": "https://fsamod.github.io/openwin/",
-      "description": "A compact, Ninite-style Windows app picker with light and dark themes that builds one silent PowerShell installer.",
+      "description": "A compact, Ninite-style Windows app picker that writes visible winget commands or an optional silent PowerShell installer.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "offers": {
@@ -133,7 +133,7 @@
               </aside>
               <div class="catalog-results">
                 <div class="selection-toolbar">
-                  <p id="resultCount" class="result-count" aria-live="polite" aria-atomic="true">271 apps</p>
+                  <p id="resultCount" class="result-count" aria-live="polite" aria-atomic="true">272 apps</p>
                   <div class="selection-tools">
                     <button id="selectAllBtn" class="text-button" type="button" data-i18n="selection.selectAll">Select all shown</button>
                     <button id="clearSelectionBtn" class="text-button" type="button" data-i18n="selection.clear" disabled>Clear selection</button>
@@ -155,9 +155,24 @@
       <section class="install-section" id="install" aria-labelledby="installHeading">
         <div class="container install-inner">
           <h2 id="installHeading" class="section-heading">
-            <span data-i18n="install.heading">Your PowerShell installer</span>
+            <span data-i18n="install.heading">Your install commands</span>
           </h2>
           <p id="installSummary" class="install-summary">No apps selected yet.</p>
+
+          <aside class="safety-note" aria-labelledby="safetyHeading">
+            <div class="safety-copy">
+              <h3 id="safetyHeading" data-i18n="safety.heading">Is OpenWin safe?</h3>
+              <p data-i18n="safety.copy">
+                OpenWin is just a static site. There's no .exe, no installer, and no server. It
+                only writes the text you paste into Windows Terminal, so it can't install anything
+                on its own.
+              </p>
+            </div>
+            <a class="button button-quiet safety-link" href="./security.html#is-openwin-safe">
+              <span data-i18n="safety.link">How to verify</span>
+              <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-right" /></svg>
+            </a>
+          </aside>
 
           <div id="installEmpty" class="install-empty">
             <ol class="install-steps">
@@ -171,9 +186,10 @@
               <li>
                 <span class="install-step-index" aria-hidden="true">2</span>
                 <div>
-                  <h3 data-i18n="install.step2.title">Copy one script</h3>
+                  <h3 data-i18n="install.step2.title">Copy commands</h3>
                   <p data-i18n="install.step2.copy">
-                    OpenWin builds a PowerShell installer for exactly those apps.
+                    OpenWin writes one winget command per app. If you'd rather approve admin rights
+                    once, switch to Installer script.
                   </p>
                 </div>
               </li>
@@ -182,7 +198,7 @@
                 <div>
                   <h3 data-i18n="install.step3.title">Paste in Terminal</h3>
                   <p data-i18n="install.step3.copy">
-                    Approve the administrator prompt once. The rest runs silently.
+                    Paste them into Windows Terminal. Windows handles any permission prompts.
                   </p>
                 </div>
               </li>
@@ -194,24 +210,33 @@
 
           <div id="commandPanel" class="command-panel" hidden>
             <div class="command-top">
-              <span class="command-label"><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#terminal" /></svg> PowerShell</span>
+              <div class="mode-switch" role="group" aria-label="Output format" data-i18n-aria-label="mode.label">
+                <button id="modeCommandsBtn" class="mode-button is-active" type="button" aria-pressed="true">
+                  <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#terminal" /></svg><span data-i18n="mode.commands">winget commands</span>
+                </button>
+                <button id="modeScriptBtn" class="mode-button" type="button" aria-pressed="false">
+                  <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#code-xml" /></svg><span data-i18n="mode.script">Installer script</span>
+                </button>
+              </div>
               <div class="command-actions">
                 <button id="shareBtn" class="button button-quiet" type="button" disabled>
                   <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#share-2" /></svg><span data-i18n="share.btn">Share selection</span>
                 </button>
                 <button id="copyBtn" class="button button-primary" type="button" disabled>
-                  <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#copy" /></svg><span data-i18n="copy.btn">Copy installer</span>
+                  <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#copy" /></svg><span id="copyCommandsLabel" data-i18n="copy.commands">Copy commands</span><span id="copyScriptLabel" data-i18n="copy.script" hidden>Copy script</span>
                 </button>
               </div>
               <p id="actionStatus" class="action-status" role="status"></p>
             </div>
-            <pre id="commandPreview" tabindex="0" aria-label="PowerShell"></pre>
+            <p id="modeHint" class="mode-hint"></p>
+            <pre id="commandPreview" tabindex="0" aria-label="Generated install text" data-i18n-aria-label="preview.aria"></pre>
+            <div class="command-trust">
+              <p data-i18n="panel.trust">Only runs winget. Nothing is downloaded from OpenWin.</p>
+              <a href="./security.html#is-openwin-safe" data-i18n="panel.trustLink">Is this safe?</a>
+            </div>
           </div>
 
-          <p id="installNote" class="install-note" data-i18n="install.note" hidden>
-            Paste into Windows Terminal and approve the administrator prompt once; the rest runs
-            silently.
-          </p>
+          <p id="installNote" class="install-note" hidden></p>
 
         </div>
       </section>
@@ -224,8 +249,8 @@
           <p id="stickyStatus" class="sticky-status" role="status"></p>
         </div>
         <div class="sticky-actions">
-          <button id="stickyCopyBtn" class="button button-quiet" type="button"><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#copy" /></svg><span data-i18n="copy.btn">Copy installer</span></button>
-          <a class="button button-primary" href="#install"><span data-i18n="view.commands">View installer</span><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-right" /></svg></a>
+          <a class="button button-quiet" href="#install"><span data-i18n="view.commands">View commands</span><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-right" /></svg></a>
+          <button id="stickyCopyBtn" class="button button-primary" type="button"><svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#copy" /></svg><span data-i18n="copy.commands">Copy commands</span></button>
         </div>
       </div>
     </div>

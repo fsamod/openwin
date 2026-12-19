@@ -2,7 +2,7 @@
   "name": "openwin",
   "private": true,
   "version": "1.3.0",
-  "description": "A compact, Ninite-style Windows app picker with light and dark themes that builds one silent PowerShell installer.",
+  "description": "A compact, Ninite-style Windows app picker that writes visible winget commands or an optional silent PowerShell installer.",
   "type": "module",
   "scripts": {
     "dev": "vite",

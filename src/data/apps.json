@@ -2,7 +2,7 @@
   "meta": {
     "name": "OpenWin app picker",
     "description": "A fixed, curated set of Windows apps installed with winget or the Microsoft Store.",
-    "count": 271,
+    "count": 272,
     "categories": 11,
     "verifiedOn": "2026-11-23",
     "wingetVersion": "1.29.380",
@@ -1225,6 +1225,16 @@
       "category": "games",
       "source": "winget",
       "icon": "icons/roblox.roblox.png"
+    },
+    {
+      "id": "RockstarGames.Launcher",
+      "name": "Rockstar Games Launcher",
+      "publisher": "Rockstar Games Inc.",
+      "description": "Rockstar Games Launcher is the hub for Rockstar's PC games, including Grand Theft Auto, Red Dead Redemption, and Max Payne.",
+      "homepage": "https://socialclub.rockstargames.com/rockstar-games-launcher",
+      "category": "games",
+      "source": "winget",
+      "icon": "icons/rockstargames.launcher.png"
     },
     {
       "id": "Valve.Steam",

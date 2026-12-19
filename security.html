@@ -8,7 +8,7 @@
     <script src="./theme-init.js"></script>
     <meta
       name="description"
-      content="What OpenWin checks, what winget and the Microsoft Store check, and what OpenWin does not verify."
+      content="Is OpenWin safe? What OpenWin checks, what winget and the Microsoft Store check, and how to verify the generated commands or script yourself."
     />
     <link rel="canonical" href="https://fsamod.github.io/openwin/security.html" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Security - OpenWin" />
     <meta
       property="og:description"
-      content="What OpenWin checks, what winget and the Microsoft Store check, and what OpenWin does not verify."
+      content="Is OpenWin safe? What OpenWin checks, what winget and the Microsoft Store check, and how to verify the generated commands or script yourself."
     />
     <meta property="og:url" content="https://fsamod.github.io/openwin/security.html" />
     <meta property="og:image" content="https://fsamod.github.io/openwin/og-image.png" />
@@ -26,7 +26,7 @@
     <meta name="twitter:title" content="Security - OpenWin" />
     <meta
       name="twitter:description"
-      content="What OpenWin checks, what winget and the Microsoft Store check, and what OpenWin does not verify."
+      content="Is OpenWin safe? What OpenWin checks, what winget and the Microsoft Store check, and how to verify the generated commands or script yourself."
     />
     <meta name="twitter:image" content="https://fsamod.github.io/openwin/og-image.png" />
     <title>Security - OpenWin</title>
@@ -75,18 +75,124 @@
             OpenWin checks its own catalog and command generation. It does not verify that an app is
             safe, and it does not replace winget or the Microsoft Store.
           </p>
-          <p class="page-meta">Last updated: 23 November 2026</p>
+          <p class="page-meta">Last updated: 19 December 2026</p>
+
+          <h2 id="is-openwin-safe">Is OpenWin safe?</h2>
+          <div class="callout">
+            <p>
+              <strong>OpenWin is not a virus and not a backdoor.</strong> It's a static website with
+              no <code>.exe</code>, no installer download, no backend, and no accounts. It can't
+              install anything on your PC by itself.
+            </p>
+          </div>
+          <p>
+            OpenWin only gives you text. By default that is one plain
+            <code>winget install</code> command per app, which you can read and edit before running
+            it. The optional installer script is text too: it runs <code>winget</code>, Microsoft's
+            package manager, and shows progress while it works.
+          </p>
+          <p>
+            OpenWin cannot run commands in your browser, and this site does not host or serve
+            installers. Nothing changes on your PC until you paste the text into Windows Terminal
+            yourself.
+          </p>
+
+          <h2 id="why-virus">Why do some people say it is a virus?</h2>
+          <ul>
+            <li>
+              <strong>"It asks me to paste something into a terminal."</strong> The default output is
+              plain <code>winget install</code> lines, one per app. You can run them one at a time.
+            </li>
+            <li>
+              <strong>"The script asks for administrator rights."</strong> The optional installer
+              script elevates once so Windows does not prompt for every app. Installing software
+              usually needs admin rights anyway. If you prefer, use the plain commands and let
+              Windows prompt as needed.
+            </li>
+            <li>
+              <strong>"The script uses <code>-ExecutionPolicy Bypass</code>."</strong> Windows blocks
+              local <code>.ps1</code> scripts by default. The flag applies only to the temporary
+              script the installer writes to <code>%TEMP%</code>, and the script deletes itself when
+              it finishes. Your system's execution policy is not changed.
+            </li>
+            <li>
+              <strong>"Why is the script so long?"</strong> Most of it is the progress display,
+              summary, retry, and a log in <code>%TEMP%</code>. The only commands that change your PC
+              are the <code>winget install</code> calls for the apps you picked.
+            </li>
+          </ul>
+
+          <h2 id="verify">How to verify OpenWin yourself</h2>
+          <ol>
+            <li>
+              Read the generated text before you run it. In the default
+              <strong>winget commands</strong> mode, every line is a single
+              <code>winget install --id "…" --source …</code> command and nothing else.
+            </li>
+            <li>
+              In the optional <strong>installer script</strong>, search for
+              <code>Invoke-WebRequest</code>, <code>Invoke-Expression</code>,
+              <code>DownloadString</code>, <code>Start-BitsTransfer</code>, <code>curl</code>, or
+              <code>wget</code>. None of them are in there. The script only runs
+              <code>winget.exe</code> and prints progress.
+            </li>
+            <li>
+              Read the source. The command builder is
+              <a
+                href="https://github.com/fsamod/openwin/blob/main/src/install-commands.js"
+                target="_blank"
+                rel="noopener noreferrer"
+                >src/install-commands.js</a
+              >, the optional script generator is
+              <a
+                href="https://github.com/fsamod/openwin/blob/main/src/installer-script.js"
+                target="_blank"
+                rel="noopener noreferrer"
+                >src/installer-script.js</a
+              >, and every package ID is in
+              <a
+                href="https://github.com/fsamod/openwin/blob/main/src/data/apps.json"
+                target="_blank"
+                rel="noopener noreferrer"
+                >src/data/apps.json</a
+              >. GitHub Actions builds the site from the public repository and GitHub Pages serves
+              it. There is no server-side code.
+            </li>
+            <li>
+              Don't want a script at all? Use the default winget commands, or type
+              <code>winget install --id &lt;package-id&gt; --source winget</code> yourself.
+            </li>
+            <li>
+              OpenWin has no executable. If someone sends you an "OpenWin installer"
+              <code>.exe</code>, it did not come from this project. Only use
+              <code>https://fsamod.github.io/openwin/</code>.
+            </li>
+          </ol>
+          <p>
+            Neowin covered OpenWin in
+            <a
+              href="https://www.neowin.net/software/openwin-is-the-ninite-alternative-that-shows-every-command/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >"OpenWin is the Ninite alternative that shows every command"</a
+            >
+            (16 October 2026).
+          </p>
 
           <h2>What OpenWin checks</h2>
           <ul>
             <li>Package IDs must match a restricted character set before a command is generated.</li>
             <li>Every catalog entry uses the <code>winget</code> or <code>msstore</code> source.</li>
             <li>
-              The catalog was checked against winget 1.29.380 on 23 November 2026. Every package ID
-              resolved at that time.
+              The catalog was checked against winget 1.29.380 on 23 November 2026. Rockstar Games
+              Launcher was added and checked against winget 1.30.320 on 19 December 2026. Every
+              package ID resolved at the time.
             </li>
             <li>Icons are served from this site. The app picker makes no third-party requests.</li>
-            <li>The installer script is generated in your browser and shown before you copy it.</li>
+            <li>
+              The winget commands and the optional installer script are both generated in your
+              browser and shown before you copy them.
+            </li>
           </ul>
           <p>
             Resolving a package ID means winget or the Microsoft Store recognizes it. It does not
@@ -113,14 +219,12 @@
             checks.
           </p>
 
-          <h2>What the installer does</h2>
+          <h2 id="what-it-does">What the generated text does</h2>
+          <p>
+            <strong>Default: winget commands.</strong> One readable line per selected app:
+          </p>
           <pre>winget install --id "Brave.Brave" --source winget --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity</pre>
           <ul>
-            <li>
-              The script writes itself to a temporary file and asks Windows for administrator
-              rights once. Every install then runs in that one elevated window, so Windows does not
-              prompt for each app.
-            </li>
             <li>
               <code>--id</code> and <code>--exact</code> select the exact package ID instead of a
               search result.
@@ -135,13 +239,21 @@
             <li><code>--disable-interactivity</code> prevents interactive prompts during the install.</li>
           </ul>
           <p>
-            The script shows a terminal progress view and lists each app as it finishes. The winget
-            output goes to a log file in <code>%TEMP%</code>, and the summary lists anything that
-            failed.
+            Each command runs on its own. Windows may ask for administrator rights when an app needs
+            them, and you can paste the lines one at a time.
           </p>
           <p>
-            OpenWin never runs the script. Your browser cannot run winget. The script changes your
-            PC only when you paste it into a terminal and run it.
+            <strong>Optional: installer script.</strong> This is one PowerShell script that wraps the
+            same <code>winget install</code> calls for the apps you picked. It asks Windows for
+            administrator rights once (the UAC prompt) so Windows does not prompt for every app,
+            refreshes winget sources, retries a failed app once, and shows a progress view with a
+            summary at the end. Winget output goes to a log file in <code>%TEMP%</code>. The script
+            writes itself to a temporary file under <code>%TEMP%</code> and deletes it when it
+            finishes.
+          </p>
+          <p>
+            OpenWin never runs the generated text. Your browser cannot run winget. Nothing changes on
+            your PC until you paste the text into a terminal and run it.
           </p>
 
           <h2>Site security</h2>

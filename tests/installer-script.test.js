@@ -117,3 +117,26 @@ test('keeps the generated script ASCII only', () => {
   const script = buildInstallerScript([brave, chrome, whatsapp]);
   assert.match(script, /^[\x09\x0a\x0d\x20-\x7e]*$/);
 });
+
+test('starts directly with the elevated script payload', () => {
+  const lines = buildInstallerScript([brave, chrome, whatsapp]).split('\n');
+
+  assert.equal(lines[0], "$openwinScript = @'");
+  assert.equal(lines[1], 'param([switch]$KeepOpen)');
+});
+
+test('contains no download or expression-evaluation commands', () => {
+  const script = buildInstallerScript([brave, chrome, whatsapp]);
+
+  for (const command of [
+    'Invoke-WebRequest',
+    'Invoke-Expression',
+    'DownloadString',
+    'DownloadFile',
+    'Start-BitsTransfer',
+    'curl ',
+    'wget '
+  ]) {
+    assert.ok(!script.includes(command), `script should not contain ${command}`);
+  }
+});

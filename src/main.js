@@ -2,6 +2,7 @@ import appData from './data/apps.json';
 import presetData from './data/presets.json';
 import { copyText } from './clipboard.js';
 import { isSafeHttpUrl, isValidApp } from './catalog.js';
+import { buildCommandText } from './install-commands.js';
 import { buildInstallerScript } from './installer-script.js';
 import { tokenizePowerShell } from './highlight.js';
 import { countLabel, getLanguage, initI18n, t, onLanguageChange } from './i18n.js';
@@ -98,6 +99,11 @@ const elements = {
   actionStatus: byIdElement('actionStatus'),
   commandPanel: byIdElement('commandPanel'),
   commandPreview: byIdElement('commandPreview'),
+  modeCommandsBtn: byIdElement('modeCommandsBtn'),
+  modeScriptBtn: byIdElement('modeScriptBtn'),
+  modeHint: byIdElement('modeHint'),
+  copyCommandsLabel: byIdElement('copyCommandsLabel'),
+  copyScriptLabel: byIdElement('copyScriptLabel'),
   stickyBar: byIdElement('stickyBar'),
   stickyCount: byIdElement('stickyCount'),
   stickyStatus: byIdElement('stickyStatus'),
@@ -140,6 +146,7 @@ let selectionStatusTimer = null;
 let dialogStatusTimer = null;
 let supportStatusTimer = null;
 let previewTimer = null;
+let installMode = 'commands';
 
 function iconUrl(app) {
   return `${ICON_BASE}${app.icon}`;
@@ -522,6 +529,7 @@ function updateSelectionUI() {
   elements.installEmpty.hidden = count > 0;
   elements.installNote.hidden = count === 0;
   elements.stickyCount.textContent = label;
+  syncInstallModeUI();
 
   if (count === 0) {
     window.clearTimeout(previewTimer);
@@ -536,10 +544,41 @@ function updateSelectionUI() {
   clearStatus();
 }
 
+function buildInstallText(list, mode = installMode) {
+  return mode === 'script' ? buildInstallerScript(list) : buildCommandText(list);
+}
+
+function syncInstallModeUI() {
+  const isScript = installMode === 'script';
+  elements.modeCommandsBtn.setAttribute('aria-pressed', String(!isScript));
+  elements.modeScriptBtn.setAttribute('aria-pressed', String(isScript));
+  elements.modeCommandsBtn.classList.toggle('is-active', !isScript);
+  elements.modeScriptBtn.classList.toggle('is-active', isScript);
+  elements.copyCommandsLabel.hidden = isScript;
+  elements.copyScriptLabel.hidden = !isScript;
+  elements.modeHint.textContent = t(isScript ? 'mode.scriptHint' : 'mode.commandsHint');
+  elements.installNote.textContent = t(isScript ? 'install.note.script' : 'install.note.commands');
+}
+
+function setInstallMode(mode) {
+  if ((mode !== 'commands' && mode !== 'script') || mode === installMode) {
+    return;
+  }
+
+  installMode = mode;
+  clearStatus();
+  syncInstallModeUI();
+
+  const list = selectedApps();
+  if (list.length > 0) {
+    renderPreview(buildInstallText(list));
+  }
+}
+
 function schedulePreview(list) {
   window.clearTimeout(previewTimer);
   previewTimer = window.setTimeout(() => {
-    renderPreview(buildInstallerScript(list));
+    renderPreview(buildInstallText(list));
   }, 80);
 }
 
@@ -679,16 +718,20 @@ async function copyCommand(event) {
     return;
   }
 
-  const copied = await copyText(buildInstallerScript(list));
+  const mode = fromStickyBar ? 'commands' : installMode;
+  const copied = await copyText(buildInstallText(list, mode));
   if (copied && fromStickyBar && !elements.stickyBar.hidden) {
     showStatus(t('status.stickyCopied'), false, elements.stickyStatus);
     return;
   }
 
+  const isScript = mode === 'script';
   showStatus(
     copied
-      ? t('status.copied', { count: countLabel(list.length) })
-      : t('status.copyFailed'),
+      ? t(isScript ? 'status.copied.script' : 'status.copied.commands', {
+          count: countLabel(list.length)
+        })
+      : t(isScript ? 'status.copyFailed.script' : 'status.copyFailed.commands'),
     !copied
   );
   if (!copied) {
@@ -952,6 +995,8 @@ function initializeSelectionEvents() {
   elements.copyBtn.addEventListener('click', copyCommand);
   elements.shareBtn.addEventListener('click', shareSelection);
   elements.stickyCopyBtn.addEventListener('click', copyCommand);
+  elements.modeCommandsBtn.addEventListener('click', () => setInstallMode('commands'));
+  elements.modeScriptBtn.addEventListener('click', () => setInstallMode('script'));
 
   elements.presetBar.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;

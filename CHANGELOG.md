@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- OpenWin now copies plain winget commands by default: one visible `winget install` line per app. The PowerShell installer is still available as an optional "Installer script" mode with one administrator prompt and a progress view.
+- Added an "Is OpenWin safe?" note to the picker and a plain-language section to the security page explaining what OpenWin does and how to verify it.
+- Added Rockstar Games Launcher (`RockstarGames.Launcher`) to the Games category. The catalog now has 272 apps.
+
 ## 1.3.0 - 2026-11-28
 
 - Added quick-pick bundles for a fresh PC, development, gaming, and student setups. They add their apps to the current selection without clearing it.

@@ -175,6 +175,38 @@ test('the security page separates OpenWin checks from winget and Store checks', 
   assert.match(html, /Content Security Policy/);
 });
 
+test('the security page answers the virus question and explains how to verify', () => {
+  const html = readPage('security.html');
+
+  assert.match(html, /id="is-openwin-safe"/);
+  assert.match(html, /not a virus and not a backdoor/i);
+  assert.match(html, /winget commands/i);
+  assert.match(html, /ExecutionPolicy Bypass/);
+  assert.match(html, /src\/install-commands\.js/);
+  assert.match(html, /src\/installer-script\.js/);
+  assert.match(html, /src\/data\/apps\.json/);
+  assert.match(html, /Neowin/);
+});
+
+test('the picker offers plain winget commands by default and the script as an option', () => {
+  const html = readPage('index.html');
+
+  assert.match(html, /id="modeCommandsBtn"[^>]*aria-pressed="true"/);
+  assert.match(html, /id="modeScriptBtn"[^>]*aria-pressed="false"/);
+  assert.match(html, /id="copyCommandsLabel" data-i18n="copy\.commands"/);
+  assert.match(html, /id="copyScriptLabel" data-i18n="copy\.script" hidden/);
+  assert.match(html, /id="modeHint"/);
+  assert.match(html, /id="stickyCopyBtn"[^>]*>.*data-i18n="copy\.commands"/);
+  assert.match(html, /id="safetyHeading"/);
+  assert.match(html, /href="\.\/security\.html#is-openwin-safe"/);
+
+  const script = readFileSync(path.join(projectRoot, 'src', 'main.js'), 'utf8');
+  assert.match(script, /let installMode = 'commands'/);
+  assert.match(script, /mode === 'script' \? buildInstallerScript\(list\) : buildCommandText\(list\)/);
+  assert.match(script, /setInstallMode\('commands'\)/);
+  assert.match(script, /setInstallMode\('script'\)/);
+});
+
 test('the contact page publishes the contact email and keeps GitHub Issues for public reports', () => {
   const html = readPage('contact.html');
 

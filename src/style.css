@@ -1,5 +1,3 @@
-/* Hallmark · app screen: OpenWin catalog · theme: existing OpenWin · v2.0.0 */
-/* Critique: the catalog is the first screen, with search above the app rows. */
 @font-face {
   font-family: Manrope;
   src: url('/fonts/manrope.woff2') format('woff2');
@@ -199,7 +197,12 @@ code, pre, kbd { font-family: var(--mono); }
 
 .install-section { padding-block: clamp(56px, 7vw, 112px); }
 .install-summary { margin-top: 10px; color: var(--muted); }
-.install-empty { margin-top: 27px; }
+.safety-note { display: flex; align-items: center; justify-content: space-between; gap: 14px 22px; margin-top: 20px; padding: 15px 16px 15px 18px; border: 1px solid var(--edge); border-left: 3px solid var(--accent); border-radius: 5px; background: var(--paper); }
+.safety-copy { min-width: 0; }
+.safety-note h3 { font-size: .98rem; font-weight: 650; }
+.safety-note p { max-width: 74ch; margin-top: 4px; color: var(--muted); font-size: .86rem; }
+.safety-link { flex: none; }
+.install-empty { margin-top: 24px; }
 .install-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0 0 22px; }
 .install-steps li { display: flex; align-items: flex-start; gap: 14px; padding: 21px; background: var(--paper); border: 1px solid var(--edge); border-radius: 5px; }
 .install-step-index { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border-radius: 6px; color: var(--accent); background: var(--accent-soft); font: 700 .8rem/1 var(--mono); }
@@ -207,14 +210,23 @@ code, pre, kbd { font-family: var(--mono); }
 .install-steps p { color: var(--muted); margin-top: 5px; font-size: .86rem; }
 .command-panel { min-width: 0; margin-top: 24px; overflow: hidden; border: 1px solid var(--terminal-edge); border-radius: 6px; background: var(--terminal-background); color: var(--terminal-ink); }
 .command-top { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 9px 14px; padding: 11px 14px; border-bottom: 1px solid var(--terminal-edge); background: var(--terminal-toolbar); }
-.command-label, .command-actions { display: flex; align-items: center; gap: 8px; }
-.command-label { font: 700 .8rem/1.3 var(--mono); }
-.command-label .ui-icon { color: var(--accent); }
+.mode-switch { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border: 1px solid var(--terminal-edge); border-radius: 6px; background: var(--terminal-background); }
+.mode-button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 11px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--terminal-ink); font-size: .78rem; font-weight: 650; line-height: 1.2; transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
+.mode-button:hover { border-color: var(--terminal-button-edge); background: var(--terminal-button-background); }
+.mode-button[aria-pressed='true'] { border-color: var(--terminal-accent); background: var(--terminal-accent); color: var(--terminal-primary-ink); }
+.mode-button[aria-pressed='true']:hover { border-color: var(--terminal-accent-hover); background: var(--terminal-accent-hover); }
+.mode-button:focus-visible { outline: 2px solid var(--terminal-accent); outline-offset: 2px; }
+.mode-hint { padding: 9px 15px; border-bottom: 1px solid var(--terminal-edge); background: var(--terminal-background); color: color-mix(in srgb, var(--terminal-ink) 80%, transparent); font-size: .8rem; line-height: 1.45; }
+.mode-hint:empty { display: none; }
+.command-actions { display: flex; align-items: center; gap: 8px; }
 .command-actions .button-quiet { color: var(--terminal-button-ink); background: var(--terminal-button-background); border-color: var(--terminal-button-edge); }
 .command-actions .button-primary { color: var(--terminal-primary-ink); background: var(--terminal-accent); }
 .command-actions .button-primary:hover { background: var(--terminal-accent-hover); }
 .command-panel :focus-visible { outline-color: var(--terminal-accent); outline-offset: -3px; }
 .command-panel pre { min-height: 160px; max-height: 370px; overflow: auto; margin: 0; padding: 18px; font-size: .81rem; line-height: 1.6; tab-size: 2; }
+.command-trust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; padding: 9px 15px; border-top: 1px solid var(--terminal-edge); background: var(--terminal-toolbar); color: color-mix(in srgb, var(--terminal-ink) 78%, transparent); font-size: .76rem; }
+.command-trust a { color: var(--terminal-accent); font-weight: 650; }
+.command-trust a:hover { color: var(--terminal-accent-hover); }
 .tok-comment, .tok-here { color: var(--syntax-comment); }
 .tok-string { color: var(--syntax-string); }
 .tok-keyword, .tok-cmdlet { color: var(--terminal-accent); }
@@ -370,6 +382,11 @@ dialog::backdrop { background: var(--dialog-backdrop); }
   .app-title { font-size: .9rem; }
   .app-publisher { font-size: .74rem; }
   .install-steps li { padding: 15px; }
+  .safety-note { flex-direction: column; align-items: flex-start; }
+  .mode-switch { width: 100%; }
+  .mode-button { flex: 1 1 auto; justify-content: center; }
+  .command-actions { width: 100%; }
+  .command-actions .button { flex: 1 1 auto; }
   .sticky-inner { width: 100%; padding-left: 10px; }
   .sticky-actions { gap: 4px; }
   .sticky-actions .button { padding-inline: 8px; font-size: .75rem; }
