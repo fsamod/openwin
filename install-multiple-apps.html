@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#111318" />
+    <script src="./theme-init.js"></script>
+    <meta
+      name="description"
+      content="Learn how to install multiple apps on Windows 10 or 11 using WinGet and OpenWin’s free app picker. Review exact commands before running them."
+    />
+    <link rel="canonical" href="https://fsamod.github.io/openwin/install-multiple-apps.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenWin" />
+    <meta property="og:title" content="How to Install Multiple Windows Apps with WinGet | OpenWin" />
+    <meta
+      property="og:description"
+      content="Learn how to install multiple apps on Windows 10 or 11 using WinGet and OpenWin’s free app picker. Review exact commands before running them."
+    />
+    <meta property="og:url" content="https://fsamod.github.io/openwin/install-multiple-apps.html" />
+    <meta property="og:image" content="https://fsamod.github.io/openwin/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Install Multiple Windows Apps with WinGet | OpenWin" />
+    <meta
+      name="twitter:description"
+      content="Learn how to install multiple apps on Windows 10 or 11 using WinGet and OpenWin’s free app picker. Review exact commands before running them."
+    />
+    <meta name="twitter:image" content="https://fsamod.github.io/openwin/og-image.png" />
+    <title>How to Install Multiple Windows Apps with WinGet | OpenWin</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header page-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="OpenWin home">
+          <img class="brand-mark" src="./brand-mark.png" alt="" width="29" height="29" />
+          <span class="brand-name">OpenWin</span>
+        </a>
+        <nav class="site-nav page-nav" aria-label="Primary navigation">
+          <a href="./">Apps</a>
+          <a href="./why.html">Why OpenWin</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./security.html">Security</a>
+          <a href="./contact.html">Contact</a>
+          <a href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"></path>
+            </svg>
+          </button>
+      </div>
+    </header>
+
+    <main id="main" class="page-main">
+      <div class="container">
+        <article class="prose">
+          <p class="page-kicker">WinGet guide</p>
+          <h1 class="page-title">Install multiple Windows apps at once with WinGet</h1>
+          <p class="page-lede">You can use Windows Package Manager to install several programs without visiting each download page. OpenWin helps you choose packages and prepare the commands in your browser.</p>
+          <h2>Before you start</h2>
+          <p>You need a supported Windows 10 or Windows 11 system with <a href="https://learn.microsoft.com/windows/package-manager/winget/">WinGet</a> installed. Open Windows Terminal and run <code>winget --version</code> to check. If it is missing, follow Microsoft’s installation instructions.</p>
+          <h2>1. Choose the apps you need</h2>
+          <p>Open <a href="./#picker">OpenWin</a>, search for apps or select a quick-pick bundle. For example, a basic setup might include Chrome, 7-Zip and VLC. You can also <a href="./catalog.html">browse the catalog</a> to check publishers and package IDs.</p>
+          <h2>2. Review the commands</h2>
+          <p>The default output contains one exact WinGet command for each selected app. For example:</p>
+          <pre><code>winget install --id 7zip.7zip --exact --source winget</code></pre>
+          <p>Use the generated text rather than blindly trusting a command you encounter online. Check the package ID and source. You can also inspect a package with <code>winget show --id 7zip.7zip --exact --source winget</code>.</p>
+          <h2>3. Copy and run</h2>
+          <p>Copy the commands and paste them into Windows Terminal. Review Windows and WinGet permission prompts. If you prefer a single admin prompt and silent installs, OpenWin also offers an optional PowerShell installer script with progress reporting.</p>
+          <h2>Can I reuse my app list?</h2>
+          <p>Yes. Use Share selection to keep a link to your selected packages or send the list to someone else. Each person still reviews and runs the commands themselves.</p>
+          <p><a href="./#picker">Choose your apps</a> or read <a href="./why.html">how OpenWin differs from Ninite</a>.</p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-legal">
+        <div class="container legal-inner">
+          <nav class="legal-links" aria-label="Footer navigation">
+            <a href="./">Apps</a>
+            <a href="./why.html">Why OpenWin</a>
+            <a href="./catalog.html">Catalog</a>
+            <a href="./install-multiple-apps.html">Install guide</a>
+            <a href="./windows-setup.html">Windows setup</a>
+            <a href="./privacy.html">Privacy</a>
+            <a href="./security.html">Security</a>
+            <a href="./contact.html">Contact</a>
+            <a href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a
+              href="https://github.com/fsamod/openwin/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+              >MIT License</a
+            >
+          </nav>
+          <p>&copy; 2026 OpenWin. Not affiliated with Microsoft, Ninite, or any app publisher.</p>
+          <p class="footer-note">
+            These information pages are currently available in English only. The app picker
+            supports English and German.
+          </p>
+          <p class="footer-signature">from mars by fsamod</p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="./src/theme.js"></script>
+  </body>
+</html>
