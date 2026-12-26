@@ -9,7 +9,7 @@ export function tokenize(query) {
   return normalize(query).split(/\s+/).filter(Boolean);
 }
 
-export function buildSearchText(app, categoryName) {
+export function buildSearchText(app, categoryName, translation) {
   return normalize(
     [
       app.name,
@@ -17,6 +17,7 @@ export function buildSearchText(app, categoryName) {
       app.id,
       app.summary,
       app.description,
+      ...(translation && translation !== app ? [translation.summary, translation.description] : []),
       categoryName,
       app.source === 'msstore' ? 'microsoft store msstore' : 'winget',
       app.preview ? 'beta preview' : ''

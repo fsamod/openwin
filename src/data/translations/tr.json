@@ -1,0 +1,1090 @@
+{
+  "Brave.Brave": {
+    "summary": "Reklam engelleyen tarayıcı",
+    "description": "Brave, reklamları ve izleyicileri varsayılan olarak engelleyen, gizlilik odaklı bir tarayıcıdır."
+  },
+  "Google.Chrome": {
+    "summary": "Google’ın web tarayıcısı",
+    "description": "Google Chrome, Google hizmetlerini ve uzantıları destekleyen Chromium tabanlı bir web tarayıcısıdır."
+  },
+  "Hibbiki.Chromium": {
+    "summary": "Açık kaynaklı web tarayıcısı",
+    "description": "Chromium, Chrome dahil birçok web tarayıcısının temelini oluşturan açık kaynaklı bir projedir."
+  },
+  "Microsoft.Edge": {
+    "summary": "Microsoft’un web tarayıcısı",
+    "description": "Microsoft Edge, performans ve güvenliğe odaklanan, Microsoft hizmetleriyle bütünleşik Chromium tabanlı bir tarayıcıdır."
+  },
+  "Mozilla.Firefox": {
+    "summary": "Özelleştirilebilir tarayıcı",
+    "description": "Mozilla Firefox, gizlilik özellikleri, özelleştirme seçenekleri ve uzantılarıyla bilinen açık kaynaklı bir tarayıcıdır."
+  },
+  "Mozilla.Firefox.ESR": {
+    "summary": "Uzun süre desteklenen tarayıcı",
+    "description": "Firefox ESR, daha seyrek ve öngörülebilir güncellemelere ihtiyaç duyan kuruluşlara yönelik Firefox sürümüdür."
+  },
+  "Ablaze.Floorp": {
+    "summary": "Firefox tabanlı tarayıcı",
+    "description": "Floorp, dikey sekmeler, çalışma alanları ve özelleştirilebilir düzenler sunan Firefox tabanlı bir tarayıcıdır."
+  },
+  "ImputNet.Helium": {
+    "summary": "Hafif web tarayıcısı",
+    "description": "Helium, gizliliğe ve sade bir arayüze odaklanan Chromium tabanlı bir tarayıcıdır."
+  },
+  "LibreWolf.LibreWolf": {
+    "summary": "Gizlilik odaklı tarayıcı",
+    "description": "LibreWolf, Firefox tabanlı bir tarayıcıdır ve ek gizlilik ve güvenlik özellikleri sunar."
+  },
+  "MullvadVPN.MullvadBrowser": {
+    "summary": "İzleme korumalı tarayıcı",
+    "description": "Mullvad Browser, Tor Project ile birlikte geliştirilen gizlilik odaklı bir tarayıcıdır."
+  },
+  "Opera.Opera": {
+    "summary": "Dahili VPN’li tarayıcı",
+    "description": "Opera, reklam engelleyici, VPN ve kenar çubuğunda mesajlaşma sunan Chromium tabanlı bir tarayıcıdır."
+  },
+  "TorProject.TorBrowser": {
+    "summary": "Tor ağı üzerinden gezinme",
+    "description": "Tor Browser, gizliliğinizi korumak ve internette anonim gezinmenizi sağlamak için Tor ağını kullanır."
+  },
+  "eloston.ungoogled-chromium": {
+    "summary": "Google hizmetleri olmadan gezinme",
+    "description": "Ungoogled Chromium, gizlilik ve denetimi artırmak için Google entegrasyonu kaldırılmış bir Chromium sürümüdür."
+  },
+  "Vivaldi.Vivaldi": {
+    "summary": "Sekme gruplamalı tarayıcı",
+    "description": "Vivaldi, kişiselleştirme ve üretkenlik özelliklerine odaklanan bir web tarayıcısıdır."
+  },
+  "Waterfox.Waterfox": {
+    "summary": "Firefox tabanlı tarayıcı",
+    "description": "Waterfox, gizlilik özellikleri ve özelleştirme seçenekleri sunan Firefox tabanlı bir tarayıcıdır."
+  },
+  "Zen-Team.Zen-Browser": {
+    "summary": "Dikey sekmeli tarayıcı",
+    "description": "Zen Browser, gizliliğe ve dikey sekmelere odaklanan Firefox tabanlı bir tarayıcıdır."
+  },
+  "Betterbird.Betterbird": {
+    "summary": "E-posta ve takvim",
+    "description": "Betterbird, Mozilla Thunderbird temel alınarak geliştirilmiş ek özellikler ve hata düzeltmeleri sunar."
+  },
+  "ChatterinoTeam.Chatterino": {
+    "summary": "Twitch sohbet istemcisi",
+    "description": "Chatterino, Twitch yayınlarındaki sohbetleri sade ve özelleştirilebilir bir arayüzde gösterir."
+  },
+  "Discord.Discord": {
+    "summary": "Sesli, görüntülü ve yazılı sohbet",
+    "description": "Discord, topluluklar ve oyun grupları için sesli, görüntülü ve yazılı sohbet sunar."
+  },
+  "SpikeHD.Dorion": {
+    "summary": "Hafif Discord istemcisi",
+    "description": "Dorion, hızlı açılan, az yer kaplayan, tema ve eklenti desteği sunan alternatif bir Discord istemcisidir."
+  },
+  "Element.Element": {
+    "summary": "Şifreli Matrix sohbeti",
+    "description": "Element, güvenli ve merkezi olmayan iletişim için geliştirilen açık Matrix ağının bir istemcisidir."
+  },
+  "Pidgin.Pidgin": {
+    "summary": "Birden çok ağda sohbet",
+    "description": "Pidgin, XMPP, IRC ve diğer ağlara bağlanan çok protokollü bir sohbet istemcisidir."
+  },
+  "Proton.ProtonMail": {
+    "summary": "Şifreli e-posta",
+    "description": "Proton Mail, uçtan uca şifreleme ve sıfır erişimli şifreleme ile gizliliğinizi koruyan bir e-posta hizmetidir."
+  },
+  "Tox.qTox": {
+    "summary": "Eşler arası sohbet ve arama",
+    "description": "qTox, gizliliği ve güvenliği ön planda tutan ücretsiz ve açık kaynaklı bir mesajlaşma uygulamasıdır."
+  },
+  "OpenWhisperSystems.Signal": {
+    "summary": "Şifreli mesajlaşma ve arama",
+    "description": "Signal, özel iletişim için uçtan uca şifreleme sunan gizlilik odaklı bir mesajlaşma uygulamasıdır."
+  },
+  "SlackTechnologies.Slack": {
+    "summary": "Ekip içi mesajlaşma",
+    "description": "Slack, kanallar, mesajlaşma ve dosya paylaşımı aracılığıyla ekiplerin birlikte çalışmasını sağlar."
+  },
+  "Microsoft.Teams": {
+    "summary": "Ekip sohbeti ve toplantılar",
+    "description": "Microsoft Teams, Office 365 ile bütünleşik sohbet, görüntülü toplantı ve dosya paylaşımı sunar."
+  },
+  "TeamSpeakSystems.TeamSpeakClient": {
+    "summary": "Gruplar için sesli sohbet",
+    "description": "TeamSpeak, ekipler ve topluluklar için sesli ve yazılı sohbet istemcisidir."
+  },
+  "TeamSpeakSystems.TeamSpeakClient.Beta.6": {
+    "summary": "Gruplar için sesli sohbet",
+    "description": "TeamSpeak 6 Beta, sesli ve yazılı sohbet istemcisi TeamSpeak’in beta sürümüdür."
+  },
+  "Telegram.TelegramDesktop": {
+    "summary": "Mesajlaşma ve kanallar",
+    "description": "Telegram, hızı, sadeliği ve güvenlik özellikleriyle bilinen bulut tabanlı bir anlık mesajlaşma uygulamasıdır."
+  },
+  "Mozilla.Thunderbird": {
+    "summary": "E-posta ve takvim",
+    "description": "Mozilla Thunderbird, e-posta, haber grupları ve sohbet için gelişmiş özellikler sunan ücretsiz, açık kaynaklı bir istemcidir."
+  },
+  "CeruleanStudios.Trillian": {
+    "summary": "Birden çok ağda mesajlaşma",
+    "description": "Trillian, Windows’ta XMPP, IRC ve diğer sohbet ağlarını destekleyen bir mesajlaşma istemcisidir."
+  },
+  "Vencord.Vesktop": {
+    "summary": "Alternatif Discord istemcisi",
+    "description": "Vesktop, Vencord yüklü gelen ve farklı platformlarda çalışan Electron tabanlı bir Discord istemcisidir."
+  },
+  "Rakuten.Viber": {
+    "summary": "Mesajlaşma ve arama",
+    "description": "Viber, grup sohbetlerini ve görüntülü aramaları destekleyen ücretsiz bir mesajlaşma uygulamasıdır."
+  },
+  "9NKSQGP7F2NH": {
+    "summary": "Mesajlaşma ve arama",
+    "description": "WhatsApp Desktop, Meta’nın Microsoft Store üzerinden dağıtılan resmi Windows mesajlaşma uygulamasıdır."
+  },
+  "Zoom.Zoom": {
+    "summary": "Görüntülü toplantılar",
+    "description": "Zoom, görüntülü arama, çevrim içi seminer ve ekran paylaşımı sunan bir toplantı hizmetidir."
+  },
+  "Amazon.Corretto.8.JDK": {
+    "summary": "Java 8 geliştirme kiti",
+    "description": "Amazon Corretto, farklı platformlarda üretim ortamına uygun ücretsiz bir OpenJDK dağıtımıdır."
+  },
+  "Amazon.Corretto.21.JDK": {
+    "summary": "Java 21 geliştirme kiti",
+    "description": "Amazon Corretto, farklı platformlarda üretim ortamına uygun ücretsiz bir OpenJDK dağıtımıdır."
+  },
+  "Amazon.Corretto.25.JDK": {
+    "summary": "Java 25 geliştirme kiti",
+    "description": "Amazon Corretto, farklı platformlarda üretim ortamına uygun ücretsiz bir OpenJDK dağıtımıdır."
+  },
+  "ArduinoSA.IDE.stable": {
+    "summary": "Arduino kartlarını programlama",
+    "description": "Arduino IDE ile program yazabilir ve bunları Arduino kartlarına yükleyebilirsiniz."
+  },
+  "Bruno.Bruno": {
+    "summary": "API testi",
+    "description": "Bruno, sürüm takibi ve ekip çalışması için koleksiyonları yerel düz metin dosyalarında tutan bir API istemcisidir."
+  },
+  "9PLM9XGG6VKS": {
+    "summary": "Yapay zekâ sohbet asistanı",
+    "description": "ChatGPT’nin Microsoft Store üzerinden dağıtılan resmi Windows masaüstü uygulamasıdır."
+  },
+  "Anthropic.Claude": {
+    "summary": "Yapay zekâ sohbet asistanı",
+    "description": "Claude, Anthropic’in yapay zekâ asistanına yönelik masaüstü uygulamasıdır."
+  },
+  "Anthropic.ClaudeCode": {
+    "summary": "Terminalde yapay zekâ ile kodlama",
+    "description": "Claude Code, Anthropic’in terminalde ve geliştirme ortamlarında çalışan yapay zekâ destekli kodlama aracıdır."
+  },
+  "Kitware.CMake": {
+    "summary": "Derleme yapılandırması",
+    "description": "CMake, farklı platformlarda çalışan yapılandırma dosyalarıyla yazılımları derler, test eder ve paketler."
+  },
+  "OpenAI.Codex": {
+    "summary": "Yapay zekâ kodlama asistanı",
+    "description": "Codex CLI, OpenAI’ın terminalinizde yerel olarak çalışan kodlama asistanıdır."
+  },
+  "Anysphere.Cursor": {
+    "summary": "Yapay zekâ destekli kod editörü",
+    "description": "Cursor, kodlama görevlerini üstlenebilen yapay zekâ asistanına sahip VS Code tabanlı bir editördür."
+  },
+  "Docker.DockerDesktop": {
+    "summary": "Konteyner çalıştırma ve yönetimi",
+    "description": "Docker Desktop, Windows’ta konteyner tabanlı uygulamalar oluşturmak, çalıştırmak ve test etmek için yerel bir ortam sunar."
+  },
+  "Schniz.fnm": {
+    "summary": "Node.js sürümleri arasında geçiş",
+    "description": "Fast Node Manager (fnm), farklı platformlarda Node.js sürümlerini hızla yükler ve sürümler arasında geçiş sağlar."
+  },
+  "Git.Git": {
+    "summary": "Kod değişikliklerini izleme",
+    "description": "Git, yazılım geliştirme sırasında kaynak kod değişikliklerini izleyen dağıtık bir sürüm kontrol sistemidir."
+  },
+  "GitExtensionsTeam.GitExtensions": {
+    "summary": "Grafik arayüzlü Git istemcisi",
+    "description": "Git Extensions, Windows’ta depoları, geçmişi ve değişiklik kayıtlarını yönetmek için grafik arayüz sunar."
+  },
+  "GitHub.cli": {
+    "summary": "Terminalde GitHub kullanımı",
+    "description": "GitHub CLI ile çekme isteklerini, sorunları ve sürümleri terminalden yönetebilirsiniz."
+  },
+  "GitHub.GitHubDesktop": {
+    "summary": "Git depolarını yönetme",
+    "description": "GitHub Desktop, GitHub depolarını klonlamak, değişiklikleri kaydetmek ve göndermek için grafik arayüzlü bir Git istemcisidir."
+  },
+  "GoLang.Go": {
+    "summary": "Programlama dili ve araçları",
+    "description": "Go (Golang), sadelik, güvenilirlik ve verimlilik için tasarlanmış, statik türlere sahip derlenen bir programlama dilidir."
+  },
+  "Hugo.Hugo.Extended": {
+    "summary": "Statik web sitesi oluşturma",
+    "description": "Hugo, Go ile yazılmış hızlı bir statik site oluşturma aracıdır."
+  },
+  "WerWolv.ImHex": {
+    "summary": "İkili dosya inceleme ve düzenleme",
+    "description": "ImHex, tersine mühendislik için desen dili ve veri inceleme aracı sunan bir onaltılık düzenleyicidir."
+  },
+  "JetBrains.Toolbox": {
+    "summary": "JetBrains araçlarını yönetme",
+    "description": "JetBrains Toolbox, JetBrains geliştirme araçlarını kurmayı ve yönetmeyi kolaylaştırır."
+  },
+  "JesseDuffield.lazygit": {
+    "summary": "Git için terminal arayüzü",
+    "description": "LazyGit, değişiklikleri hazırlamayı, kaydetmeyi ve incelemeyi hızlandıran bir Git terminal arayüzüdür."
+  },
+  "rjpcomputing.luaforwindows": {
+    "summary": "Betik dili",
+    "description": "Lua for Windows, Lua yorumlayıcısını, kütüphaneleri ve geliştirme araçlarını bir arada sunar."
+  },
+  "Neovim.Neovim": {
+    "summary": "Terminalde metin düzenleme",
+    "description": "Neovim, Vim temel alınarak geliştirilmiş, eklentilerle genişletilebilen bir metin düzenleyicisidir."
+  },
+  "OpenJS.NodeJS": {
+    "summary": "JavaScript çalışma ortamı",
+    "description": "Node.js, sunucu ve ağ uygulamaları geliştirmek için Chrome’un V8 motorunu kullanan bir JavaScript çalışma ortamıdır."
+  },
+  "OpenJS.NodeJS.LTS": {
+    "summary": "Uzun süre desteklenen JS ortamı",
+    "description": "Node.js LTS, sunucu tarafında kararlı JavaScript geliştirme için uzun süre desteklenen sürümler sunar."
+  },
+  "JanDeDobbeleer.OhMyPosh": {
+    "summary": "Komut istemini özelleştirme",
+    "description": "Oh My Posh, PowerShell, Bash ve diğer kabuklardaki komut istemini özelleştirir."
+  },
+  "pnpm.pnpm": {
+    "summary": "JavaScript paket yöneticisi",
+    "description": "pnpm, JavaScript ve Node.js uygulamaları için hızlı ve disk alanını verimli kullanan bir paket yöneticisidir."
+  },
+  "Postman.Postman": {
+    "summary": "API geliştirme ve test",
+    "description": "Postman, ekiplerin API tasarlamasını, test etmesini ve belgelemesini sağlayan bir platform ve masaüstü istemcisidir."
+  },
+  "Python.Python.3.14": {
+    "summary": "Programlama ve betik yazma",
+    "description": "Python, web geliştirme, veri analizi, otomasyon ve yapay zekâ için kullanılan bir programlama dilidir."
+  },
+  "RProject.R": {
+    "summary": "İstatistiksel hesaplama",
+    "description": "R, istatistiksel hesaplamalar ve grafikler için bir dil ve çalışma ortamıdır."
+  },
+  "RubyInstallerTeam.Ruby.4.0": {
+    "summary": "Programlama ve betik yazma",
+    "description": "Ruby, sadeliğe ve üretkenliğe odaklanan dinamik bir programlama dilidir."
+  },
+  "Rustlang.Rust.MSVC": {
+    "summary": "Sistem programlama dili",
+    "description": "Rust, özellikle sistem programlamada güvenlik ve yüksek performans sağlamak için tasarlanmış bir programlama dilidir."
+  },
+  "Starship.Starship": {
+    "summary": "Farklı kabuklar için komut istemi",
+    "description": "Starship, PowerShell ve diğer kabuklar için farklı platformlarda çalışan hızlı ve özelleştirilebilir bir komut istemidir."
+  },
+  "SublimeHQ.SublimeText.4": {
+    "summary": "Metin ve kod düzenleyicisi",
+    "description": "Sublime Text, söz dizimi renklendirme ve eklenti desteği sunan hızlı bir metin düzenleyicisidir."
+  },
+  "EclipseAdoptium.Temurin.21.JDK": {
+    "summary": "Java 21 geliştirme kiti",
+    "description": "Eclipse Temurin, Java uygulamaları çalıştırmak ve geliştirmek için ücretsiz bir OpenJDK derlemesidir."
+  },
+  "Unity.UnityHub": {
+    "summary": "Unity projelerini yönetme",
+    "description": "Unity Hub, Unity Editor kurulumlarını ve projelerini yönetir."
+  },
+  "astral-sh.uv": {
+    "summary": "Python paketlerini yönetme",
+    "description": "uv, Rust ile yazılmış hızlı bir Python paket ve proje yöneticisidir."
+  },
+  "Hashicorp.Vagrant": {
+    "summary": "Sanal ortamları yönetme",
+    "description": "Vagrant, yapılandırma dosyalarından yeniden oluşturulabilir sanal makine geliştirme ortamları kurar ve yönetir."
+  },
+  "Microsoft.VisualStudio.2022.Community": {
+    "summary": "Uygulama geliştirme ve hata ayıklama",
+    "description": "Visual Studio 2022, uygulama geliştirme, hata ayıklama ve dağıtım için bütünleşik bir geliştirme ortamıdır."
+  },
+  "Microsoft.VisualStudio.Community": {
+    "summary": "Uygulama geliştirme ve hata ayıklama",
+    "description": "Visual Studio 2026, uygulama geliştirme, hata ayıklama ve dağıtım için bütünleşik bir geliştirme ortamıdır."
+  },
+  "Microsoft.VisualStudioCode": {
+    "summary": "Kod düzenleme ve hata ayıklama",
+    "description": "Visual Studio Code, birden çok programlama dilini destekleyen ücretsiz ve açık kaynaklı bir kod düzenleyicisidir."
+  },
+  "VSCodium.VSCodium": {
+    "summary": "Açık kaynaklı kod düzenleyicisi",
+    "description": "VSCodium, Microsoft’un VS Code editörünün topluluk tarafından hazırlanan özgür lisanslı dağıtımıdır."
+  },
+  "WinMerge.WinMerge": {
+    "summary": "Dosya ve klasör karşılaştırma",
+    "description": "WinMerge, dosya ve klasörleri karşılaştırır ve farkları yan yana gösterir."
+  },
+  "Yarn.Yarn": {
+    "summary": "JavaScript paket yöneticisi",
+    "description": "Yarn, JavaScript projelerinin bağımlılıklarını hızla ve güvenli şekilde yöneten bir araçtır."
+  },
+  "ZedIndustries.Zed": {
+    "summary": "Ortak kod düzenleme",
+    "description": "Zed, hız ve ekip çalışması için tasarlanmış yüksek performanslı bir kod düzenleyicisidir."
+  },
+  "Adobe.Acrobat.Reader.64-bit": {
+    "summary": "PDF okuma ve imzalama",
+    "description": "Adobe Acrobat Reader, PDF belgelerini görüntülemek, yazdırmak ve not eklemek için ücretsiz bir okuyucudur."
+  },
+  "AcroSoftware.CutePDFWriter": {
+    "summary": "PDF olarak yazdırma",
+    "description": "CutePDF Writer, Windows uygulamalarında belgeleri PDF olarak kaydetmenizi sağlayan bir sanal yazıcı ekler."
+  },
+  "JGraph.Draw": {
+    "summary": "Diyagram ve akış şeması çizimi",
+    "description": "draw.io ile akış şemaları ve ağ diyagramları çizebilir, beyaz tahta üzerinde çalışabilirsiniz."
+  },
+  "Evernote.Evernote": {
+    "summary": "Not ve görev düzenleme",
+    "description": "Evernote, notlarınızı, görevlerinizi ve web sayfalarından aldığınız kesitleri kaydeder."
+  },
+  "Foxit.FoxitReader": {
+    "summary": "PDF okuma ve not ekleme",
+    "description": "Foxit PDF Reader, not ekleme, form doldurma ve imzalama araçları sunan bir PDF okuyucusudur."
+  },
+  "Joplin.Joplin": {
+    "summary": "Notlar ve yapılacaklar listeleri",
+    "description": "Joplin, not ve görevlerinizi eşitleyebilen açık kaynaklı bir uygulamadır."
+  },
+  "TheDocumentFoundation.LibreOffice": {
+    "summary": "Belgeler, tablolar ve sunular",
+    "description": "LibreOffice, metin, elektronik tablo ve sunu araçları içeren ücretsiz ve açık kaynaklı bir ofis paketidir."
+  },
+  "Cyanfish.NAPS2": {
+    "summary": "Belgeleri PDF olarak tarama",
+    "description": "NAPS2, basılı belgeleri tarayarak dijital ortama aktarmayı kolaylaştırır."
+  },
+  "Obsidian.Obsidian": {
+    "summary": "Notları bağlama ve düzenleme",
+    "description": "Obsidian, notlarınızı yerel dosyalarda saklayan Markdown tabanlı bir not alma uygulamasıdır."
+  },
+  "KDE.Okular": {
+    "summary": "PDF ve e-kitap okuma",
+    "description": "KDE’nin belge görüntüleyicisi Okular, PDF, EPUB ve diğer biçimleri destekler."
+  },
+  "ONLYOFFICE.DesktopEditors": {
+    "summary": "Belgeler, tablolar ve sunular",
+    "description": "ONLYOFFICE Desktop, belgeler, elektronik tablolar ve sunular için bir ofis paketidir."
+  },
+  "Apache.OpenOffice": {
+    "summary": "Belgeler, tablolar ve sunular",
+    "description": "Apache OpenOffice, metin, elektronik tablo ve sunu araçları içeren bir ofis paketidir."
+  },
+  "geeksoftwareGmbH.PDF24Creator": {
+    "summary": "PDF oluşturma ve dönüştürme",
+    "description": "PDF24 Creator, PDF dosyaları oluşturma, düzenleme, dönüştürme ve sıkıştırma araçları sunar."
+  },
+  "PDFgear.PDFgear": {
+    "summary": "PDF okuma ve düzenleme",
+    "description": "PDFgear, Windows, Mac ve mobil cihazlar için kapsamlı ve ücretsiz bir PDF yönetim uygulamasıdır."
+  },
+  "PDFsam.PDFsam": {
+    "summary": "PDF bölme ve birleştirme",
+    "description": "PDFsam Basic, PDF dosyalarını bölmek, birleştirmek ve döndürmek için ücretsiz ve açık kaynaklı bir araçtır."
+  },
+  "TrackerSoftware.PDF-XChangeEditor": {
+    "summary": "PDF düzenleme ve not ekleme",
+    "description": "PDF-XChange Editor ile Windows’ta PDF dosyaları oluşturabilir, düzenleyebilir, not ekleyebilir ve imzalayabilirsiniz."
+  },
+  "pbek.QOwnNotes": {
+    "summary": "Markdown notları",
+    "description": "QOwnNotes, Markdown ve Nextcloud ile çalışan bir düz metin not düzenleyicisidir."
+  },
+  "Automattic.Simplenote": {
+    "summary": "Metin notlarını eşitleme",
+    "description": "Simplenote, eşitleme ve Markdown desteği sunan bir not alma uygulamasıdır."
+  },
+  "SumatraPDF.SumatraPDF": {
+    "summary": "PDF ve e-kitap okuma",
+    "description": "SumatraPDF, Windows için hızlı ve hafif bir PDF okuyucusudur."
+  },
+  "Xournal++.Xournal++": {
+    "summary": "El yazısı notlar ve PDF’ler",
+    "description": "Xournal++, el yazısıyla not alabileceğiniz ve PDF’lere açıklama ekleyebileceğiniz açık kaynaklı bir uygulamadır."
+  },
+  "DigitalScholar.Zotero": {
+    "summary": "Akademik kaynak yönetimi",
+    "description": "Zotero, araştırma kaynaklarını toplamanıza, düzenlemenize, paylaşmanıza ve kaynak göstermenize yardımcı olur."
+  },
+  "Blizzard.BattleNet": {
+    "summary": "Blizzard oyunlarını başlatma",
+    "description": "Battle.net, World of Warcraft, Diablo ve Overwatch gibi Blizzard oyunları için mağaza ve başlatıcıdır."
+  },
+  "Cemu.Cemu": {
+    "summary": "Wii U emülatörü",
+    "description": "Cemu, Windows için bir Wii U emülatörüdür."
+  },
+  "Overwolf.CurseForge": {
+    "summary": "Oyun modlarını yönetme",
+    "description": "CurseForge, mod yönetimi, oyun içi katmanlar ve yardımcı uygulamalar için bir platformdur."
+  },
+  "ElectronicArts.EADesktop": {
+    "summary": "EA oyunlarını başlatma",
+    "description": "EA App, Electronic Arts oyunları için masaüstü mağazası ve başlatıcıdır."
+  },
+  "EpicGames.EpicGamesLauncher": {
+    "summary": "Oyun satın alma ve başlatma",
+    "description": "Epic Games Launcher ile Epic Games Store’dan oyun satın alabilir ve oynayabilirsiniz."
+  },
+  "ES-DE.EmulationStation-DE": {
+    "summary": "Retro oyunları bulma ve başlatma",
+    "description": "ES-DE, farklı platformlardaki oyun koleksiyonunuzu tek arayüzden incelemenizi ve oyunları başlatmanızı sağlar."
+  },
+  "Nvidia.GeForceNow": {
+    "summary": "Bulut üzerinden oyun oynama",
+    "description": "GeForce NOW, PC oyunlarını buluttan desteklenen cihazlara aktarır."
+  },
+  "GOG.Galaxy": {
+    "summary": "Oyun kütüphanesi yönetimi",
+    "description": "GOG Galaxy, DRM koruması olmayan oyunlar ve ek içerikler sunan bir oyun istemcisidir."
+  },
+  "HeroicGamesLauncher.HeroicGamesLauncher": {
+    "summary": "Epic, GOG ve Amazon oyunları",
+    "description": "Heroic Games Launcher, Epic Games Store için açık kaynaklı alternatif bir oyun başlatıcısıdır."
+  },
+  "ItchIo.Itch": {
+    "summary": "Bağımsız oyunları keşfetme",
+    "description": "itch.io, bağımsız oyunlar ve yaratıcı projeler için bir dijital dağıtım platformudur."
+  },
+  "Modrinth.ModrinthApp": {
+    "summary": "Minecraft modlarını yönetme",
+    "description": "Modrinth App, Minecraft modlarını ve mod paketlerini yönetmek için bir masaüstü uygulamasıdır."
+  },
+  "Playnite.Playnite": {
+    "summary": "Oyun kütüphanesini düzenleme",
+    "description": "Playnite, farklı oyun başlatıcılarını tek arayüzde birleştiren açık kaynaklı bir oyun kütüphanesi yöneticisidir."
+  },
+  "PrismLauncher.PrismLauncher": {
+    "summary": "Minecraft kurulumlarını yönetme",
+    "description": "Prism Launcher, birden çok kurulumu, hesabı ve modu yönetebilen açık kaynaklı bir Minecraft başlatıcısıdır."
+  },
+  "Roblox.Roblox": {
+    "summary": "Topluluğun oyunlarını oynama",
+    "description": "Roblox, kullanıcıların oyun oluşturabildiği ve topluluğun geliştirdiği oyunları oynayabildiği bir platformdur."
+  },
+  "RockstarGames.Launcher": {
+    "summary": "Rockstar oyunlarını başlatma",
+    "description": "Rockstar Games Launcher, Grand Theft Auto, Red Dead Redemption ve Max Payne gibi Rockstar PC oyunlarını bir araya getirir."
+  },
+  "Valve.Steam": {
+    "summary": "PC oyunu satın alma ve oynama",
+    "description": "Steam, oyun satın alabileceğiniz, çok oyunculu oyunlar oynayabileceğiniz ve video izleyebileceğiniz bir dijital dağıtım platformudur."
+  },
+  "Ubisoft.Connect": {
+    "summary": "Ubisoft oyunlarını başlatma",
+    "description": "Ubisoft Connect, Ubisoft oyunlarına ve hizmetlerine erişim sunan bir dijital dağıtım ve çevrim içi oyun platformudur."
+  },
+  "VirtualDesktop.Streamer": {
+    "summary": "Masaüstünü VR gözlüğüne aktarma",
+    "description": "Virtual Desktop Streamer, masaüstünüzü sanal gerçeklik gözlüğünüze aktarır."
+  },
+  "Microsoft.Sysinternals.Autoruns": {
+    "summary": "Başlangıç programlarını yönetme",
+    "description": "Autoruns, sistem başlatıldığında veya oturum açıldığında hangi programların çalışacağını gösterir."
+  },
+  "CodingWondersSoftware.DISMTools.Stable": {
+    "summary": "Windows imajlarını yönetme",
+    "description": "DISMTools, Windows imajlarını yönetmek ve özelleştirmek için DISM’e grafik arayüz sağlar."
+  },
+  "Microsoft.DotNet.DesktopRuntime.8": {
+    "summary": ".NET 8 masaüstü uygulamaları",
+    "description": ".NET Desktop Runtime 8, .NET 8 ile geliştirilen masaüstü uygulamaları için gerekli çalışma ortamını sağlar."
+  },
+  "Microsoft.DotNet.DesktopRuntime.9": {
+    "summary": ".NET 9 masaüstü uygulamaları",
+    "description": ".NET Desktop Runtime 9, .NET 9 ile geliştirilen masaüstü uygulamaları için gerekli çalışma ortamını sağlar."
+  },
+  "Microsoft.DotNet.DesktopRuntime.10": {
+    "summary": ".NET 10 masaüstü uygulamaları",
+    "description": ".NET Desktop Runtime 10, .NET 10 ile geliştirilen masaüstü uygulamaları için gerekli çalışma ortamını sağlar."
+  },
+  "Nlitesoft.NTLite": {
+    "summary": "Windows kurulumunu özelleştirme",
+    "description": "NTLite, güncellemeleri ve sürücüleri kurulum ortamına ekler, Windows ve uygulama kurulumlarını otomatikleştirir."
+  },
+  "Microsoft.NuGet": {
+    "summary": ".NET paketlerini yönetme",
+    "description": "NuGet, .NET uygulamalarındaki kütüphaneleri yönetmenizi ve paylaşmanızı sağlayan paket yöneticisidir."
+  },
+  "Microsoft.OneDrive": {
+    "summary": "Bulut depolama ve dosya eşitleme",
+    "description": "Microsoft OneDrive, dosyalarınızı bulutta güvenle saklamanıza ve cihazlar arasında paylaşmanıza olanak tanır."
+  },
+  "Microsoft.PowerShell": {
+    "summary": "Komut kabuğu ve görev otomasyonu",
+    "description": "PowerShell, Windows ve diğer platformlar için bir görev otomasyonu altyapısı ve betik dilidir."
+  },
+  "Microsoft.PowerToys": {
+    "summary": "Windows üretkenlik araçları",
+    "description": "PowerToys, ileri düzey kullanıcılar için FancyZones ve PowerRename gibi araçları bir araya getirir."
+  },
+  "Microsoft.Sysinternals.ProcessExplorer": {
+    "summary": "Çalışan işlemleri inceleme",
+    "description": "Process Explorer, çalışan işlemler, açık tanıtıcılar ve DLL’ler hakkında ayrıntılı bilgi gösterir."
+  },
+  "Microsoft.Sysinternals.ProcessMonitor": {
+    "summary": "Sistem etkinliğini izleme",
+    "description": "Process Monitor, dosya sistemi, kayıt defteri, işlem ve iş parçacığı etkinliğini gerçek zamanlı gösterir."
+  },
+  "Microsoft.Sysinternals.RDCMan": {
+    "summary": "Uzak masaüstlerini yönetme",
+    "description": "RDCMan ile birden fazla uzak masaüstü bağlantısını tek pencereden yönetebilirsiniz."
+  },
+  "Microsoft.Sysinternals.TCPView": {
+    "summary": "Ağ bağlantılarını görüntüleme",
+    "description": "TCPView, sisteminizdeki tüm TCP ve UDP uç noktalarını ayrıntılı olarak listeler."
+  },
+  "Microsoft.VCRedist.2015+.x64": {
+    "summary": "64 bit C++ çalışma ortamı",
+    "description": "Visual C++ 2015-2022 paketi, 64 bit uygulamaların gerektirdiği Visual C++ çalışma zamanı bileşenlerini yükler."
+  },
+  "Microsoft.VCRedist.2015+.x86": {
+    "summary": "32 bit C++ çalışma ortamı",
+    "description": "Visual C++ 2015-2022 paketi, 32 bit uygulamaların gerektirdiği Visual C++ çalışma zamanı bileşenlerini yükler."
+  },
+  "Microsoft.WindowsApp": {
+    "summary": "Uzak masaüstüne bağlanma",
+    "description": "Windows App, Windows üzerinden uzak bilgisayarlara ve bulut masaüstlerine bağlanır."
+  },
+  "Microsoft.WindowsTerminal": {
+    "summary": "Çoklu kabuk destekli terminal",
+    "description": "Windows Terminal, sekmeler ve bölmeler sunan hızlı bir komut satırı uygulamasıdır."
+  },
+  "AIMP.AIMP": {
+    "summary": "Müzik çalar",
+    "description": "AIMP, çalma listelerini, ekolayzırı ve yaygın ses biçimlerini destekleyen bir müzik çalardır."
+  },
+  "Audacity.Audacity": {
+    "summary": "Ses kaydı ve düzenleme",
+    "description": "Audacity, ses kaydetmek ve düzenlemek için ücretsiz ve açık kaynaklı bir uygulamadır."
+  },
+  "BlenderFoundation.Blender": {
+    "summary": "3B modelleme ve animasyon",
+    "description": "Blender, modelleme, animasyon ve video düzenleme için ücretsiz ve açık kaynaklı bir 3B tasarım paketidir."
+  },
+  "calibre.calibre": {
+    "summary": "E-kitap yönetimi ve dönüştürme",
+    "description": "Calibre ile e-kitaplarınızı düzenleyebilir, dönüştürebilir ve okuyabilirsiniz."
+  },
+  "File-New-Project.EarTrumpet": {
+    "summary": "Uygulama bazında ses ayarı",
+    "description": "EarTrumpet, her uygulamanın ses düzeyini Windows görev çubuğundan ayrı ayrı ayarlamanızı sağlar."
+  },
+  "FastStone.Viewer": {
+    "summary": "Fotoğraf görüntüleme ve düzenleme",
+    "description": "FastStone Image Viewer, görüntüleri tam ekranda inceleme, düzenleme ve dönüştürme olanağı sunar."
+  },
+  "AdrienAllard.FileConverter": {
+    "summary": "Dosya Gezgini’nde biçim dönüştürme",
+    "description": "File Converter, Windows sağ tıklama menüsünden dosyaları farklı biçimlere dönüştürür."
+  },
+  "PeterPawlowski.foobar2000": {
+    "summary": "Müzik çalar",
+    "description": "foobar2000, modüler yapısı ve gelişmiş özelleştirme seçenekleriyle bilinen bir Windows müzik çalarıdır."
+  },
+  "GIMP.GIMP.3": {
+    "summary": "Fotoğraf ve görüntü düzenleme",
+    "description": "GIMP, fotoğraf rötuşu, görüntü düzenleme ve kompozisyon için açık kaynaklı bir grafik düzenleyicisidir."
+  },
+  "HandBrake.HandBrake": {
+    "summary": "Video dönüştürme ve sıkıştırma",
+    "description": "HandBrake, hemen her biçimdeki videoyu yaygın kodlayıcılarla dönüştürebilen açık kaynaklı bir araçtır."
+  },
+  "DuongDieuPhap.ImageGlass": {
+    "summary": "Resim görüntüleyici",
+    "description": "ImageGlass, Windows’ta çok sayıda görüntü biçimini destekleyen bir resim görüntüleyicisidir."
+  },
+  "Inkscape.Inkscape": {
+    "summary": "Vektörel grafik çizimi",
+    "description": "Inkscape, SVG çizimleri ve logolar tasarlamak için bir vektör grafik düzenleyicisidir."
+  },
+  "IrfanSkiljan.IrfanView": {
+    "summary": "Resim görüntüleme ve dönüştürme",
+    "description": "IrfanView, toplu işlem desteği sunan bir resim görüntüleyici ve düzenleyicidir."
+  },
+  "Apple.iTunes": {
+    "summary": "Müzik ve cihaz yönetimi",
+    "description": "Apple’ın iTunes uygulaması medya oynatma, arşiv yönetimi ve çevrim içi radyo dinleme özellikleri sunar."
+  },
+  "sylikc.JPEGView": {
+    "summary": "Fotoğraf görüntüleme ve ayarlama",
+    "description": "JPEGView, temel düzenleme ve slayt gösterisi özelliklerine sahip bir resim görüntüleyicisidir."
+  },
+  "CodecGuide.K-LiteCodecPack.Standard": {
+    "summary": "Ses ve video kodekleri",
+    "description": "K-Lite Codec Pack Standard, ses ve video oynatmak için gerekli kodekleri ve ilgili araçları içerir."
+  },
+  "XBMCFoundation.Kodi": {
+    "summary": "Medya merkezi",
+    "description": "Kodi, yerel dosyaları ve ağdaki medyayı oynatmak için açık kaynaklı bir medya merkezidir."
+  },
+  "KDE.Krita": {
+    "summary": "Dijital resim",
+    "description": "Krita, illüstrasyon, konsept çizimi ve çizgi roman için dijital resim uygulamasıdır."
+  },
+  "Nevcairiel.LAVFilters": {
+    "summary": "Ses ve video kod çözücüleri",
+    "description": "LAV Filters, yaygın ses ve video biçimlerini oynatmaya yarayan DirectShow filtreleridir."
+  },
+  "clsid2.mpc-hc": {
+    "summary": "Hafif medya oynatıcı",
+    "description": "MPC-HC, Windows için açık kaynaklı bir ses ve video oynatıcıdır."
+  },
+  "mpc-qt.mpc-qt": {
+    "summary": "Video ve müzik oynatıcı",
+    "description": "mpc-qt, Media Player Classic’i temel alan ve farklı platformlarda çalışan bir mpv arayüzüdür."
+  },
+  "shinchiro.mpv": {
+    "summary": "Video ve müzik oynatıcı",
+    "description": "mpv, çok sayıda medya biçimi, kodek ve altyazı türü destekleyen ücretsiz, açık kaynaklı bir oynatıcıdır."
+  },
+  "nomacs.nomacs": {
+    "summary": "Resim görüntüleyici",
+    "description": "nomacs, temel düzenleme ve toplu işlem özelliklerine sahip bir resim görüntüleyicisidir."
+  },
+  "Notepad++.Notepad++": {
+    "summary": "Metin ve kod düzenleyicisi",
+    "description": "Notepad++, birçok dili destekleyen ücretsiz, açık kaynaklı bir kod düzenleyicisi ve Not Defteri alternatifidir."
+  },
+  "OBSProject.OBSStudio": {
+    "summary": "Video kaydı ve canlı yayın",
+    "description": "OBS Studio, video kaydetmek ve canlı yayın yapmak için açık kaynaklı bir yazılımdır."
+  },
+  "dotPDN.PaintDotNet": {
+    "summary": "Fotoğraf ve görüntü düzenleme",
+    "description": "Paint.NET, katmanları ve efektleri destekleyen bir resim ve fotoğraf düzenleyicisidir."
+  },
+  "ShareX.ShareX": {
+    "summary": "Ekran yakalama ve paylaşma",
+    "description": "ShareX, ekran görüntüsü alma, video kaydetme ve dosya yükleme seçenekleri sunar."
+  },
+  "Spotify.Spotify": {
+    "summary": "Müzik ve podcast dinleme",
+    "description": "Spotify, çalma listeleri ve çevrim dışı dinleme için indirme desteği sunan bir müzik ve podcast uygulamasıdır."
+  },
+  "VideoLAN.VLC": {
+    "summary": "Ses ve video oynatma",
+    "description": "VLC, yaygın ses ve video biçimlerini destekleyen ücretsiz ve açık kaynaklı bir medya oynatıcıdır."
+  },
+  "Winamp.Winamp": {
+    "summary": "Müzik çalar",
+    "description": "Winamp, yerel müzik dosyalarını ve çalma listelerini oynatan klasik bir medya oynatıcıdır."
+  },
+  "XnSoft.XnViewMP": {
+    "summary": "Fotoğraf görüntüleme ve düzenleme",
+    "description": "XnView MP, birçok biçimdeki görüntüyü açar, dönüştürür ve düzenler."
+  },
+  "Famatech.AdvancedIPScanner": {
+    "summary": "Yerel ağdaki cihazları bulma",
+    "description": "Advanced IP Scanner, yerel ağdaki cihazları bulur ve paylaşılan klasörlere ve uzak masaüstlerine erişim sağlar."
+  },
+  "angryziber.AngryIPScanner": {
+    "summary": "IP adresi aralıklarını tarama",
+    "description": "Angry IP Scanner, ağdaki IP adreslerini ve bağlantı noktalarını tarar."
+  },
+  "Bambulab.Bambustudio": {
+    "summary": "Modelleri 3B baskıya hazırlama",
+    "description": "Bambu Studio, Bambu Lab ve diğer FDM yazıcılar için 3B modelleri dilimler."
+  },
+  "Maxon.CinebenchR23": {
+    "summary": "İşlemci performans testi",
+    "description": "Cinebench R23, Maxon’un Cinema 4D görüntü oluşturma motoruna dayalı bir işlemci performans testidir."
+  },
+  "CPUID.CPU-Z": {
+    "summary": "İşlemci ve bellek bilgileri",
+    "description": "CPU-Z, işlemci, bellek, anakart ve diğer donanımlar hakkında ayrıntılı bilgi verir."
+  },
+  "Wagnardsoft.DisplayDriverUninstaller": {
+    "summary": "Ekran kartı sürücülerini kaldırma",
+    "description": "Display Driver Uninstaller, sorun giderme amacıyla NVIDIA, AMD ve Intel grafik sürücülerini kaldırır."
+  },
+  "TechPowerUp.GPU-Z": {
+    "summary": "Ekran kartı özellikleri",
+    "description": "GPU-Z, ekran kartları, sensörler ve saat hızları hakkında ayrıntılı bilgi gösterir."
+  },
+  "gerardog.gsudo": {
+    "summary": "Yönetici olarak komut çalıştırma",
+    "description": "gsudo, normal bir terminalde yükseltilmiş yetkilerle komut çalıştırmanızı sağlar."
+  },
+  "REALiX.HWiNFO": {
+    "summary": "Donanım ve sensör bilgileri",
+    "description": "HWiNFO, ayrıntılı donanım bilgileri ve sensör ölçümlerini gösterir."
+  },
+  "CPUID.HWMonitor": {
+    "summary": "Bilgisayar sıcaklıklarını izleme",
+    "description": "HWMonitor, donanım sensörlerinden sıcaklık, voltaj ve fan hızı bilgilerini gösterir."
+  },
+  "Malwarebytes.Malwarebytes": {
+    "summary": "Kötü amaçlı yazılım taraması",
+    "description": "Malwarebytes, kötü amaçlı yazılımları, istenmeyen programları ve diğer tehditleri bulup kaldırır."
+  },
+  "MullvadVPN.MullvadVPN": {
+    "summary": "VPN istemcisi",
+    "description": "Mullvad VPN, anonim hesap numaraları kullanan gizlilik odaklı bir VPN istemcisidir."
+  },
+  "Insecure.Nmap": {
+    "summary": "Ağ keşfi",
+    "description": "Nmap, ağ keşfi, bağlantı noktası taraması ve güvenlik denetimi için açık kaynaklı bir araçtır."
+  },
+  "OpenVPNTechnologies.OpenVPNConnect": {
+    "summary": "OpenVPN sunucularına bağlanma",
+    "description": "OpenVPN Connect, OpenVPN sanal özel ağları için resmi istemcidir."
+  },
+  "Proton.ProtonVPN": {
+    "summary": "VPN istemcisi",
+    "description": "Proton VPN, kayıt tutmayan ve Secure Core ile VPN üzerinden Tor gibi özellikler sunan bir VPN hizmetidir."
+  },
+  "PuTTY.PuTTY": {
+    "summary": "SSH ve seri bağlantı terminali",
+    "description": "PuTTY, SSH, Telnet ve seri bağlantılar için bir terminal istemcisidir."
+  },
+  "Henry++.simplewall": {
+    "summary": "Uygulamaların ağ erişimini yönetme",
+    "description": "Simplewall, her uygulamanın ağ erişimini denetleyen bir Windows güvenlik duvarı arayüzüdür."
+  },
+  "Ultimaker.Cura": {
+    "summary": "Modelleri 3B baskıya hazırlama",
+    "description": "Ultimaker Cura, modelleri ve G kodunu 3B baskıya hazırlayan bir dilimleyicidir."
+  },
+  "Ventoy.Ventoy": {
+    "summary": "USB’den birden çok ISO başlatma",
+    "description": "Ventoy, birden fazla ISO dosyası içerebilen önyüklenebilir USB sürücüleri oluşturur."
+  },
+  "WinSCP.WinSCP": {
+    "summary": "SFTP ile dosya aktarımı",
+    "description": "WinSCP, Windows için grafik arayüzlü bir SFTP, FTP ve SCP istemcisidir."
+  },
+  "WireGuard.WireGuard": {
+    "summary": "VPN istemcisi",
+    "description": "WireGuard, az kodla çalışan ve kolay yapılandırılan bir VPN protokolüdür."
+  },
+  "WiresharkFoundation.Wireshark": {
+    "summary": "Ağ trafiğini analiz etme",
+    "description": "Wireshark, ağ trafiğini yakalayıp incelemek için açık kaynaklı bir ağ protokolü çözümleyicisidir."
+  },
+  "ZeroTier.ZeroTierOne": {
+    "summary": "Sanal ağlara katılma",
+    "description": "ZeroTier One, cihazlar arasında sanal özel ağlar oluşturur."
+  },
+  "Jellyfin.JellyfinMediaPlayer": {
+    "summary": "Jellyfin arşivini oynatma",
+    "description": "Jellyfin Media Player, Jellyfin sunucunuzdaki medya arşivine erişim sağlayan bir istemcidir."
+  },
+  "Jellyfin.Server": {
+    "summary": "Medya arşivi barındırma",
+    "description": "Jellyfin Server, medya arşivinizi düzenlemenizi ve yayınlamanızı sağlayan açık kaynaklı bir medya sunucusudur."
+  },
+  "MoonlightGameStreamingProject.Moonlight": {
+    "summary": "Başka bir PC’den oyun akışı",
+    "description": "Moonlight, PC oyunlarını GameStream sunucusundan ağınızdaki diğer cihazlara aktarır."
+  },
+  "Netbird.Netbird": {
+    "summary": "Cihazlar arası özel ağ",
+    "description": "NetBird, kendi sunucunuza bağlayabileceğiniz açık kaynaklı bir Tailscale alternatifidir."
+  },
+  "Nextcloud.NextcloudDesktop": {
+    "summary": "Nextcloud ile dosya eşitleme",
+    "description": "Nextcloud Desktop, Nextcloud dosya eşitleme ve paylaşım platformunun resmi masaüstü istemcisidir."
+  },
+  "Plex.Plex": {
+    "summary": "Film ve TV izleme",
+    "description": "Plex, Plex Media Server üzerinden medya akışlarını oynatan bir istemcidir."
+  },
+  "Plex.PlexMediaServer": {
+    "summary": "Medya arşivi barındırma",
+    "description": "Plex Media Server, medya arşivinizi düzenler ve Plex istemcilerine yayınlar."
+  },
+  "LizardByte.Sunshine": {
+    "summary": "PC oyunlarını cihazlara aktarma",
+    "description": "Sunshine, PC oyunlarını Moonlight istemcilerine aktaran bir GameStream sunucusudur."
+  },
+  "Syncthing.Syncthing": {
+    "summary": "Cihazlar arası dosya eşitleme",
+    "description": "Syncthing, merkezi bir sunucu olmadan cihazlar arasında dosyaları eşitler."
+  },
+  "SyncTrayzor.SyncTrayzor": {
+    "summary": "Windows’ta Syncthing yönetimi",
+    "description": "SyncTrayzor, Syncthing durumunu ve klasörlerini Windows bildirim alanından yönetmenizi sağlar."
+  },
+  "AgileBits.1Password": {
+    "summary": "Parola yöneticisi",
+    "description": "1Password, kasalar, geçiş anahtarları ve tarayıcı entegrasyonu sunan bir parola yöneticisidir."
+  },
+  "7zip.7zip": {
+    "summary": "Dosya sıkıştırma ve çıkarma",
+    "description": "7-Zip, birçok sıkıştırma biçimini destekleyen ücretsiz ve açık kaynaklı bir arşivleme aracıdır."
+  },
+  "amir1376.ABDownloadManager": {
+    "summary": "Dosya indirme yönetimi",
+    "description": "AB Download Manager, kuyruk, kategori ve tarayıcı entegrasyonu sunan bir masaüstü indirme yöneticisidir."
+  },
+  "AnyDesk.AnyDesk": {
+    "summary": "Uzak masaüstü erişimi",
+    "description": "AnyDesk, internet üzerinden bilgisayarlara erişmenizi sağlayan bir uzak masaüstü uygulamasıdır."
+  },
+  "Bitwarden.Bitwarden": {
+    "summary": "Parola yöneticisi",
+    "description": "Bitwarden, şifreli kasalar ve cihazlar arası eşitleme sunan açık kaynaklı bir parola yöneticisidir."
+  },
+  "Cloudflare.Warp": {
+    "summary": "Trafiği Cloudflare’a yönlendirme",
+    "description": "Cloudflare WARP, 1.1.1.1 DNS hizmetiyle bağlantınızı şifreleyen bir Cloudflare One istemcisidir."
+  },
+  "Dropbox.Dropbox": {
+    "summary": "Bulut depolama ve dosya eşitleme",
+    "description": "Dropbox, dosyalarınızı eşitlemenizi, paylaşmanızı ve belgelerinize farklı cihazlardan erişmenizi sağlar."
+  },
+  "ente-io.auth-desktop": {
+    "summary": "İki faktörlü doğrulama kodları",
+    "description": "Ente Auth, şifreli yedeklemeler sunan açık kaynaklı bir iki faktörlü kimlik doğrulama uygulamasıdır."
+  },
+  "voidtools.Everything": {
+    "summary": "Ada göre dosya arama",
+    "description": "Everything, Windows’ta dosya ve klasör adlarını dizine ekler ve siz yazarken sonuçları gösterir."
+  },
+  "FilesCommunity.Files": {
+    "summary": "Sekmeli dosya yöneticisi",
+    "description": "Files, sekme, bölme ve bulut entegrasyonu sunan bir Windows dosya yöneticisidir."
+  },
+  "Google.GoogleDrive": {
+    "summary": "Bulut depolama ve dosya eşitleme",
+    "description": "Masaüstü için Google Drive, bilgisayarınız ile Google Drive arasında dosyaları eşitler ve yedekler."
+  },
+  "Google.EarthPro": {
+    "summary": "Uydu görüntülerini keşfetme",
+    "description": "Google Earth Pro ile uydu görüntülerini, haritaları ve üç boyutlu araziyi inceleyebilirsiniz."
+  },
+  "Grammarly.Grammarly": {
+    "summary": "Dil bilgisi ve yazım denetimi",
+    "description": "Grammarly, Windows uygulamalarında yazarken yazım, dil bilgisi ve üslubu denetler."
+  },
+  "Greenshot.Greenshot": {
+    "summary": "Ekran görüntüsü alma ve işaretleme",
+    "description": "Greenshot ile ekran görüntüsü alabilir, not ekleyebilir, kırpabilir ve görüntüleri yükleyebilirsiniz."
+  },
+  "LIGHTNINGUK.ImgBurn": {
+    "summary": "Disk ve disk imajı yazma",
+    "description": "ImgBurn, CD, DVD ve Blu-ray imajları oluşturur ve diske yazar."
+  },
+  "Tonec.InternetDownloadManager": {
+    "summary": "Dosya indirme yönetimi",
+    "description": "Internet Download Manager, dosya indirmelerini hızlandırır, zamanlar ve yarıda kalanları sürdürür."
+  },
+  "DominikReichl.KeePass": {
+    "summary": "Çevrim dışı parola yöneticisi",
+    "description": "KeePass, giriş bilgilerini şifreli bir veritabanında tutan çevrim dışı parola yöneticisidir."
+  },
+  "KeePassXCTeam.KeePassXC": {
+    "summary": "Çevrim dışı parola yöneticisi",
+    "description": "KeePassXC, giriş bilgilerini şifreli bir yerel veritabanında saklayan açık kaynaklı parola yöneticisidir."
+  },
+  "CodeJelly.Launchy": {
+    "summary": "Yazarak uygulama başlatma",
+    "description": "Launchy ile klavyeden hızlı arama yaparak uygulamaları, dosyaları ve yer imlerini açabilirsiniz."
+  },
+  "LocalSend.LocalSend": {
+    "summary": "Yerel ağda dosya paylaşımı",
+    "description": "LocalSend, hesap gerektirmeden yerel ağdaki yakın cihazlarla dosya ve metin paylaşır."
+  },
+  "M2Team.NanaZip": {
+    "summary": "Dosya sıkıştırma ve çıkarma",
+    "description": "NanaZip, Windows için 7-Zip tabanlı bir arşivleme aracıdır."
+  },
+  "NVAccess.NVDA": {
+    "summary": "Ekran okuyucu",
+    "description": "NVDA, görmeyen ve az gören kullanıcılar için ücretsiz bir Windows ekran okuyucusudur."
+  },
+  "Oracle.VirtualBox": {
+    "summary": "Sanal makine çalıştırma",
+    "description": "Oracle VirtualBox, x86 ve AMD64/Intel64 sistemleri için ücretsiz ve açık kaynaklı bir sanallaştırma aracıdır."
+  },
+  "Parsec.Parsec": {
+    "summary": "Oyun için uzak masaüstü",
+    "description": "Parsec, ortak çalışma ve oyun için düşük gecikmeli bir uzak masaüstü uygulamasıdır."
+  },
+  "Giorgiotani.Peazip": {
+    "summary": "Dosya sıkıştırma ve çıkarma",
+    "description": "PeaZip, farklı arşiv biçimlerini ve şifrelemeyi destekleyen ücretsiz ve açık kaynaklı bir arşivleme aracıdır."
+  },
+  "Proton.ProtonAuthenticator": {
+    "summary": "İki faktörlü doğrulama kodları",
+    "description": "Proton Authenticator, Proton’un açık kaynaklı iki faktörlü kimlik doğrulama uygulamasıdır."
+  },
+  "Proton.ProtonDrive": {
+    "summary": "Şifreli bulut depolama",
+    "description": "Proton Drive, İsviçre merkezli bir depolama hizmetidir ve dosyalarınızı uçtan uca şifrelemeyle korur."
+  },
+  "Proton.ProtonPass": {
+    "summary": "Parola yöneticisi",
+    "description": "Proton Pass, uçtan uca şifreleme ve benzersiz e-posta takma adları sunan bulut tabanlı bir parola yöneticisidir."
+  },
+  "qBittorrent.qBittorrent": {
+    "summary": "BitTorrent indirmeleri",
+    "description": "qBittorrent, arama ve RSS desteği sunan reklamsız, açık kaynaklı bir BitTorrent istemcisidir."
+  },
+  "Rufus.Rufus": {
+    "summary": "Önyüklenebilir USB oluşturma",
+    "description": "Rufus, USB bellekleri biçimlendirmenizi ve önyüklenebilir sürücüler oluşturmanızı sağlar."
+  },
+  "Tailscale.Tailscale": {
+    "summary": "Cihazlar arası özel bağlantı",
+    "description": "Tailscale, WireGuard ile cihazlarınız arasında özel bir örgü ağ oluşturur."
+  },
+  "TeamViewer.TeamViewer": {
+    "summary": "Uzak masaüstü desteği",
+    "description": "TeamViewer, başka bir bilgisayara bağlanmanızı ve onu uzaktan denetlemenizi sağlar."
+  },
+  "CodeSector.TeraCopy": {
+    "summary": "Dosya kopyalama ve doğrulama",
+    "description": "TeraCopy, büyük dosyaları kopyalar veya taşır ve doğrulama, duraklatma ve sürdürme özellikleri sunar."
+  },
+  "GlavSoft.TightVNC": {
+    "summary": "Uzak masaüstü erişimi",
+    "description": "TightVNC, ağ üzerinden başka bir bilgisayara erişmenizi sağlayan uzak masaüstü aracıdır."
+  },
+  "Ghisler.TotalCommander": {
+    "summary": "Çift panelli dosya yöneticisi",
+    "description": "Total Commander, iki panelli arayüzü ve yerleşik araçları olan bir Windows dosya yöneticisidir."
+  },
+  "JAMSoftware.TreeSize.Free": {
+    "summary": "Büyük dosya ve klasörleri bulma",
+    "description": "TreeSize Free, sürücülerinizde nelerin yer kapladığını gösterir."
+  },
+  "uvncbvba.UltraVNC": {
+    "summary": "Uzak masaüstü erişimi",
+    "description": "UltraVNC, başka bir Windows bilgisayarının ekranını görmenizi ve onu denetlemenizi sağlar."
+  },
+  "Devolutions.UniGetUI": {
+    "summary": "Yazılım paketlerini yönetme",
+    "description": "UniGetUI, WinGet, Chocolatey ve diğer Windows komut satırı paket yöneticileri için grafik arayüz sunar."
+  },
+  "RARLab.WinRAR": {
+    "summary": "Dosya sıkıştırma ve çıkarma",
+    "description": "WinRAR, sıkıştırılmış dosyalar oluşturur, yönetir ve arşivden çıkarır."
+  },
+  "AutoHotkey.AutoHotkey": {
+    "summary": "Klavye ve fare otomasyonu",
+    "description": "AutoHotkey, Windows görevlerini, makroları ve klavye kısayollarını otomatikleştiren bir betik dilidir."
+  },
+  "Blur009.BlurAutoClicker": {
+    "summary": "Otomatik fare tıklamaları",
+    "description": "BlurAutoClicker, kısayollar, tıklama dizileri ve özel profiller sunan bir otomatik tıklama aracıdır."
+  },
+  "Klocman.BulkCrapUninstaller": {
+    "summary": "Toplu uygulama kaldırma",
+    "description": "Bulk Crap Uninstaller, istenmeyen programları bulup aynı anda birden fazla uygulamayı kaldırabilir."
+  },
+  "Piriform.CCleaner": {
+    "summary": "Geçici dosyaları temizleme",
+    "description": "CCleaner, geçici dosyaları siler ve tarayıcı ve sistemdeki kullanım izlerini temizler."
+  },
+  "CrystalDewWorld.CrystalDiskInfo": {
+    "summary": "Disk sağlığını denetleme",
+    "description": "CrystalDiskInfo, sabit disklerin ve SSD’lerin sağlığını, sıcaklığını ve SMART durumunu gösterir."
+  },
+  "CrystalDewWorld.CrystalDiskMark": {
+    "summary": "Disk hızı testi",
+    "description": "CrystalDiskMark, sabit disklerin ve SSD’lerin okuma ve yazma hızını ölçer."
+  },
+  "Deskflow.Deskflow": {
+    "summary": "Fare ve klavye paylaşımı",
+    "description": "Deskflow, tek klavye ve fareyi birden fazla bilgisayarda kullanmanızı sağlayan ücretsiz, açık kaynaklı bir KVM yazılımıdır."
+  },
+  "flux.flux": {
+    "summary": "Gece ekran rengini ayarlama",
+    "description": "f.lux, gece göz yorgunluğunu azaltmak için ekranınızın renk sıcaklığını ayarlar."
+  },
+  "Glarysoft.GlaryUtilities": {
+    "summary": "Windows temizleme araçları",
+    "description": "Glary Utilities, temizlik, kayıt defteri ve sistem bakımı araçlarını bir araya getirir."
+  },
+  "glzr-io.glazewm": {
+    "summary": "Pencereleri döşeme düzenine alma",
+    "description": "GlazeWM, i3 ve Polybar’dan esinlenen, pencereleri yan yana yerleştiren bir Windows pencere yöneticisidir."
+  },
+  "MHNexus.HxD": {
+    "summary": "Onaltılık veri ve disk düzenleme",
+    "description": "HxD, ikili dosyaları görüntülemek, düzenlemek, aramak ve incelemek için ücretsiz bir onaltılık düzenleyicidir."
+  },
+  "MiniTool.PartitionWizard.Free": {
+    "summary": "Disk bölümlerini yönetme",
+    "description": "MiniTool Partition Wizard, disk bölümlerini yeniden boyutlandırır, birleştirir ve dönüştürür."
+  },
+  "rcmaehl.MSEdgeRedirect": {
+    "summary": "Bağlantıları tarayıcıya yönlendirme",
+    "description": "MSEdgeRedirect, haberler, arama, pencere öğeleri ve hava durumu bağlantılarını varsayılan tarayıcınıza yönlendirir."
+  },
+  "Guru3D.Afterburner": {
+    "summary": "GPU ayarları ve izleme",
+    "description": "MSI Afterburner, ekran kartlarında hız aşırtma için gelişmiş seçenekler sunar."
+  },
+  "Nilesoft.Shell": {
+    "summary": "Sağ tıklama menüsünü özelleştirme",
+    "description": "Nilesoft Shell, Windows sağ tıklama menüsüne yeni işlevler ve özelleştirme seçenekleri ekler."
+  },
+  "TechPowerUp.NVCleanstall": {
+    "summary": "NVIDIA sürücülerini özelleştirme",
+    "description": "NVCleanstall, NVIDIA sürücü kurulumu sırasında hangi bileşenlerin yükleneceğini seçmenizi sağlar."
+  },
+  "xM4ddy.OFGB": {
+    "summary": "Windows reklamlarını kapatma",
+    "description": "OFGB, kayıt defterini değiştirerek Windows reklamlarını ve önerilen içerikleri kapatır."
+  },
+  "OpenRGB.OpenRGB": {
+    "summary": "RGB aydınlatma denetimi",
+    "description": "OpenRGB, anakart, RAM, ekran kartı ve çevre birimlerinin RGB aydınlatmasını yönetir."
+  },
+  "Open-Shell.Open-Shell-Menu": {
+    "summary": "Klasik Başlat menüsü",
+    "description": "Open-Shell, Windows’ta klasik Başlat menüsünü ve Dosya Gezgini özelliklerini geri getirir."
+  },
+  "Fleex255.PolicyPlus": {
+    "summary": "Windows ilkelerini düzenleme",
+    "description": "Policy Plus, yerleşik düzenleyicisi olmayan Windows sürümleri için bir yerel grup ilkesi düzenleyicisidir."
+  },
+  "BitSum.ProcessLasso": {
+    "summary": "İşlemci önceliklerini yönetme",
+    "description": "Process Lasso, işlem önceliklerini ve atanan işlemci çekirdeklerini ayarlayarak sistemin yanıt hızını ve kararlılığını iyileştirir."
+  },
+  "RevoUninstaller.RevoUninstaller": {
+    "summary": "Uygulamaları ve kalıntıları silme",
+    "description": "Revo Uninstaller, programları ve geride kalan dosyalar ile kayıt defteri girdilerini kaldırır."
+  },
+  "WhirlwindFX.SignalRgb": {
+    "summary": "RGB aydınlatmasını eşitleme",
+    "description": "SignalRGB, RGB cihazlarınızı tek bir ücretsiz uygulamadan yönetmenizi ve eşitlemenizi sağlar."
+  },
+  "GlennDelahoy.SnappyDriverInstallerOrigin": {
+    "summary": "Sürücü yükleme ve güncelleme",
+    "description": "Snappy Driver Installer Origin, geniş bir sürücü veritabanına sahip ücretsiz, açık kaynaklı bir Windows sürücü güncelleyicisidir."
+  },
+  "StartIsBack.StartAllBack": {
+    "summary": "Başlat ve görev çubuğu ayarları",
+    "description": "StartAllBack, Windows görev çubuğu, Başlat menüsü, Dosya Gezgini ve kabuk arayüzünün klasik işlevlerini geri getirir ve geliştirir."
+  },
+  "WinsiderSS.SystemInformer": {
+    "summary": "İşlem ve kaynak izleme",
+    "description": "System Informer, Windows için bir sistem izleme ve hata ayıklama aracıdır."
+  },
+  "CharlesMilette.TranslucentTB": {
+    "summary": "Görev çubuğu saydamlığını ayarlama",
+    "description": "TranslucentTB, Windows görev çubuğunun saydamlığını ayarlar."
+  },
+  "WinDirStat.WinDirStat": {
+    "summary": "Disk kullanımını görselleştirme",
+    "description": "WinDirStat, büyük dosya ve klasörleri bulabilmeniz için disk kullanımını bir ağaç haritasında gösterir."
+  },
+  "WiseCleaner.WiseProgramUninstaller": {
+    "summary": "Uygulamaları ve kalıntıları silme",
+    "description": "Wise Program Uninstaller, Windows programlarını kaldırır ve kalan dosyaları temizlemenize yardımcı olur."
+  },
+  "AntibodySoftware.WizTree": {
+    "summary": "Büyük dosya ve klasörleri bulma",
+    "description": "WizTree, sürücüleri tarar ve en çok disk alanı kullanan dosya ve klasörleri gösterir."
+  }
+}

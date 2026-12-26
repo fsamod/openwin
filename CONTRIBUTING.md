@@ -19,6 +19,8 @@ Open `http://localhost:5173`. `npm run check` runs the tests and a production bu
 
 The catalog is [`src/data/apps.json`](src/data/apps.json). Each entry needs an exact package ID, name, publisher, a picker summary (up to 36 characters), a short factual description, an `https://` homepage, a category, a source (`winget` or `msstore`), and an icon under `public/icons/`. Use `preview: true` for beta or preview releases.
 
+Keep the English summary and description in the catalog. Add both fields under the same package ID in each file in [`src/data/translations/`](src/data/translations/). Summaries can have up to 36 characters and descriptions up to 220.
+
 Check a package before adding it:
 
 ```cmd

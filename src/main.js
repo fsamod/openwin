@@ -1,5 +1,6 @@
 import appData from './data/apps.json';
 import presetData from './data/presets.json';
+import { appText } from './app-text.js';
 import { copyText } from './clipboard.js';
 import { isSafeHttpUrl, isValidApp } from './catalog.js';
 import { buildCommandText } from './install-commands.js';
@@ -195,7 +196,7 @@ function createIcon(app, className) {
   return wrap;
 }
 
-function createAppRow(app, index) {
+function createAppRow(app, index, text) {
   const row = document.createElement('li');
   row.className = 'app-row';
   row.dataset.id = app.id;
@@ -217,7 +218,7 @@ function createAppRow(app, index) {
   const summary = document.createElement('span');
   summary.className = 'app-summary';
   summary.id = `app-summary-${index}`;
-  summary.textContent = app.summary;
+  summary.textContent = text.summary;
 
   const title = document.createElement('span');
   title.className = 'app-title';
@@ -276,8 +277,14 @@ function renderCatalog() {
     list.className = 'app-list';
 
     const records = categoryApps.map((app) => {
-      const row = createAppRow(app, rowRecords.length);
-      const record = { row, app, searchText: buildSearchText(app, category.name) };
+      const text = appText(app, getLanguage());
+      const row = createAppRow(app, rowRecords.length, text);
+      const record = {
+        row,
+        app,
+        categoryName: category.name,
+        searchText: buildSearchText(app, category.name, text)
+      };
       rowRecords.push(record);
       list.append(row);
       return record;
@@ -699,7 +706,7 @@ function openDetails(app) {
     app.source === 'msstore' ? t('dialog.source.msstore') : t('dialog.source.winget');
   elements.dialogPreview.hidden = !app.preview;
   elements.dialogPreview.textContent = app.preview ? t('dialog.preview') : '';
-  elements.dialogDesc.textContent = app.description;
+  elements.dialogDesc.textContent = appText(app, getLanguage()).description;
   elements.dialogId.textContent = app.id;
   elements.dialogCategory.textContent = categoryLabel(app.category);
   const verified = catalogVerifiedLabel();
@@ -800,6 +807,9 @@ function initializeLanguage() {
     elements.resultCount.textContent = countLabel(apps.length);
 
     for (const record of rowRecords) {
+      const text = appText(record.app, getLanguage());
+      record.row.querySelector('.app-summary').textContent = text.summary;
+      record.searchText = buildSearchText(record.app, record.categoryName, text);
       const info = record.row.querySelector('.info-btn');
       if (info) {
         const label = t('details.aria', { name: record.app.name });
@@ -823,6 +833,7 @@ function initializeLanguage() {
       const app = byId.get(activeDialogId);
       if (app) {
         elements.dialogCategory.textContent = categoryLabel(app.category);
+        elements.dialogDesc.textContent = appText(app, getLanguage()).description;
         const verified = catalogVerifiedLabel();
         elements.dialogVerified.textContent = verified;
         elements.dialogReport.href = buildReportUrl(app, verified);

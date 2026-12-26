@@ -4,6 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectLanguage } from '../src/i18n.js';
+import { appText } from '../src/app-text.js';
+import catalog from '../src/data/apps.json' with { type: 'json' };
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const localesDir = path.join(projectRoot, 'src', 'locales');
@@ -33,6 +35,28 @@ test('automatic language follows browser preference order and falls back to Engl
   assert.equal(detectLanguage(['ko-KR', 'es-MX', 'it']), 'es');
   assert.equal(detectLanguage(['ko-KR']), 'en');
   assert.equal(detectLanguage([]), 'en');
+});
+
+test('each picker language has a short summary and a full description for every app', () => {
+  for (const code of Object.keys(locales)) {
+    for (const app of catalog.apps) {
+      const text = appText(app, code);
+      const label = `${code}: ${app.id}`;
+      assert.ok(text.summary.trim() && text.summary.length <= 36, label);
+      assert.ok(text.description.trim() && text.description.length <= 220, label);
+      if (code === 'en') {
+        assert.equal(text, app, label);
+      } else {
+        assert.notEqual(text, app, label);
+        assert.notEqual(text.description, app.description, label);
+      }
+    }
+  }
+});
+
+test('missing app translations use the original catalog text', () => {
+  const app = { id: 'Example.App', summary: 'Example', description: 'Example app.' };
+  assert.equal(appText(app, 'tr'), app);
 });
 
 test('every locale covers the English keys and placeholders', () => {

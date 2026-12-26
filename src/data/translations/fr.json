@@ -1,0 +1,1090 @@
+{
+  "Brave.Brave": {
+    "summary": "Navigateur avec bloqueur de pubs",
+    "description": "Brave est un navigateur axé sur la vie privée qui bloque les annonces et les trackers par défaut."
+  },
+  "Google.Chrome": {
+    "summary": "Navigateur de Google",
+    "description": "Google Chrome est un navigateur basé sur Chromium qui prend en charge les services et extensions de Google."
+  },
+  "Hibbiki.Chromium": {
+    "summary": "Navigateur web open-source",
+    "description": "Chromium est le projet open source sur lequel reposent Chrome et plusieurs autres navigateurs."
+  },
+  "Microsoft.Edge": {
+    "summary": "Navigateur Web de Microsoft",
+    "description": "Microsoft Edge est un navigateur basé sur Chromium qui allie performances, sécurité et intégration aux services Microsoft."
+  },
+  "Mozilla.Firefox": {
+    "summary": "Navigateur web personnalisable",
+    "description": "Mozilla Firefox est un navigateur Web open-source connu pour ses options de personnalisation, ses fonctionnalités de confidentialité et ses extensions."
+  },
+  "Mozilla.Firefox.ESR": {
+    "summary": "Navigateur à support prolongé",
+    "description": "Firefox ESR est la version de support étendu de Firefox, destiné aux organisations qui ont besoin d'un cycle de mise à jour plus lent et prévisible."
+  },
+  "Ablaze.Floorp": {
+    "summary": "Navigateur basé sur Firefox",
+    "description": "Floorp est un navigateur basé sur Firefox avec des onglets verticaux, des espaces de travail et une interface personnalisable."
+  },
+  "ImputNet.Helium": {
+    "summary": "Navigateur web léger",
+    "description": "Helium est un navigateur basé sur Chromium qui privilégie la confidentialité et une interface épurée."
+  },
+  "LibreWolf.LibreWolf": {
+    "summary": "Navigateur axé sur la vie privée",
+    "description": "LibreWolf est un navigateur Web axé sur la confidentialité basé sur Firefox, avec des améliorations supplémentaires de la confidentialité et de la sécurité."
+  },
+  "MullvadVPN.MullvadBrowser": {
+    "summary": "Navigateur anti-pistage",
+    "description": "Mullvad Browser est un navigateur axé sur la vie privée développé avec le projet Tor."
+  },
+  "Opera.Opera": {
+    "summary": "Navigateur avec VPN intégré",
+    "description": "Opera est un navigateur basé sur Chromium avec bloqueur de publicités, VPN et messagerie dans la barre latérale."
+  },
+  "TorProject.TorBrowser": {
+    "summary": "Naviguer via Tor",
+    "description": "Tor Browser est conçu pour la navigation anonyme sur le Web, en utilisant le réseau Tor pour protéger la vie privée et la sécurité des utilisateurs."
+  },
+  "eloston.ungoogled-chromium": {
+    "summary": "Navigateur sans services Google",
+    "description": "Ungoogled Chromium retire les services Google de Chromium pour renforcer la confidentialité et le contrôle des utilisateurs."
+  },
+  "Vivaldi.Vivaldi": {
+    "summary": "Navigateur avec groupes d’onglets",
+    "description": "Vivaldi est un navigateur web hautement personnalisable qui met l'accent sur la personnalisation et la productivité des utilisateurs."
+  },
+  "Waterfox.Waterfox": {
+    "summary": "Navigateur basé sur Firefox",
+    "description": "Waterfox est un navigateur basé sur Firefox avec des fonctionnalités de confidentialité et des options de personnalisation."
+  },
+  "Zen-Team.Zen-Browser": {
+    "summary": "Navigateur avec onglets verticaux",
+    "description": "Zen Browser est un navigateur basé sur Firefox axé sur la confidentialité et les onglets verticaux."
+  },
+  "Betterbird.Betterbird": {
+    "summary": "Courriel et calendrier",
+    "description": "Betterbird est une version dérivée de Mozilla Thunderbird avec des fonctions supplémentaires et des correctifs."
+  },
+  "ChatterinoTeam.Chatterino": {
+    "summary": "Client de chat Twitch",
+    "description": "Chatterino est un client de chat pour Twitch chat qui offre une interface propre et personnalisable pour une meilleure expérience de streaming."
+  },
+  "Discord.Discord": {
+    "summary": "Chat vocal, vidéo et texte",
+    "description": "Discord est une application de conversation vocale, vidéo et texte pour les communautés et les groupes de jeu."
+  },
+  "SpikeHD.Dorion": {
+    "summary": "Client Discord léger",
+    "description": "Dorion est un client Discord léger qui démarre rapidement et prend en charge les thèmes et extensions."
+  },
+  "Element.Element": {
+    "summary": "Chat Matrix chiffré",
+    "description": "Element est un client pour Matrix, un réseau ouvert de communication sécurisée et décentralisée."
+  },
+  "Pidgin.Pidgin": {
+    "summary": "Chat multiréseau",
+    "description": "Pidgin est un client de chat multiprotocole qui se connecte à XMPP, IRC et d'autres réseaux."
+  },
+  "Proton.ProtonMail": {
+    "summary": "Courriel chiffré",
+    "description": "Proton Mail est un service d'email chiffré de bout en bout par Proton, protégeant votre vie privée avec un chiffrement à accès zéro."
+  },
+  "Tox.qTox": {
+    "summary": "Chats et appels entre pairs",
+    "description": "qTox est une application de messagerie libre et open-source qui priorise la confidentialité et la sécurité des utilisateurs dans sa conception."
+  },
+  "OpenWhisperSystems.Signal": {
+    "summary": "Messagerie et appels chiffrés",
+    "description": "Signal est une application de messagerie axée sur la vie privée qui offre un cryptage de bout en bout pour une communication sécurisée et privée."
+  },
+  "SlackTechnologies.Slack": {
+    "summary": "Messagerie d'équipe",
+    "description": "Slack est un centre de collaboration qui relie les équipes et facilite la communication par les canaux, la messagerie et le partage de fichiers."
+  },
+  "Microsoft.Teams": {
+    "summary": "Chat d'équipe et réunions",
+    "description": "Microsoft Teams est une plateforme de collaboration qui s'intègre à Office 365 et offre chat, vidéoconférence, partage de fichiers, et plus encore."
+  },
+  "TeamSpeakSystems.TeamSpeakClient": {
+    "summary": "Chat vocal pour les groupes",
+    "description": "TeamSpeak est un client de conversation vocale et texte pour les équipes et les communautés."
+  },
+  "TeamSpeakSystems.TeamSpeakClient.Beta.6": {
+    "summary": "Chat vocal pour les groupes",
+    "description": "TeamSpeak 6 Beta est une version bêta du client de discussion vocale et texte TeamSleak."
+  },
+  "Telegram.TelegramDesktop": {
+    "summary": "Messagerie et canaux",
+    "description": "Telegram est une application de messagerie instantanée basée sur le cloud connue pour ses fonctions de sécurité, sa vitesse et sa simplicité."
+  },
+  "Mozilla.Thunderbird": {
+    "summary": "Courriel et calendrier",
+    "description": "Mozilla Thunderbird est un client de messagerie libre et open-source, client de nouvelles et client de chat avec des fonctionnalités avancées."
+  },
+  "CeruleanStudios.Trillian": {
+    "summary": "Messagerie multiréseau",
+    "description": "Trillian est un client de messagerie pour XMPP, IRC et d'autres réseaux de chat sur Windows."
+  },
+  "Vencord.Vesktop": {
+    "summary": "Client Discord alternatif",
+    "description": "Vesktop est un client Discord multiplateforme basé sur Electron, conçu pour être réactif et livré avec Vencord."
+  },
+  "Rakuten.Viber": {
+    "summary": "Messagerie et appels",
+    "description": "Viber est une application gratuite de messagerie et d'appel avec des fonctionnalités comme les conversations de groupe, les appels vidéo, et plus encore."
+  },
+  "9NKSQGP7F2NH": {
+    "summary": "Messagerie et appels",
+    "description": "WhatsApp Desktop est l'application officielle de messagerie de bureau Windows de Meta, distribuée par le Microsoft Store."
+  },
+  "Zoom.Zoom": {
+    "summary": "Réunions vidéo",
+    "description": "Zoom est un service de réunion vidéo pour les appels, les webinaires et le partage d'écran."
+  },
+  "Amazon.Corretto.8.JDK": {
+    "summary": "Kit de développement Java 8",
+    "description": "Amazon Corretto est une distribution sans frais, multiplateforme, prête à la production du kit de développement Open Java (OpenJDK)."
+  },
+  "Amazon.Corretto.21.JDK": {
+    "summary": "Kit de développement Java 21",
+    "description": "Amazon Corretto est une distribution sans frais, multiplateforme, prête à la production du kit de développement Open Java (OpenJDK)."
+  },
+  "Amazon.Corretto.25.JDK": {
+    "summary": "Kit de développement Java 25",
+    "description": "Amazon Corretto est une distribution sans frais, multiplateforme, prête à la production du kit de développement Open Java (OpenJDK)."
+  },
+  "ArduinoSA.IDE.stable": {
+    "summary": "Programmer des cartes Arduino",
+    "description": "Arduino IDE permet d’écrire des programmes et de les transférer sur des cartes Arduino."
+  },
+  "Bruno.Bruno": {
+    "summary": "Tester les API",
+    "description": "Bruno est un client API qui stocke les collections localement dans des fichiers texte pour faciliter le suivi des versions et le travail en équipe."
+  },
+  "9PLM9XGG6VKS": {
+    "summary": "Assistant de chat IA",
+    "description": "L'application de bureau officielle ChatGPT pour Windows, distribuée par le Microsoft Store."
+  },
+  "Anthropic.Claude": {
+    "summary": "Assistant de chat IA",
+    "description": "Claude est l'application de bureau d'Anthropic pour son assistant AI."
+  },
+  "Anthropic.ClaudeCode": {
+    "summary": "Coder avec l’IA dans le terminal",
+    "description": "Claude Code est l’agent de programmation d’Anthropic pour le terminal et les environnements de développement."
+  },
+  "Kitware.CMake": {
+    "summary": "Configurer la compilation",
+    "description": "CMake compile, teste et crée des paquets logiciels à partir de fichiers de configuration multiplateformes."
+  },
+  "OpenAI.Codex": {
+    "summary": "Agent de programmation IA",
+    "description": "Codex CLI est un agent de codage OpenAI qui fonctionne localement dans votre terminal."
+  },
+  "Anysphere.Cursor": {
+    "summary": "Éditeur de code avec IA",
+    "description": "Cursor est un éditeur basé sur VS Code qui intègre un assistant IA et des agents de programmation."
+  },
+  "Docker.DockerDesktop": {
+    "summary": "Exécuter et gérer les conteneurs",
+    "description": "Docker Desktop fournit un environnement local pour construire, exécuter et tester des applications conteneurisées sur Windows."
+  },
+  "Schniz.fnm": {
+    "summary": "Changer de version de Node.js",
+    "description": "Fast Node Manager (fnm) est un outil rapide et multiplateforme pour installer et basculer entre les versions Node.js."
+  },
+  "Git.Git": {
+    "summary": "Suivre les changements du code",
+    "description": "Git est un système de contrôle de version distribué largement utilisé pour suivre les changements dans le code source pendant le développement du logiciel."
+  },
+  "GitExtensionsTeam.GitExtensions": {
+    "summary": "Client graphique Git",
+    "description": "Git Extensions est un client graphique Git pour Windows avec des outils de gestion de dépôt, d'historique et de commit."
+  },
+  "GitHub.cli": {
+    "summary": "Utiliser GitHub dans le terminal",
+    "description": "GitHub CLI permet de gérer les pull requests, les tickets et les versions depuis le terminal."
+  },
+  "GitHub.GitHubDesktop": {
+    "summary": "Gérer les dépôts Git",
+    "description": "GitHub Desktop permet de cloner des dépôts GitHub, de valider les modifications et de les envoyer depuis une interface graphique."
+  },
+  "GoLang.Go": {
+    "summary": "Langage et outils de programmation",
+    "description": "Go (ou Golang) est un langage compilé à typage statique qui privilégie la simplicité, la fiabilité et l’efficacité."
+  },
+  "Hugo.Hugo.Extended": {
+    "summary": "Construire des sites web statiques",
+    "description": "Hugo est un générateur de site statique rapide écrit en Go."
+  },
+  "WerWolv.ImHex": {
+    "summary": "Lire et modifier le binaire",
+    "description": "ImHex est un éditeur hexadécimal pour la rétro-ingénierie avec un langage de motifs et un inspecteur de données."
+  },
+  "JetBrains.Toolbox": {
+    "summary": "Gérer les IDE JetBrains",
+    "description": "JetBrains Toolbox est une plateforme pour faciliter l'installation et la gestion des outils de développement JetBrains."
+  },
+  "JesseDuffield.lazygit": {
+    "summary": "Interface Git en ligne de commande",
+    "description": "LazyGit permet de préparer, valider et examiner rapidement les changements Git dans le terminal."
+  },
+  "rjpcomputing.luaforwindows": {
+    "summary": "Langage de script",
+    "description": "Lua pour Windows regroupe l'interpréteur Lua, les bibliothèques et les outils de développement."
+  },
+  "Neovim.Neovim": {
+    "summary": "Éditeur de texte en terminal",
+    "description": "Neovim est un éditeur de texte très extensible et une amélioration par rapport à l'éditeur Vim original."
+  },
+  "OpenJS.NodeJS": {
+    "summary": "Environnement JavaScript",
+    "description": "Node.js est un environnement d’exécution JavaScript basé sur le moteur V8 de Chrome pour créer des applications serveur et réseau."
+  },
+  "OpenJS.NodeJS.LTS": {
+    "summary": "JavaScript à support prolongé",
+    "description": "Node.js LTS fournit des versions de support à long terme pour un développement JavaScript stable et fiable côté serveur."
+  },
+  "JanDeDobbeleer.OhMyPosh": {
+    "summary": "Personnaliser l’invite de commande",
+    "description": "Oh My Posh personnalise l’invite de commande de PowerShell, Bash et d’autres shells."
+  },
+  "pnpm.pnpm": {
+    "summary": "Gestionnaire de paquets JavaScript",
+    "description": "pnpm est un gestionnaire de paquets rapide et efficace de l'espace disque pour les applications JavaScript et Node.js."
+  },
+  "Postman.Postman": {
+    "summary": "Créer et tester des API",
+    "description": "Postman est une plate-forme d'API et un client de bureau pour concevoir, tester, documenter et collaborer sur les API."
+  },
+  "Python.Python.3.14": {
+    "summary": "Programmation et scripts",
+    "description": "Python est un langage de programmation utilisé pour le développement web, l'analyse de données, l ́automatisation et l'IA."
+  },
+  "RProject.R": {
+    "summary": "Calcul statistique",
+    "description": "R est un langage et un environnement pour l'informatique statistique et les graphiques."
+  },
+  "RubyInstallerTeam.Ruby.4.0": {
+    "summary": "Programmation et scripts",
+    "description": "Ruby est un langage de programmation dynamique qui met l'accent sur la simplicité et la productivité."
+  },
+  "Rustlang.Rust.MSVC": {
+    "summary": "Programmation système",
+    "description": "Rust est un langage de programmation conçu pour la sécurité et la performance, particulièrement axé sur la programmation de systèmes."
+  },
+  "Starship.Starship": {
+    "summary": "Invite pour plusieurs shells",
+    "description": "Starship est une invite de commande rapide, personnalisable et multiplateforme pour PowerShell et d’autres shells."
+  },
+  "SublimeHQ.SublimeText.4": {
+    "summary": "Éditeur de texte et de code",
+    "description": "Sublime Text est un éditeur de texte rapide avec mise en évidence syntaxique et un écosystème de plugins."
+  },
+  "EclipseAdoptium.Temurin.21.JDK": {
+    "summary": "Kit de développement Java 21",
+    "description": "Eclipse Temurin est une construction OpenJDK gratuite pour exécuter et développer des applications Java."
+  },
+  "Unity.UnityHub": {
+    "summary": "Gérer les projets Unity",
+    "description": "Unity Hub gère les installations de Unity Editor et les projets Unity."
+  },
+  "astral-sh.uv": {
+    "summary": "Gérer les paquets Python",
+    "description": "uv est un gestionnaire rapide de paquets et de projets Python écrit en Rust."
+  },
+  "Hashicorp.Vagrant": {
+    "summary": "Gérer les environnements virtuels",
+    "description": "Vagrant construit et gère des environnements de développement de machine virtuelle reproductibles à partir de configuration déclarative."
+  },
+  "Microsoft.VisualStudio.2022.Community": {
+    "summary": "Créer et déboguer des applis",
+    "description": "Visual Studio 2022 est un environnement de développement intégré (IDE) pour la construction, le débogage et le déploiement d'applications."
+  },
+  "Microsoft.VisualStudio.Community": {
+    "summary": "Créer et déboguer des applis",
+    "description": "Visual Studio 2026 est un environnement de développement intégré (IDE) pour la construction, le débogage et le déploiement d'applications."
+  },
+  "Microsoft.VisualStudioCode": {
+    "summary": "Éditeur de code et débogueur",
+    "description": "Visual Studio Code est un éditeur de code libre et open-source qui prend en charge plusieurs langages de programmation."
+  },
+  "VSCodium.VSCodium": {
+    "summary": "Éditeur de code libre",
+    "description": "VSCodium est une distribution de VS Code de Microsoft compilée par la communauté et publiée sous licence libre."
+  },
+  "WinMerge.WinMerge": {
+    "summary": "Comparer fichiers et dossiers",
+    "description": "WinMerge compare les fichiers et les dossiers et montre les différences côte à côte."
+  },
+  "Yarn.Yarn": {
+    "summary": "Gestionnaire de paquets JavaScript",
+    "description": "Yarn gère les dépendances des projets JavaScript de façon rapide, fiable et sécurisée."
+  },
+  "ZedIndustries.Zed": {
+    "summary": "Éditeur de code collaboratif",
+    "description": "Zed est un éditeur de code moderne et performant conçu à partir de la base pour la rapidité et la collaboration."
+  },
+  "Adobe.Acrobat.Reader.64-bit": {
+    "summary": "Lire et signer les PDF",
+    "description": "Adobe Acrobat Reader est un visionneur PDF gratuit avec des fonctionnalités essentielles pour la visualisation, l'impression et l'annotation des documents PDF."
+  },
+  "AcroSoftware.CutePDFWriter": {
+    "summary": "Imprimer au format PDF",
+    "description": "CutePDF Writer ajoute une imprimante PDF afin que n'importe quelle application Windows puisse enregistrer des documents sous forme de fichiers PDF."
+  },
+  "JGraph.Draw": {
+    "summary": "Dessiner des logigrammes",
+    "description": "draw.io est un éditeur de diagrammes pour les diagrammes de flux, les schémas de réseau et les tableaux blancs."
+  },
+  "Evernote.Evernote": {
+    "summary": "Organiser les notes et les tâches",
+    "description": "Evernote est une application de prise de notes pour capturer des notes, des tâches et des coupures Web."
+  },
+  "Foxit.FoxitReader": {
+    "summary": "Lire et annoter les PDF",
+    "description": "Foxit PDF Reader est un visionneur PDF avec des outils d'annotation, de formulaire et de signature."
+  },
+  "Joplin.Joplin": {
+    "summary": "Notes et listes de tâches",
+    "description": "Joplin est une application open-source de prise de notes et à faire avec des capacités de synchronisation."
+  },
+  "TheDocumentFoundation.LibreOffice": {
+    "summary": "Documents, tableaux et diaporamas",
+    "description": "LibreOffice est une suite bureautique libre et gratuite avec traitement de texte, tableur et logiciel de présentation."
+  },
+  "Cyanfish.NAPS2": {
+    "summary": "Numériser des documents en PDF",
+    "description": "NAPS2 est une application de numérisation de documents qui simplifie le processus de création de documents électroniques."
+  },
+  "Obsidian.Obsidian": {
+    "summary": "Relier et organiser des notes",
+    "description": "Obsidian est une application de prise de notes basée sur Markdown qui stocke les notes dans les fichiers locaux."
+  },
+  "KDE.Okular": {
+    "summary": "Lire les PDF et les ebooks",
+    "description": "Okular est un visionneur de documents de KDE avec support pour les formats PDF, EPUB et autres."
+  },
+  "ONLYOFFICE.DesktopEditors": {
+    "summary": "Documents, tableaux et diaporamas",
+    "description": "ONLYOFFICE Desktop est une suite de bureau pour les documents, les feuilles de calcul et les présentations."
+  },
+  "Apache.OpenOffice": {
+    "summary": "Documents, tableaux et diaporamas",
+    "description": "Apache OpenOffice est une suite bureautique avec traitement de texte, tableur et logiciel de présentation."
+  },
+  "geeksoftwareGmbH.PDF24Creator": {
+    "summary": "Créer et convertir des PDF",
+    "description": "PDF24 Creator fournit des outils pour la création, l'édition, la conversion et la fusion de fichiers PDF."
+  },
+  "PDFgear.PDFgear": {
+    "summary": "Lire et modifier les PDF",
+    "description": "PDFgear est un logiciel complet de gestion de PDF pour Windows, macOS et mobile, et il est entièrement libre d'utilisation."
+  },
+  "PDFsam.PDFsam": {
+    "summary": "Séparer et fusionner les PDF",
+    "description": "PDFsam Basic est un outil libre et open-source pour diviser, fusionner et faire tourner les fichiers PDF."
+  },
+  "TrackerSoftware.PDF-XChangeEditor": {
+    "summary": "Modifier et annoter les PDF",
+    "description": "PDF-XChange Editor crée, modifie, annote et signe des fichiers PDF sur Windows."
+  },
+  "pbek.QOwnNotes": {
+    "summary": "Notes en Markdown",
+    "description": "QOwnNotes est un éditeur de notes en texte clair qui fonctionne avec Markdown et Nextcloud."
+  },
+  "Automattic.Simplenote": {
+    "summary": "Synchroniser les notes de texte",
+    "description": "Simplenote est une application de prise de notes avec le support de synchronisation et de Markdown."
+  },
+  "SumatraPDF.SumatraPDF": {
+    "summary": "Lire les PDF et les ebooks",
+    "description": "SumatraPDF est un visionneur PDF rapide et léger pour Windows."
+  },
+  "Xournal++.Xournal++": {
+    "summary": "Notes manuscrites et PDF",
+    "description": "Xournal++ est un logiciel open-source de prise de notes avec des capacités d'annotation PDF."
+  },
+  "DigitalScholar.Zotero": {
+    "summary": "Gérer les références",
+    "description": "Zotero recueille, organise, cite et partage des sources de recherche."
+  },
+  "Blizzard.BattleNet": {
+    "summary": "Lancer des jeux Blizzard",
+    "description": "Lanceur et magasin pour les jeux Blizzard, y compris World of Warcraft, Diablo et Overwatch."
+  },
+  "Cemu.Cemu": {
+    "summary": "Émulateur Wii U",
+    "description": "Cemu est un émulateur Wii U pour Windows."
+  },
+  "Overwolf.CurseForge": {
+    "summary": "Gérer les mods de jeu",
+    "description": "CurseForge gère les mods et propose des applications complémentaires et des interfaces superposées aux jeux."
+  },
+  "ElectronicArts.EADesktop": {
+    "summary": "Lancer des jeux EA",
+    "description": "L'application EA est la boutique de bureau et le lanceur d'Electronique Arts pour ses jeux."
+  },
+  "EpicGames.EpicGamesLauncher": {
+    "summary": "Acheter et lancer des jeux",
+    "description": "Epic Games Launcher est le client pour accéder et jouer à des jeux depuis le magasin Epic."
+  },
+  "ES-DE.EmulationStation-DE": {
+    "summary": "Parcourir et lancer des jeux rétro",
+    "description": "ES-DE est une interface pour la navigation et le lancement de jeux d'une collection multiplateforme."
+  },
+  "Nvidia.GeForceNow": {
+    "summary": "Jeux en streaming depuis le cloud",
+    "description": "GeForce NOW diffuse des jeux PC depuis le cloud vers les appareils compatibles."
+  },
+  "GOG.Galaxy": {
+    "summary": "Gérer votre bibliothèque de jeux",
+    "description": "GOG Galaxy est un client de jeu qui offre des jeux sans DRM, du contenu supplémentaire, et plus encore."
+  },
+  "HeroicGamesLauncher.HeroicGamesLauncher": {
+    "summary": "Lancer des jeux Epic, GOG et Amazon",
+    "description": "Heroic Games Launcher est un lanceur de jeux alternatif open source pour l’Epic Games Store."
+  },
+  "ItchIo.Itch": {
+    "summary": "Découvrir des jeux indépendants",
+    "description": "itch.io est une plateforme de distribution numérique pour les jeux indépendants et les projets créatifs."
+  },
+  "Modrinth.ModrinthApp": {
+    "summary": "Gérer les mods Minecraft",
+    "description": "Modrinth App est une application de bureau pour la gestion des mods et des modpacks Minecraft."
+  },
+  "Playnite.Playnite": {
+    "summary": "Organiser sa ludothèque",
+    "description": "Playnite est un gestionnaire de bibliothèque de jeux open-source qui combine des lanceurs en une seule interface."
+  },
+  "PrismLauncher.PrismLauncher": {
+    "summary": "Gérer les versions de Minecraft",
+    "description": "Prism Launcher est un lanceur Minecraft open-source avec la capacité de gérer plusieurs instances, comptes et mods."
+  },
+  "Roblox.Roblox": {
+    "summary": "Jouer à des jeux communautaires",
+    "description": "Roblox est un système de création de plate-forme et de jeu qui permet aux utilisateurs de créer et de jouer des jeux développés par la communauté."
+  },
+  "RockstarGames.Launcher": {
+    "summary": "Lancer des jeux Rockstar",
+    "description": "Rockstar Games Launcher est le centre des jeux PC de Rockstar, y compris Grand Theft Auto, Red Dead Redemption et Max Payne."
+  },
+  "Valve.Steam": {
+    "summary": "Acheter et jouer à des jeux PC",
+    "description": "Steam permet d’acheter des jeux vidéo, de jouer en ligne à plusieurs et de regarder des vidéos en streaming."
+  },
+  "Ubisoft.Connect": {
+    "summary": "Lancer des jeux Ubisoft",
+    "description": "Ubisoft Connect est la plateforme de distribution numérique et de jeu en ligne qui donne accès aux jeux et services d’Ubisoft."
+  },
+  "VirtualDesktop.Streamer": {
+    "summary": "Diffuser son PC vers un casque VR",
+    "description": "Virtual Desktop Streamer diffuse votre bureau vers les casques VR."
+  },
+  "Microsoft.Sysinternals.Autoruns": {
+    "summary": "Gérer les programmes de démarrage",
+    "description": "Autoruns indique quels programmes se lancent au démarrage du système ou à l’ouverture de session."
+  },
+  "CodingWondersSoftware.DISMTools.Stable": {
+    "summary": "Gérer les images Windows",
+    "description": "DISMTools fournit une interface graphique à DISM pour gérer et personnaliser les images Windows."
+  },
+  "Microsoft.DotNet.DesktopRuntime.8": {
+    "summary": "Exécuter des applis .NET 8",
+    "description": ".NET Desktop Runtime 8 est un environnement d'exécution nécessaire pour exécuter des applications développées avec .NET 8."
+  },
+  "Microsoft.DotNet.DesktopRuntime.9": {
+    "summary": "Exécuter des applis .NET 9",
+    "description": ".NET Desktop Runtime 9 est un environnement d'exécution nécessaire pour exécuter des applications développées avec .NET 9."
+  },
+  "Microsoft.DotNet.DesktopRuntime.10": {
+    "summary": "Exécuter des applis .NET 10",
+    "description": ".NET Desktop Runtime 10 est un environnement d'exécution nécessaire pour exécuter des applications développées avec .NET 10."
+  },
+  "Nlitesoft.NTLite": {
+    "summary": "Personnaliser l’installation Windows",
+    "description": "NTLite intègre les mises à jour et les pilotes et automatise l’installation de Windows et des applications pour réutiliser la configuration."
+  },
+  "Microsoft.NuGet": {
+    "summary": "Gérer les paquets .NET",
+    "description": "NuGet est un gestionnaire de paquets pour le framework .NET, permettant aux développeurs de gérer et de partager des bibliothèques dans leurs applications .NET."
+  },
+  "Microsoft.OneDrive": {
+    "summary": "Stockage et synchro cloud",
+    "description": "OneDrive est un service de stockage en nuage fourni par Microsoft, permettant aux utilisateurs de stocker et de partager des fichiers en toute sécurité sur tous les appareils."
+  },
+  "Microsoft.PowerShell": {
+    "summary": "Shell et automatisation de tâches",
+    "description": "PowerShell est un framework d'automatisation des tâches et un langage de script pour Windows et d'autres plateformes."
+  },
+  "Microsoft.PowerToys": {
+    "summary": "Outils de productivité Windows",
+    "description": "PowerToys regroupe des outils de productivité pour les utilisateurs avancés de Windows, dont FancyZones et PowerRename."
+  },
+  "Microsoft.Sysinternals.ProcessExplorer": {
+    "summary": "Examiner les processus actifs",
+    "description": "Process Explorer affiche des informations détaillées sur les processus actifs, les handles et les DLL."
+  },
+  "Microsoft.Sysinternals.ProcessMonitor": {
+    "summary": "Suivre l’activité du système",
+    "description": "Process Monitor de Sysinternals affiche en temps réel l’activité du système de fichiers, du registre, des processus et des threads."
+  },
+  "Microsoft.Sysinternals.RDCMan": {
+    "summary": "Gérer les bureaux distants",
+    "description": "RDCMan gère plusieurs connexions à distance depuis une fenêtre."
+  },
+  "Microsoft.Sysinternals.TCPView": {
+    "summary": "Afficher les connexions réseau",
+    "description": "SysInternals TCPView est un outil de surveillance réseau qui affiche une liste détaillée de tous les paramètres TCP et UDP de votre système."
+  },
+  "Microsoft.VCRedist.2015+.x64": {
+    "summary": "Exécution d’applis C++ 64 bits",
+    "description": "Le paquet Visual C++ 2015-2022 installe les composants nécessaires à l’exécution des applications 64 bits."
+  },
+  "Microsoft.VCRedist.2015+.x86": {
+    "summary": "Exécution d’applis C++ 32 bits",
+    "description": "Le paquet Visual C++ 2015-2022 installe les composants nécessaires à l’exécution des applications 32 bits."
+  },
+  "Microsoft.WindowsApp": {
+    "summary": "Connectez-vous aux bureaux distants",
+    "description": "L'application Windows se connecte aux PC distants et aux ordinateurs de bureau en nuage depuis Windows."
+  },
+  "Microsoft.WindowsTerminal": {
+    "summary": "Terminal pour plusieurs shells",
+    "description": "Windows Terminal est une application terminal moderne, rapide et efficace pour les utilisateurs de ligne de commande, prenant en charge plusieurs onglets, panneaux, et plus encore."
+  },
+  "AIMP.AIMP": {
+    "summary": "Lecteur de musique",
+    "description": "AIMP est un lecteur de musique avec des playlists, un égaliseur et un support pour les formats audio communs."
+  },
+  "Audacity.Audacity": {
+    "summary": "Enregistrer et éditer l'audio",
+    "description": "Audacity est un éditeur audio libre et ouvert pour l'enregistrement et l'édition de l'audio."
+  },
+  "BlenderFoundation.Blender": {
+    "summary": "Modélisation et animation 3D",
+    "description": "Blender est une suite de création 3D gratuite et open-source pour la modélisation, l'animation, le rendu et le montage vidéo."
+  },
+  "calibre.calibre": {
+    "summary": "Gérer et convertir des ebooks",
+    "description": "Calibre est un gestionnaire de livres électroniques pour l'organisation, la conversion et la lecture des livres électroniques."
+  },
+  "File-New-Project.EarTrumpet": {
+    "summary": "Régler le volume par appli",
+    "description": "EarTrumpet permet de régler le volume de chaque application dans la barre des tâches Windows."
+  },
+  "FastStone.Viewer": {
+    "summary": "Parcourir et modifier les photos",
+    "description": "Le visionneur d'images FastStone navigue, modifie et convertit les images avec un visionneur plein écran."
+  },
+  "AdrienAllard.FileConverter": {
+    "summary": "Convertir dans l’Explorateur",
+    "description": "File Converter convertit les fichiers entre les formats à partir du menu contextuel Windows."
+  },
+  "PeterPawlowski.foobar2000": {
+    "summary": "Lecteur de musique",
+    "description": "foobar2000 est un lecteur de musique hautement personnalisable et extensible pour Windows, connu pour sa conception modulaire et ses fonctionnalités avancées."
+  },
+  "GIMP.GIMP.3": {
+    "summary": "Modifier les photos et les images",
+    "description": "GIMP est un éditeur de graphiques de raster open-source pour la retouche de photos, l'édition d'images et la composition."
+  },
+  "HandBrake.HandBrake": {
+    "summary": "Convertir et compresser la vidéo",
+    "description": "HandBrake est un transcodeur vidéo open-source, vous permettant de convertir la vidéo de presque n'importe quel format à une sélection de codecs largement pris en charge."
+  },
+  "DuongDieuPhap.ImageGlass": {
+    "summary": "Visionneuse d'images",
+    "description": "ImageGlass est un visionneur d'images pour Windows avec un large support format."
+  },
+  "Inkscape.Inkscape": {
+    "summary": "Dessiner des graphiques vectoriels",
+    "description": "Inkscape est un éditeur graphique vectoriel pour les illustrations et logos SVG."
+  },
+  "IrfanSkiljan.IrfanView": {
+    "summary": "Afficher et convertir des images",
+    "description": "IrfanView est un visionneur d'images et un éditeur avec traitement par lots et plugins."
+  },
+  "Apple.iTunes": {
+    "summary": "Gestion de musique et d’appareils",
+    "description": "iTunes est un lecteur multimédia, une médiathèque et une application de radio en ligne développée par Apple Inc."
+  },
+  "sylikc.JPEGView": {
+    "summary": "Affichage et réglage des photos",
+    "description": "JPEGView est un visionneur d'images avec le support d'édition et de diaporama de base."
+  },
+  "CodecGuide.K-LiteCodecPack.Standard": {
+    "summary": "Codecs audio et vidéo",
+    "description": "K-Lite Codec Pack Standard est une collection de codecs audio et vidéo et d'outils connexes, fournissant des composants essentiels pour la lecture des médias."
+  },
+  "XBMCFoundation.Kodi": {
+    "summary": "Centre multimédia",
+    "description": "Kodi est un centre de médias open-source pour la lecture de médias locaux et réseau."
+  },
+  "KDE.Krita": {
+    "summary": "Peinture numérique",
+    "description": "Krita est une application de peinture numérique pour l'illustration, l'art conceptuel et la bande dessinée."
+  },
+  "Nevcairiel.LAVFilters": {
+    "summary": "Décodeurs audio et vidéo",
+    "description": "Les filtres LAV sont des filtres DirectShow pour la lecture de formats audio et vidéo communs."
+  },
+  "clsid2.mpc-hc": {
+    "summary": "Lecteur multimédia léger",
+    "description": "MPC-HC est un lecteur audio et vidéo open source pour Windows."
+  },
+  "mpc-qt.mpc-qt": {
+    "summary": "Lecteur vidéo et audio",
+    "description": "mpc-qt est une interface multiplateforme pour mpv inspirée de Media Player Classic."
+  },
+  "shinchiro.mpv": {
+    "summary": "Lecteur vidéo et audio",
+    "description": "mpv est un lecteur multimédia libre, open source et multiplateforme qui supporte une grande variété de formats multimédias, de codecs et de sous-titres."
+  },
+  "nomacs.nomacs": {
+    "summary": "Visionneuse d'images",
+    "description": "nomacs est un visionneur d'images avec l'édition de base et le traitement par lots."
+  },
+  "Notepad++.Notepad++": {
+    "summary": "Éditeur de texte et de code",
+    "description": "Notepad++ est un éditeur de code libre et open-source et remplacement de Notepad avec support pour plusieurs langues."
+  },
+  "OBSProject.OBSStudio": {
+    "summary": "Enregistrer et diffuser des vidéos",
+    "description": "OBS Studio est un logiciel open-source pour l'enregistrement vidéo et le streaming en direct."
+  },
+  "dotPDN.PaintDotNet": {
+    "summary": "Modifier les photos et les images",
+    "description": "Paint.NET est un éditeur d'images et de photos avec des calques et des effets."
+  },
+  "ShareX.ShareX": {
+    "summary": "Capturer et partager l’écran",
+    "description": "ShareX est un outil de capture d'écran et de partage de fichiers avec des options de capture, d'enregistrement et de téléchargement."
+  },
+  "Spotify.Spotify": {
+    "summary": "Musique en streaming et podcasts",
+    "description": "Spotify est une application de streaming de musique et podcast avec des playlists et des téléchargements hors ligne."
+  },
+  "VideoLAN.VLC": {
+    "summary": "Lecture audio et vidéo",
+    "description": "VLC est un lecteur multimédia libre et ouvert pour les formats audio et vidéo communs."
+  },
+  "Winamp.Winamp": {
+    "summary": "Lecteur de musique",
+    "description": "Winamp est un lecteur multimédia classique pour les fichiers musicaux locaux et les playlists."
+  },
+  "XnSoft.XnViewMP": {
+    "summary": "Parcourir et organiser des photos",
+    "description": "XnView MP vues, convertit et organise des images dans de nombreux formats."
+  },
+  "Famatech.AdvancedIPScanner": {
+    "summary": "Trouver les appareils du réseau",
+    "description": "Advanced IP Scanner trouve des appareils sur un réseau local et peut accéder à des dossiers partagés et des ordinateurs de bureau distants."
+  },
+  "angryziber.AngryIPScanner": {
+    "summary": "Scanner des plages d’adresses IP",
+    "description": "Angry IP Scanner scanne les adresses IP et les ports à travers un réseau."
+  },
+  "Bambulab.Bambustudio": {
+    "summary": "Préparer des modèles pour la 3D",
+    "description": "Bambu Studio prépare les modèles 3D pour les imprimantes Bambu Lab et les autres imprimantes FDM."
+  },
+  "Maxon.CinebenchR23": {
+    "summary": "Tester les performances du CPU",
+    "description": "Cinebench R23 mesure les performances du processeur avec le moteur de rendu de Cinema 4D de Maxon."
+  },
+  "CPUID.CPU-Z": {
+    "summary": "Infos sur le processeur et la RAM",
+    "description": "CPU-Z rapporte des informations détaillées sur le CPU, la mémoire, la carte mère et d'autres matériels."
+  },
+  "Wagnardsoft.DisplayDriverUninstaller": {
+    "summary": "Supprimer les pilotes graphiques",
+    "description": "Display Driver Uninstaller supprime les pilotes graphiques de NVIDIA, AMD et Intel pour le dépannage."
+  },
+  "TechPowerUp.GPU-Z": {
+    "summary": "Infos sur la carte graphique",
+    "description": "GPU-Z montre des informations détaillées sur les cartes graphiques, les capteurs et les vitesses de l'horloge."
+  },
+  "gerardog.gsudo": {
+    "summary": "Exécuter des commandes en admin",
+    "description": "gsudo vous permet d'exécuter des commandes avec des privilèges élevés depuis un terminal normal."
+  },
+  "REALiX.HWiNFO": {
+    "summary": "Voir le matériel et les capteurs",
+    "description": "HWiNFO rapporte des informations matérielles détaillées et des lectures de capteurs."
+  },
+  "CPUID.HWMonitor": {
+    "summary": "Surveiller les températures PC",
+    "description": "HWMonitor affiche les températures, les tensions et les vitesses du ventilateur à partir de capteurs matériels."
+  },
+  "Malwarebytes.Malwarebytes": {
+    "summary": "Détecter les logiciels malveillants",
+    "description": "Malwarebytes scanne et supprime les logiciels malveillants, les programmes potentiellement indésirables et les menaces."
+  },
+  "MullvadVPN.MullvadVPN": {
+    "summary": "Client VPN",
+    "description": "Mullvad VPN est un client VPN axé sur la confidentialité qui utilise des numéros de compte anonymes."
+  },
+  "Insecure.Nmap": {
+    "summary": "Découverte du réseau",
+    "description": "Nmap est un outil open-source pour la découverte de réseau, la numérisation de port et l'audit de sécurité."
+  },
+  "OpenVPNTechnologies.OpenVPNConnect": {
+    "summary": "Connexion aux serveurs OpenVPN",
+    "description": "OpenVPN Connect est le client officiel des réseaux privés virtuels d'OpenVPN."
+  },
+  "Proton.ProtonVPN": {
+    "summary": "Client VPN",
+    "description": "Proton VPN est un service VPN sans logs qui protège votre vie privée en ligne avec des fonctionnalités comme Secure Core et Tor sur VPN."
+  },
+  "PuTTY.PuTTY": {
+    "summary": "Terminal SSH et série",
+    "description": "PuTTY est un client terminal pour les connexions SSH, Telnet et série."
+  },
+  "Henry++.simplewall": {
+    "summary": "Gérer l’accès réseau par appli",
+    "description": "Simplewall est une interface de pare-feu Windows permettant de contrôler l’accès au réseau de chaque application."
+  },
+  "Ultimaker.Cura": {
+    "summary": "Préparer des modèles pour la 3D",
+    "description": "Ultimaker Cura prépare les modèles pour l’impression 3D et génère le G-code."
+  },
+  "Ventoy.Ventoy": {
+    "summary": "Démarrer plusieurs ISO sur USB",
+    "description": "Ventoy crée des lecteurs USB amorçables qui peuvent contenir plusieurs fichiers ISO."
+  },
+  "WinSCP.WinSCP": {
+    "summary": "Transférer les fichiers sur SFTP",
+    "description": "WinSCP est un client graphique SFTP, FTP et SCP pour Windows."
+  },
+  "WireGuard.WireGuard": {
+    "summary": "Client VPN",
+    "description": "WireGuard est un protocole VPN avec une petite base de codes et une configuration simple."
+  },
+  "WiresharkFoundation.Wireshark": {
+    "summary": "Analyser le trafic réseau",
+    "description": "Wireshark est un analyseur de protocole réseau ouvert pour capter et inspecter le trafic réseau."
+  },
+  "ZeroTier.ZeroTierOne": {
+    "summary": "Rejoindre des réseaux virtuels",
+    "description": "ZeroTier One crée des réseaux privés virtuels entre les appareils."
+  },
+  "Jellyfin.JellyfinMediaPlayer": {
+    "summary": "Lire les médias Jellyfin",
+    "description": "Jellyfin Media Player est une application cliente pour le serveur multimédia Jelyfin, qui permet d'accéder à votre médiathèque."
+  },
+  "Jellyfin.Server": {
+    "summary": "Héberger une médiathèque",
+    "description": "Jellyfin Server est un logiciel open-source de serveur multimédia, vous permettant d'organiser et de diffuser votre médiathèque."
+  },
+  "MoonlightGameStreamingProject.Moonlight": {
+    "summary": "Jouer en streaming depuis un PC",
+    "description": "Moonlight diffuse des jeux PC d'un hôte GameStream à d'autres appareils sur votre réseau."
+  },
+  "Netbird.Netbird": {
+    "summary": "Réseau privé entre appareils",
+    "description": "NetBird est une alternative open-source comparable à Tailscale qui peut être connectée à un serveur autonome."
+  },
+  "Nextcloud.NextcloudDesktop": {
+    "summary": "Synchroniser avec Nextcloud",
+    "description": "Nextcloud Desktop est le client de bureau officiel de Nextcloud pour synchroniser et partager des fichiers."
+  },
+  "Plex.Plex": {
+    "summary": "Regarder des films et la télé",
+    "description": "Plex est un client pour la diffusion de médias depuis un serveur Plex Media."
+  },
+  "Plex.PlexMediaServer": {
+    "summary": "Héberger une médiathèque",
+    "description": "Plex Media Server organise et diffuse votre médiathèque vers les clients de Plex."
+  },
+  "LizardByte.Sunshine": {
+    "summary": "Diffuser des jeux PC à distance",
+    "description": "Sunshine est un hôte GameStream pour la diffusion de jeux PC aux clients Moonlight."
+  },
+  "Syncthing.Syncthing": {
+    "summary": "Synchroniser entre appareils",
+    "description": "Syncthing maintient les fichiers synchronisés entre les appareils sans serveur central."
+  },
+  "SyncTrayzor.SyncTrayzor": {
+    "summary": "Gérer Syncthing sous Windows",
+    "description": "SyncTrayzor affiche l’état de Syncthing et permet de gérer les dossiers depuis la zone de notification de Windows."
+  },
+  "AgileBits.1Password": {
+    "summary": "Gestionnaire de mots de passe",
+    "description": "1Password gère les mots de passe et les clés d’accès dans des coffres-forts et s’intègre au navigateur."
+  },
+  "7zip.7zip": {
+    "summary": "Compresser et extraire les fichiers",
+    "description": "7-Zip est un archiveur de fichiers open-source gratuit avec support pour de nombreux formats de compression."
+  },
+  "amir1376.ABDownloadManager": {
+    "summary": "Gérer les téléchargements",
+    "description": "AB Download Manager est un gestionnaire de téléchargement de bureau avec des files d'attente, des catégories et l'intégration du navigateur."
+  },
+  "AnyDesk.AnyDesk": {
+    "summary": "Accès au bureau à distance",
+    "description": "AnyDesk est une application de bureau à distance pour accéder aux ordinateurs sur Internet."
+  },
+  "Bitwarden.Bitwarden": {
+    "summary": "Gestionnaire de mots de passe",
+    "description": "Bitwarden est un gestionnaire de mots de passe open-source avec des coffres cryptés et une synchronisation entre les appareils."
+  },
+  "Cloudflare.Warp": {
+    "summary": "Acheminer le trafic via Cloudflare",
+    "description": "Cloudflare WARP est un client Cloudflare One qui chiffre la connexion avec le service DNS 1.1.1.1."
+  },
+  "Dropbox.Dropbox": {
+    "summary": "Stockage et synchro cloud",
+    "description": "Dropbox est un client de stockage en nuage pour synchroniser les fichiers, partager le contenu et garder les documents disponibles sur tous les appareils."
+  },
+  "ente-io.auth-desktop": {
+    "summary": "Codes de connexion à deux facteurs",
+    "description": "Ente Auth est une application d'authentification open source à deux facteurs avec sauvegardes cryptées."
+  },
+  "voidtools.Everything": {
+    "summary": "Trouver des fichiers par nom",
+    "description": "Everything indexe les noms de fichiers et de dossiers sous Windows et affiche les résultats dès la saisie."
+  },
+  "FilesCommunity.Files": {
+    "summary": "Gestionnaire de fichiers à onglets",
+    "description": "Files est un gestionnaire de fichiers Windows avec des onglets, des volets et une intégration au cloud."
+  },
+  "Google.GoogleDrive": {
+    "summary": "Stockage et synchro cloud",
+    "description": "Google Drive pour synchroniser et sauvegarder les fichiers entre votre ordinateur et Google Drive."
+  },
+  "Google.EarthPro": {
+    "summary": "Explorer les images satellitaires",
+    "description": "Google Earth Pro explore l'imagerie satellite, les cartes et le terrain 3D."
+  },
+  "Grammarly.Grammarly": {
+    "summary": "Grammaire et orthographe",
+    "description": "Grammarly vérifie l’orthographe, la grammaire et le ton pendant la saisie dans les applications Windows."
+  },
+  "Greenshot.Greenshot": {
+    "summary": "Créer et annoter des captures",
+    "description": "Greenshot capture les captures d'écran et vous permet de les annoter, de les recadrer ou de les télécharger."
+  },
+  "LIGHTNINGUK.ImgBurn": {
+    "summary": "Graver des disques et des images",
+    "description": "ImgBurn écrit et crée des images de CD, DVD et Blu-ray."
+  },
+  "Tonec.InternetDownloadManager": {
+    "summary": "Gérer les téléchargements",
+    "description": "Internet Download Manager est un gestionnaire de téléchargement pour accélérer, reprendre et programmer les téléchargements de fichiers."
+  },
+  "DominikReichl.KeePass": {
+    "summary": "Mots de passe hors ligne",
+    "description": "KeePass est un gestionnaire de mots de passe hors ligne qui stocke les identifiants dans une base de données chiffrée."
+  },
+  "KeePassXCTeam.KeePassXC": {
+    "summary": "Mots de passe hors ligne",
+    "description": "KeePassXC est un gestionnaire de mots de passe open-source qui stocke les identifiants dans une base de données hors ligne cryptée."
+  },
+  "CodeJelly.Launchy": {
+    "summary": "Lancer les applications en tapant",
+    "description": "Launchy est un lanceur de clavier qui ouvre des applications, des fichiers et des signets à partir d'une recherche rapide."
+  },
+  "LocalSend.LocalSend": {
+    "summary": "Partager des fichiers en Wi-Fi",
+    "description": "LocalSend partage des fichiers et du texte avec des périphériques voisins sur le réseau local sans compte."
+  },
+  "M2Team.NanaZip": {
+    "summary": "Compresser et extraire les fichiers",
+    "description": "NanaZip est un archiveur de fichiers pour Windows basé sur 7-Zip."
+  },
+  "NVAccess.NVDA": {
+    "summary": "Lecteur d'écran",
+    "description": "NVDA est un lecteur d’écran gratuit pour Windows destiné aux personnes aveugles ou malvoyantes."
+  },
+  "Oracle.VirtualBox": {
+    "summary": "Exécuter des machines virtuelles",
+    "description": "Oracle VirtualBox est un outil gratuit de virtualisation open-source pour les systèmes x86 et AMD64/Intel64."
+  },
+  "Parsec.Parsec": {
+    "summary": "Bureau à distance pour le jeu",
+    "description": "Parsec est une application de bureau à distance à faible latence pour la collaboration et le jeu."
+  },
+  "Giorgiotani.Peazip": {
+    "summary": "Compresser et extraire les fichiers",
+    "description": "PeaZip est un utilitaire gratuit d'archivage de fichiers open-source qui prend en charge plusieurs formats d'archives et fournit des fonctionnalités de chiffrement."
+  },
+  "Proton.ProtonAuthenticator": {
+    "summary": "Codes de connexion à deux facteurs",
+    "description": "Proton Authentificateur est une application d'authentification à deux facteurs open source de Proton."
+  },
+  "Proton.ProtonDrive": {
+    "summary": "Stockage en nuage chiffré",
+    "description": "Proton Drive est un coffre crypté suisse de bout en bout pour vos fichiers qui protège vos données."
+  },
+  "Proton.ProtonPass": {
+    "summary": "Gestionnaire de mots de passe",
+    "description": "Proton Pass est un gestionnaire de mots de passe basé sur le cloud avec un chiffrement de bout en bout et des alias de courriel uniques."
+  },
+  "qBittorrent.qBittorrent": {
+    "summary": "Téléchargements BitTorrent",
+    "description": "qBittorrent est un client open-source BitTorrent avec recherche, RSS, et pas d'annonces."
+  },
+  "Rufus.Rufus": {
+    "summary": "Créer des lecteurs USB amorçables",
+    "description": "Rufus est un utilitaire qui aide à formater et créer des lecteurs USB amorçables, tels que les clés USB ou les lecteurs de stylos."
+  },
+  "Tailscale.Tailscale": {
+    "summary": "Connecter les appareils en privé",
+    "description": "Tailscale crée un réseau de mailles privé entre vos appareils en utilisant WireGuard."
+  },
+  "TeamViewer.TeamViewer": {
+    "summary": "Assistance à distance",
+    "description": "TeamViewer est un logiciel d'accès à distance qui permet de se connecter à un autre PC et de le contrôler."
+  },
+  "CodeSector.TeraCopy": {
+    "summary": "Copier et vérifier les fichiers",
+    "description": "TeraCopy copie et déplace des fichiers volumineux avec vérification et pause et reprend le support."
+  },
+  "GlavSoft.TightVNC": {
+    "summary": "Accès au bureau à distance",
+    "description": "TightVNC est un outil de bureau à distance pour accéder à un autre ordinateur sur un réseau."
+  },
+  "Ghisler.TotalCommander": {
+    "summary": "Explorateur à deux volets",
+    "description": "Total Commander est un gestionnaire de fichiers pour Windows avec une interface à deux panneaux et des outils intégrés."
+  },
+  "JAMSoftware.TreeSize.Free": {
+    "summary": "Gros fichiers et dossiers",
+    "description": "TreeSize Free montre ce qui utilise l'espace disque sur vos disques."
+  },
+  "uvncbvba.UltraVNC": {
+    "summary": "Accès au bureau à distance",
+    "description": "UltraVNC est un outil de bureau à distance pour la visualisation et le contrôle d'un autre PC Windows."
+  },
+  "Devolutions.UniGetUI": {
+    "summary": "Gérer les paquets logiciels",
+    "description": "UniGetUI est une interface graphique pour WinGet, Chocolatey et d’autres gestionnaires de paquets en ligne de commande sous Windows."
+  },
+  "RARLab.WinRAR": {
+    "summary": "Compresser et extraire les fichiers",
+    "description": "WinRAR est un gestionnaire d'archives pour la création, la gestion et l'extraction de fichiers compressés."
+  },
+  "AutoHotkey.AutoHotkey": {
+    "summary": "Automatiser le clavier et la souris",
+    "description": "AutoHotkey est un langage de script pour automatiser les tâches, macros et raccourcis clavier de Windows."
+  },
+  "Blur009.BlurAutoClicker": {
+    "summary": "Automatiser les clics de souris",
+    "description": "BlurAutoClicker automatise les clics sous Windows grâce à des raccourcis clavier, des séquences de clics et des profils personnalisés."
+  },
+  "Klocman.BulkCrapUninstaller": {
+    "summary": "Désinstaller plusieurs applis",
+    "description": "Bulk Crap Uninstaller supprime les programmes indésirables et peut désinstaller plusieurs applications à la fois."
+  },
+  "Piriform.CCleaner": {
+    "summary": "Nettoyer les fichiers temporaires",
+    "description": "CCleaner supprime les fichiers temporaires et nettoie les traces du navigateur et du système."
+  },
+  "CrystalDewWorld.CrystalDiskInfo": {
+    "summary": "Vérifier l’état des disques",
+    "description": "CrystalDiskInfo montre la santé, la température et l'état SMART des disques durs et des SSD."
+  },
+  "CrystalDewWorld.CrystalDiskMark": {
+    "summary": "Mesurer la vitesse des disques",
+    "description": "CrystalDiskMark mesure la vitesse de lecture et d'écriture des disques durs et des SSD."
+  },
+  "Deskflow.Deskflow": {
+    "summary": "Partager une souris et un clavier",
+    "description": "Deskflow est un logiciel libre et open source KVM qui vous permet de partager un seul clavier et une seule souris sur plusieurs ordinateurs."
+  },
+  "flux.flux": {
+    "summary": "Régler la couleur de l'écran la nuit",
+    "description": "f.lux ajuste la température des couleurs de l’écran pour réduire la fatigue visuelle la nuit."
+  },
+  "Glarysoft.GlaryUtilities": {
+    "summary": "Outils de nettoyage Windows",
+    "description": "Glary Utilities regroupe les outils de nettoyage, de registre et de maintenance du système."
+  },
+  "glzr-io.glazewm": {
+    "summary": "Gestion des fenêtres en mosaïque",
+    "description": "GlazeWM est un gestionnaire de fenêtres en mosaïque pour Windows inspiré d’i3 et de Polybar."
+  },
+  "MHNexus.HxD": {
+    "summary": "Éditeur hexadécimal et de disque",
+    "description": "HxD est un éditeur hexadécimal gratuit pour afficher, modifier, parcourir et analyser des fichiers binaires."
+  },
+  "MiniTool.PartitionWizard.Free": {
+    "summary": "Gérer les partitions de disque",
+    "description": "MiniTool Partition Wizard est un gestionnaire de partitions pour redimensionner, fusionner et convertir les partitions de disque."
+  },
+  "rcmaehl.MSEdgeRedirect": {
+    "summary": "Rediriger les liens au navigateur",
+    "description": "Un outil pour rediriger les nouvelles, la recherche, les widgets, la météo et plus à votre navigateur par défaut."
+  },
+  "Guru3D.Afterburner": {
+    "summary": "Régler et surveiller le GPU",
+    "description": "MSI Afterburner est un utilitaire d'overclocking de carte graphique avec des fonctionnalités avancées."
+  },
+  "Nilesoft.Shell": {
+    "summary": "Personnaliser les menus contextuels",
+    "description": "Shell est un outil de menu contextuel élargi qui ajoute des fonctionnalités supplémentaires et des options de personnalisation au menu contextuel de Windows."
+  },
+  "TechPowerUp.NVCleanstall": {
+    "summary": "Personnaliser les pilotes NVIDIA",
+    "description": "NVCleanstall permet de personnaliser l’installation des pilotes NVIDIA en choisissant les composants à installer."
+  },
+  "xM4ddy.OFGB": {
+    "summary": "Désactiver les pubs Windows",
+    "description": "OFGB est un petit outil qui désactive les annonces Windows et suggère du contenu avec des modifications de registre."
+  },
+  "OpenRGB.OpenRGB": {
+    "summary": "Contrôle de l'éclairage RGB",
+    "description": "OpenRGB contrôle l'éclairage RGB sur les cartes mères, RAM, GPU et périphériques."
+  },
+  "Open-Shell.Open-Shell-Menu": {
+    "summary": "Menu Démarrer classique",
+    "description": "Open-Shell restaure le menu Start classique et les fonctionnalités Explorer dans Windows."
+  },
+  "Fleex255.PolicyPlus": {
+    "summary": "Modifier les politiques de Windows",
+    "description": "Policy Plus est un éditeur de politique de groupe local pour les éditions Windows qui n'ont pas l'éditeur intégré."
+  },
+  "BitSum.ProcessLasso": {
+    "summary": "Gérer les priorités du CPU",
+    "description": "Process Lasso est un outil d'optimisation et d'automatisation du système qui améliore la réactivité et la stabilité du système en ajustant les priorités du processus et les affinités du CPU."
+  },
+  "RevoUninstaller.RevoUninstaller": {
+    "summary": "Supprimer applis et résidus",
+    "description": "Revo Uninstaller supprime les programmes et les fichiers restants et les entrées de registre."
+  },
+  "WhirlwindFX.SignalRgb": {
+    "summary": "Synchroniser l’éclairage RGB",
+    "description": "SignalRGB vous permet de contrôler et de synchroniser vos appareils RGB préférés avec une application gratuite."
+  },
+  "GlennDelahoy.SnappyDriverInstallerOrigin": {
+    "summary": "Installer et actualiser les pilotes",
+    "description": "Snappy Driver Installer Origin est un outil libre et gratuit qui utilise une vaste base de données pour mettre à jour les pilotes Windows."
+  },
+  "StartIsBack.StartAllBack": {
+    "summary": "Menu Démarrer et barre des tâches",
+    "description": "StartAllBack restaure et améliore la barre des tâches Windows, le menu Démarrer, l'Explorateur de fichiers et le comportement de l'interface utilisateur shell."
+  },
+  "WinsiderSS.SystemInformer": {
+    "summary": "Voir processus et ressources",
+    "description": "System Informer est un outil de surveillance et de débogage du système pour Windows."
+  },
+  "CharlesMilette.TranslucentTB": {
+    "summary": "Barre des tâches transparente",
+    "description": "TranslucentTB ajuste la transparence de la barre des tâches Windows."
+  },
+  "WinDirStat.WinDirStat": {
+    "summary": "Visualiser l'utilisation du disque",
+    "description": "WinDirStat montre l'utilisation du disque comme une carte arborescente afin que vous puissiez trouver de grands fichiers et dossiers."
+  },
+  "WiseCleaner.WiseProgramUninstaller": {
+    "summary": "Supprimer applis et résidus",
+    "description": "Wise Program Uninstaller supprime les programmes Windows et aide à nettoyer les fichiers restants."
+  },
+  "AntibodySoftware.WizTree": {
+    "summary": "Gros fichiers et dossiers",
+    "description": "WizTree scanne les lecteurs et montre quels fichiers et dossiers utilisent le plus d'espace disque."
+  }
+}

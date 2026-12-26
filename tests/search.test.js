@@ -29,6 +29,13 @@ test('normalize lowercases text and removes diacritics', () => {
   assert.equal(normalize(undefined), '');
 });
 
+test('search matches translated text alongside English catalog terms', () => {
+  const app = { name: 'Example', summary: 'Photo editor', description: 'Crop images.' };
+  const translation = { summary: 'Éditeur photo', description: 'Recadrer des images.' };
+  const text = buildSearchText(app, 'Multimedia', translation);
+  assert.ok(matchesQuery(text, tokenize('editeur recadrer editor crop')));
+});
+
 test('tokenize splits on whitespace and drops empty tokens', () => {
   assert.deepEqual(tokenize('  Brave   Browser  '), ['brave', 'browser']);
   assert.deepEqual(tokenize(''), []);
