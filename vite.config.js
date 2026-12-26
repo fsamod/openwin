@@ -1,6 +1,8 @@
 import { createLogger, defineConfig } from 'vite';
-import appData from './src/data/apps.json';
+import { readFileSync } from 'node:fs';
 import { renderStaticCatalog } from './src/static-catalog.js';
+
+const appData = JSON.parse(readFileSync(new URL('./src/data/apps.json', import.meta.url), 'utf8'));
 
 const logger = createLogger();
 const warn = logger.warn;
