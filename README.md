@@ -5,8 +5,8 @@
 <h1 align="center">OpenWin</h1>
 
 <p align="center">
-  Choose your Windows apps and copy the winget commands, or use the optional
-  one-prompt PowerShell installer.
+  A free, open-source Ninite alternative for Windows 10 and 11. Choose your apps and copy
+  the WinGet commands, or use the optional one-prompt PowerShell installer.
 </p>
 
 <p align="center">
@@ -37,6 +37,12 @@ Use **Share selection** to send someone the same app list. The picker has 272 ap
   <p><img src="docs/screenshot-mobile.png" width="390" alt="OpenWin catalog on mobile with search, quick picks, and a scrollable category filter" /></p>
   <p><img src="docs/screenshot-installer.png" alt="Generated winget commands with the installer script option, Share selection, and copy controls" /></p>
 </details>
+
+## Guides
+
+- [Windows app catalog](https://fsamod.github.io/openwin/catalog.html)
+- [Install multiple Windows apps with WinGet](https://fsamod.github.io/openwin/install-multiple-apps.html)
+- [Fresh Windows PC setup checklist](https://fsamod.github.io/openwin/windows-setup.html)
 
 ## Run locally
 
