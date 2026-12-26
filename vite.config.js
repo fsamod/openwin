@@ -1,4 +1,6 @@
 import { createLogger, defineConfig } from 'vite';
+import appData from './src/data/apps.json';
+import { renderStaticCatalog } from './src/static-catalog.js';
 
 const logger = createLogger();
 const warn = logger.warn;
@@ -51,7 +53,16 @@ export default defineConfig({
   base: './',
   publicDir: 'public',
   customLogger: logger,
-  plugins: [contentSecurityPolicyPlugin()],
+  plugins: [
+    {
+      name: 'openwin-static-catalog',
+      transformIndexHtml(html) {
+        return html.replace('<div id="catalog-list"></div>',
+          () => `<div id="catalog-list">${renderStaticCatalog(appData)}</div>`);
+      }
+    },
+    contentSecurityPolicyPlugin()
+  ],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
@@ -60,6 +71,9 @@ export default defineConfig({
       input: {
         main: 'index.html',
         why: 'why.html',
+        catalog: 'catalog.html',
+        installGuide: 'install-multiple-apps.html',
+        windowsSetup: 'windows-setup.html',
         privacy: 'privacy.html',
         security: 'security.html',
         contact: 'contact.html',
