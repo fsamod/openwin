@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#111318" />
+    <script src="./theme-init.js"></script>
+    <meta
+      name="description"
+      content="Set up a fresh Windows PC with a practical app checklist for everyday use, development, gaming or school. Use OpenWin’s free WinGet picker when ready."
+    />
+    <link rel="canonical" href="https://fsamod.github.io/openwin/windows-setup.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenWin" />
+    <meta property="og:title" content="Fresh Windows PC Setup Checklist | OpenWin" />
+    <meta
+      property="og:description"
+      content="Set up a fresh Windows PC with a practical app checklist for everyday use, development, gaming or school. Use OpenWin’s free WinGet picker when ready."
+    />
+    <meta property="og:url" content="https://fsamod.github.io/openwin/windows-setup.html" />
+    <meta property="og:image" content="https://fsamod.github.io/openwin/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fresh Windows PC Setup Checklist | OpenWin" />
+    <meta
+      name="twitter:description"
+      content="Set up a fresh Windows PC with a practical app checklist for everyday use, development, gaming or school. Use OpenWin’s free WinGet picker when ready."
+    />
+    <meta name="twitter:image" content="https://fsamod.github.io/openwin/og-image.png" />
+    <title>Fresh Windows PC Setup Checklist | OpenWin</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header page-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="OpenWin home">
+          <img class="brand-mark" src="./brand-mark.png" alt="" width="29" height="29" />
+          <span class="brand-name">OpenWin</span>
+        </a>
+        <nav class="site-nav page-nav" aria-label="Primary navigation">
+          <a href="./">Apps</a>
+          <a href="./why.html">Why OpenWin</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./security.html">Security</a>
+          <a href="./contact.html">Contact</a>
+          <a href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"></path>
+            </svg>
+          </button>
+      </div>
+    </header>
+
+    <main id="main" class="page-main">
+      <div class="container">
+        <article class="prose">
+          <p class="page-kicker">Windows setup</p>
+          <h1 class="page-title">Fresh Windows PC setup checklist</h1>
+          <p class="page-lede">After reinstalling Windows or setting up a new PC, install only the software you actually need. Use this checklist to get started.</p>
+          <h2>Start with Windows itself</h2>
+          <ul><li>Complete Windows Update and restart when needed.</li><li>Check for device drivers using Windows Update or your hardware manufacturer.</li><li>Check that WinGet is available with <code>winget --version</code>.</li><li>Restore important files from your own backups.</li></ul>
+          <h2>Everyday essentials</h2>
+          <p>A web browser, archive manager, media player, document reader and file search tool are a practical starting point. OpenWin’s fresh-PC quick pick includes Chrome, 7-Zip, VLC, Adobe Acrobat Reader, Notepad++, Everything and PowerToys. Remove anything you do not need.</p>
+          <h2>Developer setup</h2>
+          <p>Consider Git and a code editor first. Add Node.js, Python or Docker only if your projects require them. Docker Desktop may also require additional Windows features and compatible hardware.</p>
+          <h2>Gaming setup</h2>
+          <p>Install the launchers for the stores where you actually own games, along with any communication software you use. OpenWin’s gaming quick pick includes Steam, Epic Games Launcher, GOG Galaxy and other launchers. The games themselves are installed separately.</p>
+          <h2>Student setup</h2>
+          <p>Consider LibreOffice for documents, Zotero for references, Obsidian for notes and a PDF reader. Check whether your school or university requires specific conferencing or productivity apps.</p>
+          <h2>Install your chosen apps together</h2>
+          <p>Open the <a href="./#picker">free OpenWin app picker</a> and choose the relevant quick pick, then add or remove apps. Review the generated WinGet commands before running them. <a href="./install-multiple-apps.html">Read the full installation guide</a>.</p>
+          <p>OpenWin is not a Windows updater or driver manager. You still need to perform system maintenance yourself.</p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-legal">
+        <div class="container legal-inner">
+          <nav class="legal-links" aria-label="Footer navigation">
+            <a href="./">Apps</a>
+            <a href="./why.html">Why OpenWin</a>
+            <a href="./catalog.html">Catalog</a>
+            <a href="./install-multiple-apps.html">Install guide</a>
+            <a href="./windows-setup.html">Windows setup</a>
+            <a href="./privacy.html">Privacy</a>
+            <a href="./security.html">Security</a>
+            <a href="./contact.html">Contact</a>
+            <a href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a
+              href="https://github.com/fsamod/openwin/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+              >MIT License</a
+            >
+          </nav>
+          <p>&copy; 2026 OpenWin. Not affiliated with Microsoft, Ninite, or any app publisher.</p>
+          <p class="footer-note">
+            These information pages are currently available in English only. The app picker
+            supports English and German.
+          </p>
+          <p class="footer-signature">from mars by fsamod</p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="./src/theme.js"></script>
+  </body>
+</html>
