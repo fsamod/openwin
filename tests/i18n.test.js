@@ -1,39 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { detectLanguage } from '../src/i18n.js';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const localesDir = path.join(projectRoot, 'src', 'locales');
-const english = JSON.parse(readFileSync(path.join(localesDir, 'en.json'), 'utf8'));
-const german = JSON.parse(readFileSync(path.join(localesDir, 'de.json'), 'utf8'));
-
-const locales = { en: english, de: german };
+const locales = Object.fromEntries(
+  readdirSync(localesDir).filter((file) => file.endsWith('.json')).map((file) => [
+    path.basename(file, '.json'),
+    JSON.parse(readFileSync(path.join(localesDir, file), 'utf8'))
+  ])
+);
+const english = locales.en;
 
 function placeholders(value) {
   return [...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
 }
 
-test('every locale covers the English key set exactly', () => {
-  for (const key of Object.keys(english)) {
-    assert.equal(typeof english[key], 'string', `${key} maps to a string`);
-    assert.ok(english[key].trim().length > 0, `${key} is not empty`);
-  }
-
-  for (const key of Object.keys(german)) {
-    assert.ok(key in english, `de has key not present in en: ${key}`);
-  }
-
-  for (const key of Object.keys(english)) {
-    assert.ok(key in german, `de is missing key: ${key}`);
-    assert.ok(german[key].trim().length > 0, `de key is empty: ${key}`);
+test('the language menu lists every locale', () => {
+  const html = readFileSync(path.join(projectRoot, 'index.html'), 'utf8');
+  const codes = [...html.matchAll(/<option value="(\w+)" lang="/g)].map((match) => match[1]);
+  assert.deepEqual(codes.sort(), Object.keys(locales).sort());
+  for (const code of codes) {
+    assert.equal(detectLanguage([code]), code);
   }
 });
 
-test('translated values keep the same placeholders as English', () => {
-  for (const key of Object.keys(english)) {
-    assert.deepEqual(placeholders(german[key]), placeholders(english[key]), `placeholder mismatch: ${key}`);
+test('automatic language follows browser preference order and falls back to English', () => {
+  assert.equal(detectLanguage(['tr-TR', 'en-US']), 'tr');
+  assert.equal(detectLanguage(['ko-KR', 'es-MX', 'it']), 'es');
+  assert.equal(detectLanguage(['ko-KR']), 'en');
+  assert.equal(detectLanguage([]), 'en');
+});
+
+test('every locale covers the English keys and placeholders', () => {
+  for (const [code, strings] of Object.entries(locales)) {
+    assert.deepEqual(Object.keys(strings).sort(), Object.keys(english).sort(), code);
+    for (const [key, value] of Object.entries(strings)) {
+      assert.ok(value.trim().length > 0, `${code} has an empty value for ${key}`);
+      assert.deepEqual(placeholders(value), placeholders(english[key]), `${code}: ${key}`);
+    }
   }
 });
 

@@ -1,7 +1,11 @@
-import en from './locales/en.json';
-import de from './locales/de.json';
+import en from './locales/en.json' with { type: 'json' };
+import de from './locales/de.json' with { type: 'json' };
+import es from './locales/es.json' with { type: 'json' };
+import fr from './locales/fr.json' with { type: 'json' };
+import it from './locales/it.json' with { type: 'json' };
+import tr from './locales/tr.json' with { type: 'json' };
 
-const LOCALES = { en, de };
+const LOCALES = { en, de, es, fr, it, tr };
 const STORAGE_KEY = 'openwin-lang-v1';
 const DEFAULT_LANGUAGE = 'en';
 
@@ -16,23 +20,10 @@ function readStoredLanguage() {
   }
 }
 
-function detectLanguage() {
-  const stored = readStoredLanguage();
-  if (stored && LOCALES[stored]) {
-    return stored;
-  }
-
-  const preferred = navigator.languages || [navigator.language];
-  for (const tag of preferred) {
-    if (!tag) {
-      continue;
-    }
-    const lower = String(tag).toLowerCase();
-    const base = lower.split('-')[0];
-    if (LOCALES[lower]) {
-      return lower;
-    }
-    if (LOCALES[base]) {
+export function detectLanguage(preferences) {
+  for (const tag of preferences) {
+    const base = tag.toLowerCase().split('-')[0];
+    if (Object.hasOwn(LOCALES, base)) {
       return base;
     }
   }
@@ -83,31 +74,34 @@ export function onLanguageChange(listener) {
   listeners.add(listener);
 }
 
-export function setLanguage(code) {
-  if (!LOCALES[code] || code === current) {
-    return;
-  }
-
-  current = code;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, code);
-  } catch {
-  }
-
-  applyStaticTranslations();
-  for (const listener of listeners) {
-    listener();
-  }
-}
-
 export function initI18n(languageSelect) {
-  current = detectLanguage();
-  applyStaticTranslations();
+  const stored = readStoredLanguage();
+  languageSelect.value = Object.hasOwn(LOCALES, stored) ? stored : 'auto';
 
-  if (languageSelect) {
-    languageSelect.value = current;
-    languageSelect.addEventListener('change', () => {
-      setLanguage(languageSelect.value);
-    });
+  function applyLanguage() {
+    const code = languageSelect.value;
+    const detected = detectLanguage(navigator.languages || [navigator.language]);
+    current = code === 'auto' ? detected : code;
+    applyStaticTranslations();
+    languageSelect.options[0].textContent = `${t('language.auto')} (${detected.toUpperCase()})`;
+    languageSelect.querySelector('optgroup').label = t('language.ai');
+    for (const listener of listeners) {
+      listener();
+    }
   }
+
+  applyLanguage();
+  languageSelect.addEventListener('change', () => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, languageSelect.value);
+    } catch {
+    }
+    applyLanguage();
+  });
+
+  window.addEventListener('languagechange', () => {
+    if (languageSelect.value === 'auto') {
+      applyLanguage();
+    }
+  });
 }

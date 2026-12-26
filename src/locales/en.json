@@ -8,6 +8,7 @@
   "picker.heading": "OpenWin Windows app picker",
   "search.label": "Search apps",
   "search.placeholder": "App name or publisher",
+  "language.ai": "AI translations",
   "filter.label": "Filter by category",
   "filter.all": "All categories",
   "preset.label": "Quick picks",
@@ -111,5 +112,19 @@
   "filter.heading": "Categories",
   "status.stickyCopied": "Copied to clipboard",
   "theme.light": "Switch to light theme",
-  "theme.dark": "Switch to dark theme"
+  "theme.dark": "Switch to dark theme",
+  "language.auto": "Automatic",
+  "language.note": "All interface translations except English and German were made with AI.",
+  "nav.primary": "Primary navigation",
+  "category.browsers": "Web Browsers",
+  "category.communications": "Communications",
+  "category.development": "Development",
+  "category.documents": "Documents",
+  "category.games": "Games",
+  "category.microsoft": "Microsoft Tools",
+  "category.multimedia": "Multimedia",
+  "category.pro": "Pro Tools",
+  "category.selfhosted": "Self-hosted",
+  "category.utilities": "Utilities",
+  "category.system": "System Utilities"
 }

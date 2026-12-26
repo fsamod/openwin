@@ -78,7 +78,7 @@
           <img class="brand-mark" src="./brand-mark.png" alt="" width="34" height="34" />
           <span class="brand-name">OpenWin</span>
         </a>
-        <nav class="site-nav" aria-label="Primary navigation">
+        <nav class="site-nav" data-i18n-aria-label="nav.primary" aria-label="Primary navigation">
           <a href="#picker" data-i18n="nav.apps">Apps</a>
           <a href="#install" data-i18n="nav.commands">Installer</a>
           <a href="./why.html" data-i18n="nav.about">About</a>
@@ -86,10 +86,20 @@
         <div class="header-controls">
           <a class="source-link" href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-up-right" /></svg></a>
           <label class="visually-hidden" for="languageSelect" data-i18n="language.label">Language</label>
-          <select id="languageSelect" class="language-select">
-            <option value="en" lang="en">EN</option>
-            <option value="de" lang="de">DE</option>
-          </select>
+          <div class="language-picker">
+            <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#globe" /></svg>
+            <select id="languageSelect" class="language-select" aria-describedby="translationNote">
+              <option value="auto">Automatic</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="en" lang="en">English</option>
+              <optgroup label="AI translations">
+                <option value="es" lang="es">Español</option>
+                <option value="fr" lang="fr">Français</option>
+                <option value="it" lang="it">Italiano</option>
+                <option value="tr" lang="tr">Türkçe</option>
+              </optgroup>
+            </select>
+          </div>
           <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme">
             <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -358,7 +368,7 @@
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand">
-          <a class="brand" href="./index.html" aria-label="OpenWin home">
+          <a class="brand" href="./index.html" data-i18n-aria-label="brand.aria" aria-label="OpenWin home">
             <img class="brand-mark" src="./brand-mark.png" alt="" width="34" height="34" />
             <span class="brand-name">OpenWin</span>
           </a>
@@ -367,6 +377,7 @@
 
         <section class="footer-catalog" aria-labelledby="footerCatalogHeading">
           <h2 id="footerCatalogHeading" data-i18n="footer.catalogHeading">The catalog</h2>
+          <p id="translationNote" data-i18n="language.note">All interface translations except English and German were made with AI.</p>
           <p id="catalogFootnote">Browse curated Windows apps by category and generate readable WinGet installation commands.</p>
           <p class="footer-links"><a href="./catalog.html" data-i18n="footer.browseCatalog">Browse the full app catalog</a></p>
           <p class="footer-links">

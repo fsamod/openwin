@@ -7,7 +7,7 @@ import { buildInstallerScript } from './installer-script.js';
 import { tokenizePowerShell } from './highlight.js';
 import { countLabel, getLanguage, initI18n, t, onLanguageChange } from './i18n.js';
 import { buildReportUrl } from './report.js';
-import { buildSearchText, matchesQuery, tokenize } from './search.js';
+import { buildSearchText, matchesQuery, normalize, tokenize } from './search.js';
 import { buildAppsHash, parseAppsHash } from './share.js';
 import { getTheme } from './theme.js';
 
@@ -52,7 +52,10 @@ const apps = rawApps.filter((app) => {
 });
 
 const byId = new Map(apps.map((app) => [app.id, app]));
-const categoryNames = new Map(categories.map((category) => [category.id, category.name]));
+function categoryLabel(id) {
+  return t(`category.${id}`);
+}
+
 const categoryCounts = new Map(
   categories.map((category) => [
     category.id,
@@ -259,7 +262,10 @@ function renderCatalog() {
     section.id = `category-${category.id}`;
 
     const heading = document.createElement('h2');
-    heading.append(createUiIcon(categoryIcons[category.id] ?? 'layout-grid'), category.name);
+    const label = document.createElement('span');
+    label.dataset.i18n = `category.${category.id}`;
+    label.textContent = categoryLabel(category.id);
+    heading.append(createUiIcon(categoryIcons[category.id] ?? 'layout-grid'), label);
 
     const count = document.createElement('span');
     count.className = 'cat-count';
@@ -328,7 +334,7 @@ function renderCategoryRail() {
     fragment.append(
       createCategoryChip(
         category.id,
-        category.name,
+        categoryLabel(category.id),
         categoryCounts.get(category.id) || 0,
         activeId
       )
@@ -363,7 +369,7 @@ function clearSelectionStatus() {
 
 function updateSelectionTools() {
   const categoryId = elements.categorySelect.value;
-  const categoryName = categoryId ? categoryNames.get(categoryId) : '';
+  const categoryName = categoryId ? categoryLabel(categoryId) : '';
   const hasSearch = tokenize(elements.searchInput.value).length > 0;
 
   elements.selectAllBtn.disabled = visibleRecords().length === 0;
@@ -634,10 +640,12 @@ function applyFilter() {
       continue;
     }
 
+    const categoryText = normalize(categoryLabel(state.id));
+    const appTokens = tokens.filter((token) => !categoryText.includes(token));
     let categoryMatches = 0;
 
     for (const record of state.records) {
-      const isMatch = matchesQuery(record.searchText, tokens);
+      const isMatch = matchesQuery(record.searchText, appTokens);
       record.row.hidden = !isMatch;
       if (isMatch) {
         categoryMatches += 1;
@@ -693,7 +701,7 @@ function openDetails(app) {
   elements.dialogPreview.textContent = app.preview ? t('dialog.preview') : '';
   elements.dialogDesc.textContent = app.description;
   elements.dialogId.textContent = app.id;
-  elements.dialogCategory.textContent = categoryNames.get(app.category) || app.category;
+  elements.dialogCategory.textContent = categoryLabel(app.category);
   const verified = catalogVerifiedLabel();
   elements.dialogVerified.textContent = verified;
   elements.dialogReport.href = buildReportUrl(app, verified);
@@ -814,6 +822,7 @@ function initializeLanguage() {
     if (activeDialogId) {
       const app = byId.get(activeDialogId);
       if (app) {
+        elements.dialogCategory.textContent = categoryLabel(app.category);
         const verified = catalogVerifiedLabel();
         elements.dialogVerified.textContent = verified;
         elements.dialogReport.href = buildReportUrl(app, verified);
@@ -910,7 +919,8 @@ function initializeSearch() {
   for (const category of categories) {
     const option = document.createElement('option');
     option.value = category.id;
-    option.textContent = category.name;
+    option.dataset.i18n = `category.${category.id}`;
+    option.textContent = categoryLabel(category.id);
     elements.categorySelect.append(option);
   }
 
