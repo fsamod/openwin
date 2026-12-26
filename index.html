@@ -13,10 +13,6 @@
       name="description"
       content="Free, open-source Windows app picker and Ninite alternative. Choose from 272 curated apps and copy the winget commands, or use the optional PowerShell installer. No bloat, no tracking."
     />
-    <meta
-      name="keywords"
-      content="winget, windows package manager, ninite alternative, app installer, windows setup, batch installer, open source, winget install"
-    />
     <link rel="canonical" href="https://fsamod.github.io/openwin/" />
     <meta property="og:title" content="OpenWin - Free, Open-Source Windows App Picker &amp; Ninite Alternative" />
     <meta
@@ -37,12 +33,15 @@
       content="Pick from 272 curated Windows apps and copy visible winget commands, or use the optional silent PowerShell installer. Free and open source."
     />
     <meta name="twitter:image" content="https://fsamod.github.io/openwin/og-image.png" />
-    <title>OpenWin - Install your Windows apps at once | Open-Source Ninite Alternative</title>
+    <title>OpenWin: Free Windows App Installer &amp; Ninite Alternative</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "OpenWin",
+      "alternateName": "OpenWin by fsamod",
+      "isAccessibleForFree": true,
+      "license": "https://github.com/fsamod/openwin/blob/main/LICENSE",
       "url": "https://fsamod.github.io/openwin/",
       "description": "A compact, Ninite-style Windows app picker that writes visible winget commands or an optional silent PowerShell installer.",
       "applicationCategory": "UtilitiesApplication",
@@ -75,7 +74,7 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="./index.html" data-i18n-aria-label="brand.aria" aria-label="OpenWin home">
+        <a class="brand" href="./" data-i18n-aria-label="brand.aria" aria-label="OpenWin home">
           <img class="brand-mark" src="./brand-mark.png" alt="" width="34" height="34" />
           <span class="brand-name">OpenWin</span>
         </a>
@@ -107,7 +106,7 @@
     <main>
       <section class="picker" id="picker" aria-labelledby="pickerHeading" tabindex="-1">
         <div class="container">
-          <h1 id="pickerHeading" class="section-heading picker-heading" data-i18n="picker.heading">App catalog</h1>
+          <h1 id="pickerHeading" class="section-heading picker-heading" data-i18n="picker.heading">OpenWin Windows app picker</h1>
           <div class="picker-workspace">
             <div class="picker-tools">
               <div class="search-tool">
@@ -368,7 +367,8 @@
 
         <section class="footer-catalog" aria-labelledby="footerCatalogHeading">
           <h2 id="footerCatalogHeading" data-i18n="footer.catalogHeading">The catalog</h2>
-          <p id="catalogFootnote"></p>
+          <p id="catalogFootnote">Browse curated Windows apps by category and generate readable WinGet installation commands.</p>
+          <p class="footer-links"><a href="./catalog.html" data-i18n="footer.browseCatalog">Browse the full app catalog</a></p>
           <p class="footer-links">
             <a href="https://github.com/fsamod/openwin" data-i18n="footer.viewSource" target="_blank" rel="noopener noreferrer"
               >View source</a
@@ -393,6 +393,8 @@
             <a href="#picker" data-i18n="nav.apps">Apps</a>
             <a href="#install" data-i18n="nav.commands">Installer</a>
             <a href="./why.html" data-i18n="footer.why">Why OpenWin</a>
+            <a href="./install-multiple-apps.html" data-i18n="footer.installGuide">Install multiple apps</a>
+            <a href="./windows-setup.html" data-i18n="footer.setupGuide">Fresh Windows setup</a>
             <a href="./privacy.html" data-i18n="footer.privacy">Privacy</a>
             <a href="./security.html" data-i18n="footer.security">Security</a>
             <a href="./contact.html" data-i18n="footer.contact">Contact</a>
