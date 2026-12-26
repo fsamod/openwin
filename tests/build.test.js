@@ -16,12 +16,15 @@ test('Vite builds every page and uses a modern target', () => {
   const inputs = config.build.rollupOptions.input;
 
   assert.deepEqual(Object.keys(inputs).sort(), [
+    'catalog',
     'contact',
+    'installGuide',
     'main',
     'notFound',
     'privacy',
     'security',
-    'why'
+    'why',
+    'windowsSetup'
   ]);
   assert.equal(config.build.target, 'es2022');
   assert.equal(config.base, './');
@@ -56,4 +59,12 @@ test('the project requires a supported Node.js version and current Vite', () => 
   assert.match(packageJson.engines.node, />=22\.12\.0/);
   assert.match(packageJson.devDependencies.vite, /^\^8\./);
   assert.equal(packageJson.scripts.check, 'npm test && npm run build');
+});
+
+test('catalog HTML is prerendered by the Vite plugin', () => {
+  const plugin = config.plugins.find((entry) => entry.name === 'openwin-static-catalog');
+  const html = plugin.transformIndexHtml('<div id="catalog-list"></div>');
+  assert.match(html, /Google\.Chrome/);
+  assert.equal((html.match(/<li>/g) || []).length, 272);
+  assert.equal(plugin.transformIndexHtml('<main>Other page</main>'), '<main>Other page</main>');
 });
