@@ -200,30 +200,29 @@ function createAppRow(app, index) {
   const checkbox = document.createElement('input');
   checkbox.type = 'checkbox';
   checkbox.className = 'app-check';
-  checkbox.id = `app-check-${index}`;
+  checkbox.setAttribute('aria-label', app.name);
   checkbox.dataset.id = app.id;
 
   const label = document.createElement('label');
-  label.className = 'app-main';
-  label.htmlFor = checkbox.id;
-  label.title = app.name;
+  label.className = 'app-select';
+  label.append(checkbox);
 
   const name = document.createElement('span');
   name.className = 'app-name';
   name.textContent = app.name;
 
-  const publisher = document.createElement('span');
-  publisher.className = 'app-publisher';
-  publisher.textContent = app.publisher;
+  const summary = document.createElement('span');
+  summary.className = 'app-summary';
+  summary.id = `app-summary-${index}`;
+  summary.textContent = app.summary;
 
   const title = document.createElement('span');
   title.className = 'app-title';
   title.append(name);
 
-  const description = document.createElement('span');
-  description.className = 'app-identity';
-  description.append(title, publisher);
-  label.append(createIcon(app, 'icon-wrap'), description);
+  const identity = document.createElement('span');
+  identity.className = 'app-identity';
+  identity.append(title, summary);
 
   if (app.preview && !/\bbeta\b/i.test(app.name)) {
     const badge = document.createElement('span');
@@ -242,9 +241,10 @@ function createAppRow(app, index) {
   info.setAttribute('aria-label', detailsLabel);
   info.title = detailsLabel;
 
-  info.append(createUiIcon('chevron-right'));
+  info.setAttribute('aria-describedby', summary.id);
+  info.append(createIcon(app, 'icon-wrap'), identity, createUiIcon('chevron-right'));
 
-  row.append(checkbox, label, info);
+  row.append(label, info);
   checkboxById.set(app.id, checkbox);
   return row;
 }

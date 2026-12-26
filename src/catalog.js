@@ -13,6 +13,7 @@ export function isValidApp(app, categoryIds) {
       SAFE_PACKAGE_ID.test(app.id) &&
       isNonEmptyString(app.name) &&
       isNonEmptyString(app.publisher) &&
+      isNonEmptyString(app.summary) &&
       isNonEmptyString(app.description) &&
       typeof app.homepage === 'string' &&
       typeof app.icon === 'string' &&

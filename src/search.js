@@ -15,6 +15,7 @@ export function buildSearchText(app, categoryName) {
       app.name,
       app.publisher,
       app.id,
+      app.summary,
       app.description,
       categoryName,
       app.source === 'msstore' ? 'microsoft store msstore' : 'winget',

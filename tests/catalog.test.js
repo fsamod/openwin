@@ -48,6 +48,7 @@ test('catalog validation rejects unsafe or incomplete entries', () => {
     id: 'Example.App',
     name: 'Example',
     publisher: 'Example',
+    summary: 'Example tool',
     description: 'An example app.',
     homepage: 'https://example.com/',
     category: 'utilities',
@@ -77,6 +78,7 @@ test('safe URL validation accepts HTTP and HTTPS only', () => {
 
 test('catalog descriptions stay short and factual', () => {
   for (const app of catalog.apps) {
+    assert.ok(app.summary.length <= 36, `${app.id} summary is too long`);
     assert.ok(
       app.description.length <= 220,
       `${app.id} description is ${app.description.length} characters`

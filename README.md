@@ -61,7 +61,7 @@ Open `http://localhost:5173`.
 
 ## Catalog
 
-The list lives in [`src/data/apps.json`](src/data/apps.json). Each entry has a package ID, name, publisher, description, homepage, category, source, and icon. `preview: true` marks beta or preview releases. Icons are in `public/icons/`.
+The list lives in [`src/data/apps.json`](src/data/apps.json). Each entry has a package ID, name, publisher, summary, description, homepage, category, source, and icon. `preview: true` marks beta or preview releases. Icons are in `public/icons/`.
 
 Package IDs were last checked against winget 1.29.380 on 23 November 2026. Rockstar Games Launcher was checked against winget 1.30.320 on 19 December 2026. The check date appears in the picker footnote and every app details dialog, which also links to a pre-filled issue report for broken packages. To check one yourself:
 

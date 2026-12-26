@@ -41,13 +41,14 @@ test('buildSearchText includes name, publisher, package ID, description, and cat
       id: 'Example.App',
       name: 'Example',
       publisher: 'Example Corp',
+      summary: 'Photo editor',
       description: 'A small example application.',
       source: 'winget'
     },
     'Utilities'
   );
 
-  for (const value of ['example', 'example corp', 'example.app', 'small example', 'utilities', 'winget']) {
+  for (const value of ['example', 'example corp', 'example.app', 'photo editor', 'small example', 'utilities', 'winget']) {
     assert.ok(text.includes(value), `search text includes ${value}`);
   }
 });
