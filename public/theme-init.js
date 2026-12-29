@@ -12,7 +12,7 @@
   }
 
   if (!theme) {
-    theme = 'dark';
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
   root.dataset.theme = theme;

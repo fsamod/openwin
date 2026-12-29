@@ -1,7 +1,9 @@
 const STORAGE_KEY = 'openwin-theme-v1';
 const root = document.documentElement;
+const systemScheme = window.matchMedia('(prefers-color-scheme: dark)');
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+let preference = readStoredTheme();
 let activeTransition = null;
 let themeIntent = null;
 let themeGeneration = 0;
@@ -29,8 +31,14 @@ export function applyTheme(theme, { persist = false } = {}) {
   }
 
   if (persist) {
+    // Switching back to the system color resumes automatic updates.
+    preference = next === systemTheme() ? null : next;
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      if (preference) {
+        window.localStorage.setItem(STORAGE_KEY, preference);
+      } else {
+        window.localStorage.removeItem(STORAGE_KEY);
+      }
     } catch (error) {
     }
   }
@@ -87,12 +95,16 @@ export function toggleTheme() {
   }
 }
 
-function initTheme() {
-  const stored = readStoredTheme();
-  applyTheme(stored ?? 'dark');
+function systemTheme() {
+  return systemScheme.matches ? 'dark' : 'light';
 }
 
-initTheme();
+applyTheme(preference ?? systemTheme());
+systemScheme.addEventListener('change', () => {
+  if (!preference && !themeIntent) {
+    applyTheme(systemTheme());
+  }
+});
 
 const toggleButton = document.querySelector('#themeToggle');
 

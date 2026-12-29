@@ -64,6 +64,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/picker.css" />
   </head>
   <body>
     <a class="skip-link" href="#picker" data-i18n="skip.link">Skip to the app picker</a>
@@ -78,16 +79,23 @@
           <img class="brand-mark" src="./brand-mark.png" alt="" width="34" height="34" />
           <span class="brand-name">OpenWin</span>
         </a>
-        <nav class="site-nav" data-i18n-aria-label="nav.primary" aria-label="Primary navigation">
-          <a href="#picker" data-i18n="nav.apps">Apps</a>
-          <a href="#install" data-i18n="nav.commands">Installer</a>
-          <a href="./why.html" data-i18n="nav.about">About</a>
-        </nav>
+        <div class="search-field" role="search">
+          <label class="visually-hidden" for="searchInput" data-i18n="search.label">Search apps</label>
+          <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#search" /></svg>
+          <input id="searchInput" type="search" placeholder="Search apps"
+            autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-describedby="resultCount" />
+          <kbd aria-hidden="true">/</kbd>
+        </div>
         <div class="header-controls">
-          <a class="source-link" href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-up-right" /></svg></a>
+          <nav class="site-nav" data-i18n-aria-label="nav.primary" aria-label="Primary navigation">
+            <a href="#install" data-i18n="nav.commands">Installer</a>
+            <a href="./why.html" data-i18n="nav.about">About</a>
+            <a href="https://github.com/fsamod/openwin" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
           <label class="visually-hidden" for="languageSelect" data-i18n="language.label">Language</label>
           <div class="language-picker">
             <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#globe" /></svg>
+            <span id="languageCode" aria-hidden="true">EN</span>
             <select id="languageSelect" class="language-select" aria-describedby="translationNote">
               <option value="auto">Automatic</option>
               <option value="de" lang="de">Deutsch</option>
@@ -115,47 +123,34 @@
 
     <main>
       <section class="picker" id="picker" aria-labelledby="pickerHeading" tabindex="-1">
+        <div class="picker-intro">
+          <div class="container">
+            <h1 id="pickerHeading" data-i18n="picker.heading">Install Windows apps with WinGet</h1>
+            <div class="quick-picks">
+              <h2 id="presetHeading" data-i18n="preset.label">Quick picks</h2>
+              <div id="presetBar" role="group" aria-labelledby="presetHeading"></div>
+            </div>
+          </div>
+        </div>
         <div class="container">
-          <h1 id="pickerHeading" class="section-heading picker-heading" data-i18n="picker.heading">OpenWin Windows app picker</h1>
-          <div class="picker-workspace">
-            <div class="picker-tools">
-              <div class="search-tool">
-                <label class="search-label" for="searchInput" data-i18n="search.label">Search apps</label>
-                <div class="search-field">
-                  <svg class="ui-icon search-icon" aria-hidden="true"><use href="./icons/ui.svg#search" /></svg>
-                  <input id="searchInput" type="search" placeholder="App name or publisher"
-                    autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-describedby="resultCount" />
-                  <kbd aria-hidden="true">/</kbd>
-                </div>
-              </div>
-              <div class="preset-bar" id="presetBar" role="group" data-i18n-aria-label="preset.label" aria-label="Quick picks">
-                <span class="preset-label" data-i18n="preset.label">Quick picks</span>
+          <div id="catalog">
+            <div class="filters">
+              <h2 class="section-heading"><span aria-hidden="true">1. </span><span data-i18n="install.step1.title">Pick your apps</span></h2>
+              <select id="categorySelect" data-i18n-aria-label="filter.label" aria-label="Filter by category">
+                <option value="" data-i18n="filter.all">All categories</option>
+              </select>
+              <div class="selection-tools">
+                <button id="selectAllBtn" type="button">Select all shown</button>
+                <button id="clearSelectionBtn" type="button" data-i18n="selection.clear" disabled>Clear selection</button>
               </div>
             </div>
-            <div class="catalog-layout">
-              <aside class="catalog-sidebar">
-                <p class="sidebar-title" data-i18n="filter.heading">Categories</p>
-                <select id="categorySelect" class="visually-hidden" tabindex="-1" aria-hidden="true">
-                  <option value="" data-i18n="filter.all">All categories</option>
-                </select>
-                <div id="categoryRail" class="category-rail" role="group" data-i18n-aria-label="filter.label" aria-label="Filter by category"></div>
-              </aside>
-              <div class="catalog-results">
-                <div class="selection-toolbar">
-                  <p id="resultCount" class="result-count" aria-live="polite" aria-atomic="true">272 apps</p>
-                  <div class="selection-tools">
-                    <button id="selectAllBtn" class="text-button" type="button" data-i18n="selection.selectAll">Select all shown</button>
-                    <button id="clearSelectionBtn" class="text-button" type="button" data-i18n="selection.clear" disabled>Clear selection</button>
-                  </div>
-                  <p id="selectionStatus" class="selection-status" role="status" aria-live="polite"></p>
-                </div>
-                <div id="categoryColumns" class="category-columns"></div>
-                <div id="emptyState" class="empty-state" hidden>
-                  <p id="emptyMessage" class="empty-title" data-i18n="empty.title">No apps match your search.</p>
-                  <p class="empty-copy" data-i18n="empty.copy">Try a different name, publisher, package ID, description, or category.</p>
-                  <button id="clearSearch" class="button button-secondary" type="button" data-i18n="empty.clear">Clear filters</button>
-                </div>
-              </div>
+            <p id="resultCount" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+            <p id="selectionStatus" class="visually-hidden" role="status"></p>
+            <div id="categoryColumns" class="category-columns"></div>
+            <div id="emptyState" class="empty-state" hidden>
+              <p id="emptyMessage" class="empty-title" data-i18n="empty.title">No apps match your search.</p>
+              <p class="empty-copy" data-i18n="empty.copy">Try a different name, publisher, package ID, description, or category.</p>
+              <button id="clearSearch" class="button button-secondary" type="button" data-i18n="empty.clear">Clear filters</button>
             </div>
           </div>
         </div>
@@ -163,55 +158,14 @@
 
       <section class="install-section" id="install" aria-labelledby="installHeading">
         <div class="container install-inner">
-          <h2 id="installHeading" class="section-heading">
-            <span data-i18n="install.heading">Your install commands</span>
-          </h2>
-          <p id="installSummary" class="install-summary">No apps selected yet.</p>
-
-          <aside class="safety-note" aria-labelledby="safetyHeading">
-            <div class="safety-copy">
-              <h3 id="safetyHeading" data-i18n="safety.heading">Is OpenWin safe?</h3>
-              <p data-i18n="safety.copy">
-                OpenWin is just a static site. There's no .exe, no installer, and no server. It
-                only writes the text you paste into Windows Terminal, so it can't install anything
-                on its own.
-              </p>
-            </div>
-            <a class="button button-quiet safety-link" href="./security.html#is-openwin-safe">
-              <span data-i18n="safety.link">How to verify</span>
-              <svg class="ui-icon" aria-hidden="true"><use href="./icons/ui.svg#arrow-right" /></svg>
-            </a>
-          </aside>
-
+          <div class="install-heading">
+            <h2 id="installHeading" class="section-heading">
+              <span aria-hidden="true">2. </span><span data-i18n="install.heading">Install commands</span>
+            </h2>
+            <p id="installSummary" class="install-summary">No apps selected yet.</p>
+            <a id="safetyHeading" class="safety-link" href="./security.html#is-openwin-safe" data-i18n="panel.trustLink">Is this safe?</a>
+          </div>
           <div id="installEmpty" class="install-empty">
-            <ol class="install-steps">
-              <li>
-                <span class="install-step-index" aria-hidden="true">1</span>
-                <div>
-                  <h3 data-i18n="install.step1.title">Pick your apps</h3>
-                  <p data-i18n="install.step1.copy">Tick what you need from the catalog.</p>
-                </div>
-              </li>
-              <li>
-                <span class="install-step-index" aria-hidden="true">2</span>
-                <div>
-                  <h3 data-i18n="install.step2.title">Copy commands</h3>
-                  <p data-i18n="install.step2.copy">
-                    OpenWin writes one winget command per app. If you'd rather approve admin rights
-                    once, switch to Installer script.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span class="install-step-index" aria-hidden="true">3</span>
-                <div>
-                  <h3 data-i18n="install.step3.title">Paste in Terminal</h3>
-                  <p data-i18n="install.step3.copy">
-                    Paste them into Windows Terminal. Windows handles any permission prompts.
-                  </p>
-                </div>
-              </li>
-            </ol>
             <a class="button button-secondary install-empty-action" href="#picker" data-i18n="install.empty.cta"
               >Choose apps</a
             >
@@ -237,22 +191,15 @@
               </div>
               <p id="actionStatus" class="action-status" role="status"></p>
             </div>
-            <p id="modeHint" class="mode-hint"></p>
+            <p id="modeHint" class="mode-hint" data-i18n="mode.scriptHint" hidden>PowerShell will request administrator access.</p>
             <pre id="commandPreview" tabindex="0" aria-label="Generated install text" data-i18n-aria-label="preview.aria"></pre>
-            <div class="command-trust">
-              <p data-i18n="panel.trust">Only runs winget. Nothing is downloaded from OpenWin.</p>
-              <a href="./security.html#is-openwin-safe" data-i18n="panel.trustLink">Is this safe?</a>
-            </div>
           </div>
-
-          <p id="installNote" class="install-note" hidden></p>
-
         </div>
       </section>
     </main>
 
     <div id="stickyBar" class="sticky-bar" hidden>
-      <div class="container sticky-inner">
+      <div class="sticky-inner">
         <div class="sticky-selection">
           <p class="sticky-summary"><span id="stickyCount">0 apps</span> <span data-i18n="sticky.selected">selected</span></p>
           <p id="stickyStatus" class="sticky-status" role="status"></p>
@@ -378,12 +325,9 @@
         <section class="footer-catalog" aria-labelledby="footerCatalogHeading">
           <h2 id="footerCatalogHeading" data-i18n="footer.catalogHeading">The catalog</h2>
           <p id="translationNote" data-i18n="language.note">All interface translations except English and German were made with AI.</p>
-          <p id="catalogFootnote">Browse curated Windows apps by category and generate readable WinGet installation commands.</p>
-          <p class="footer-links"><a href="./catalog.html" data-i18n="footer.browseCatalog">Browse the full app catalog</a></p>
+          <p id="catalogFootnote"></p>
           <p class="footer-links">
-            <a href="https://github.com/fsamod/openwin" data-i18n="footer.viewSource" target="_blank" rel="noopener noreferrer"
-              >View source</a
-            >
+            <a href="./catalog.html" data-i18n="footer.browseCatalog">Browse the full app catalog</a>
             <span aria-hidden="true">/</span>
             <a
               href="https://github.com/fsamod/openwin/issues"
@@ -392,8 +336,6 @@
               rel="noopener noreferrer"
               >Report a problem</a
             >
-            <span aria-hidden="true">/</span>
-            <a href="./why.html" data-i18n="footer.why">Why OpenWin</a>
           </p>
         </section>
       </div>

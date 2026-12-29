@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const infoPages = ['why.html', 'privacy.html', 'security.html', 'contact.html'];
@@ -254,6 +255,25 @@ test('every page initializes the theme before the stylesheet', () => {
     assert.ok(styleIndex > 0, `${page} loads the stylesheet`);
     assert.ok(scriptIndex < styleIndex, `${page} initializes the theme before the stylesheet`);
   }
+});
+
+test('the initial theme follows the system unless the user chose an override', () => {
+  const script = readPage('public/theme-init.js');
+
+  function initialTheme(dark, stored) {
+    const document = { documentElement: { dataset: {} }, querySelector: () => null };
+    const window = {
+      localStorage: { getItem: () => stored },
+      matchMedia: (query) => ({ matches: query === '(prefers-color-scheme: dark)' && dark })
+    };
+    runInNewContext(script, { document, window });
+    return document.documentElement.dataset.theme;
+  }
+
+  assert.equal(initialTheme(false, null), 'light');
+  assert.equal(initialTheme(true, null), 'dark');
+  assert.equal(initialTheme(true, 'light'), 'light');
+  assert.equal(initialTheme(false, 'dark'), 'dark');
 });
 
 test('the 404 page is not indexable and links back to the picker', () => {

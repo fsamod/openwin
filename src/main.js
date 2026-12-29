@@ -14,21 +14,13 @@ import { getTheme } from './theme.js';
 
 const ICON_BASE = import.meta.env.BASE_URL || './';
 const STORAGE_KEY = 'openwin-selection-v1';
-const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
-const categoryIcons = {
-  browsers: 'globe',
-  communications: 'messages-square',
-  development: 'code-xml',
-  documents: 'file-text',
-  games: 'gamepad-2',
-  microsoft: 'panels-top-left',
-  multimedia: 'clapperboard',
-  pro: 'pen-tool',
-  selfhosted: 'server',
-  system: 'cpu',
-  utilities: 'wrench'
-};
-const presetIcons = { fresh: 'monitor', developer: 'terminal', gaming: 'gamepad-2', student: 'graduation-cap' };
+const checklistOrder = [
+  'browsers', 'documents', 'games',
+  'communications', 'utilities',
+  'multimedia', 'pro',
+  'microsoft', 'system',
+  'development', 'selfhosted'
+];
 
 const categories = Array.isArray(appData.categories)
   ? appData.categories.filter(
@@ -53,16 +45,11 @@ const apps = rawApps.filter((app) => {
 });
 
 const byId = new Map(apps.map((app) => [app.id, app]));
+
 function categoryLabel(id) {
   return t(`category.${id}`);
 }
 
-const categoryCounts = new Map(
-  categories.map((category) => [
-    category.id,
-    apps.filter((app) => app.category === category.id).length
-  ])
-);
 const rawPresets = Array.isArray(presetData) ? presetData : [];
 const presets = rawPresets
   .filter((preset) => preset && typeof preset.id === 'string' && Array.isArray(preset.apps))
@@ -82,9 +69,10 @@ function byIdElement(id) {
 
 const elements = {
   themeToggle: byIdElement('themeToggle'),
+  languageCode: byIdElement('languageCode'),
+  catalog: byIdElement('catalog'),
   searchInput: byIdElement('searchInput'),
   categorySelect: byIdElement('categorySelect'),
-  categoryRail: byIdElement('categoryRail'),
   resultCount: byIdElement('resultCount'),
   presetBar: byIdElement('presetBar'),
   selectAllBtn: byIdElement('selectAllBtn'),
@@ -97,7 +85,6 @@ const elements = {
   installSection: byIdElement('install'),
   installSummary: byIdElement('installSummary'),
   installEmpty: byIdElement('installEmpty'),
-  installNote: byIdElement('installNote'),
   copyBtn: byIdElement('copyBtn'),
   shareBtn: byIdElement('shareBtn'),
   actionStatus: byIdElement('actionStatus'),
@@ -160,16 +147,6 @@ function uiIconUrl(name) {
   return `${ICON_BASE}icons/ui.svg#${name}`;
 }
 
-function createUiIcon(name) {
-  const icon = document.createElementNS(SVG_NAMESPACE, 'svg');
-  icon.classList.add('ui-icon');
-  icon.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(SVG_NAMESPACE, 'use');
-  use.setAttribute('href', uiIconUrl(name));
-  icon.append(use);
-  return icon;
-}
-
 function createIcon(app, className) {
   const wrap = document.createElement('span');
   wrap.className = className;
@@ -209,30 +186,23 @@ function createAppRow(app, index, text) {
 
   const label = document.createElement('label');
   label.className = 'app-select';
-  label.append(checkbox);
+  label.title = text.summary;
 
   const name = document.createElement('span');
   name.className = 'app-name';
   name.textContent = app.name;
 
   const summary = document.createElement('span');
-  summary.className = 'app-summary';
+  summary.className = 'app-summary visually-hidden';
   summary.id = `app-summary-${index}`;
   summary.textContent = text.summary;
-
-  const title = document.createElement('span');
-  title.className = 'app-title';
-  title.append(name);
-
-  const identity = document.createElement('span');
-  identity.className = 'app-identity';
-  identity.append(title, summary);
+  checkbox.setAttribute('aria-describedby', summary.id);
 
   if (app.preview && !/\bbeta\b/i.test(app.name)) {
     const badge = document.createElement('span');
     badge.className = 'app-badge';
     badge.textContent = t('dialog.preview');
-    title.append(badge);
+    name.append(badge);
   }
 
   const info = document.createElement('button');
@@ -246,8 +216,8 @@ function createAppRow(app, index, text) {
   info.title = detailsLabel;
 
   info.setAttribute('aria-describedby', summary.id);
-  info.append(createIcon(app, 'icon-wrap'), identity, createUiIcon('chevron-right'));
-
+  info.textContent = 'i';
+  label.append(checkbox, createIcon(app, 'icon-wrap'), name, summary);
   row.append(label, info);
   checkboxById.set(app.id, checkbox);
   return row;
@@ -256,22 +226,20 @@ function createAppRow(app, index, text) {
 function renderCatalog() {
   const fragment = document.createDocumentFragment();
 
-  for (const category of categories) {
+  const order = (category) => {
+    const index = checklistOrder.indexOf(category.id);
+    return index === -1 ? checklistOrder.length : index;
+  };
+  const ordered = [...categories].sort((a, b) => order(a) - order(b));
+  for (const category of ordered) {
     const categoryApps = apps.filter((app) => app.category === category.id);
     const section = document.createElement('section');
     section.className = 'category';
     section.id = `category-${category.id}`;
 
-    const heading = document.createElement('h2');
-    const label = document.createElement('span');
-    label.dataset.i18n = `category.${category.id}`;
-    label.textContent = categoryLabel(category.id);
-    heading.append(createUiIcon(categoryIcons[category.id] ?? 'layout-grid'), label);
-
-    const count = document.createElement('span');
-    count.className = 'cat-count';
-    count.textContent = String(categoryApps.length);
-    heading.append(' ', count);
+    const heading = document.createElement('h3');
+    heading.dataset.i18n = `category.${category.id}`;
+    heading.textContent = categoryLabel(category.id);
 
     const list = document.createElement('ul');
     list.className = 'app-list';
@@ -291,12 +259,19 @@ function renderCatalog() {
     });
 
     section.append(heading, list);
-    categoryStates.push({ id: category.id, section, count, total: records.length, records });
+    categoryStates.push({ id: category.id, section, records });
     fragment.append(section);
   }
 
   elements.categoryColumns.replaceChildren(fragment);
 }
+
+const presetIcons = {
+  fresh: 'monitor',
+  developer: 'code-xml',
+  gaming: 'gamepad-2',
+  student: 'graduation-cap'
+};
 
 function renderPresets() {
   for (const preset of presets) {
@@ -304,60 +279,17 @@ function renderPresets() {
     button.type = 'button';
     button.className = 'preset-button';
     button.dataset.preset = preset.id;
-    const label = document.createElement('span');
-    label.textContent = t(`preset.${preset.id}`);
-    button.append(createUiIcon(presetIcons[preset.id] ?? 'layout-grid'), label);
+    button.title = preset.apps.map((id) => byId.get(id).name).join(', ');
+    const label = t(`preset.${preset.id}`);
+    const count = countLabel(preset.apps.length);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.classList.add('ui-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const icon = document.createElementNS(svg.namespaceURI, 'use');
+    svg.append(icon);
+    button.append(svg, label);
+    button.setAttribute('aria-label', t('preset.add', { preset: label, count }));
     elements.presetBar.append(button);
-  }
-}
-
-function createCategoryChip(categoryId, label, count, activeId) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'category-chip';
-  button.dataset.category = categoryId;
-  button.classList.toggle('is-active', categoryId === activeId);
-  button.setAttribute('aria-pressed', String(categoryId === activeId));
-
-  const text = document.createElement('span');
-  text.className = 'chip-label';
-  text.textContent = label;
-
-  const total = document.createElement('span');
-  total.className = 'chip-count';
-  total.textContent = String(count);
-
-  button.append(createUiIcon(categoryIcons[categoryId] ?? 'layout-grid'), text, total);
-  return button;
-}
-
-function renderCategoryRail() {
-  const activeId = elements.categorySelect.value;
-  const fragment = document.createDocumentFragment();
-
-  fragment.append(createCategoryChip('', t('filter.all'), apps.length, activeId));
-
-  for (const category of categories) {
-    fragment.append(
-      createCategoryChip(
-        category.id,
-        categoryLabel(category.id),
-        categoryCounts.get(category.id) || 0,
-        activeId
-      )
-    );
-  }
-
-  elements.categoryRail.replaceChildren(fragment);
-}
-
-function syncCategoryChips() {
-  const activeId = elements.categorySelect.value;
-
-  for (const chip of elements.categoryRail.querySelectorAll('.category-chip')) {
-    const isActive = chip.dataset.category === activeId;
-    chip.classList.toggle('is-active', isActive);
-    chip.setAttribute('aria-pressed', String(isActive));
   }
 }
 
@@ -375,15 +307,11 @@ function clearSelectionStatus() {
 }
 
 function updateSelectionTools() {
-  const categoryId = elements.categorySelect.value;
-  const categoryName = categoryId ? categoryLabel(categoryId) : '';
-  const hasSearch = tokenize(elements.searchInput.value).length > 0;
-
-  elements.selectAllBtn.disabled = visibleRecords().length === 0;
+  const count = visibleRecords().length;
+  elements.selectAllBtn.disabled = count === 0;
   elements.clearSelectionBtn.disabled = selected.size === 0;
-  elements.selectAllBtn.textContent = categoryName && !hasSearch
-    ? t('selection.selectCategory', { category: categoryName })
-    : t('selection.selectAll');
+  elements.selectAllBtn.textContent = t('selection.selectAll', { count });
+  elements.clearSelectionBtn.title = t('selection.clear');
 }
 
 function selectedApps() {
@@ -534,13 +462,20 @@ function updateSelectionUI() {
     }
   }
 
+  for (const button of elements.presetBar.children) {
+    const preset = presets.find((item) => item.id === button.dataset.preset);
+    const complete = preset.apps.every((id) => selected.has(id));
+    button.classList.toggle('is-complete', complete);
+    const icon = complete ? 'check' : presetIcons[preset.id] ?? 'package';
+    button.querySelector('use').setAttribute('href', uiIconUrl(icon));
+  }
+
   elements.installSummary.textContent =
     count === 0 ? t('summary.none') : t('summary.ready', { count: label });
   elements.copyBtn.disabled = count === 0;
   elements.shareBtn.disabled = count === 0;
   elements.commandPanel.hidden = count === 0;
   elements.installEmpty.hidden = count > 0;
-  elements.installNote.hidden = count === 0;
   elements.stickyCount.textContent = label;
   syncInstallModeUI();
 
@@ -569,8 +504,7 @@ function syncInstallModeUI() {
   elements.modeScriptBtn.classList.toggle('is-active', isScript);
   elements.copyCommandsLabel.hidden = isScript;
   elements.copyScriptLabel.hidden = !isScript;
-  elements.modeHint.textContent = t(isScript ? 'mode.scriptHint' : 'mode.commandsHint');
-  elements.installNote.textContent = t(isScript ? 'install.note.script' : 'install.note.commands');
+  elements.modeHint.hidden = !isScript;
 }
 
 function setInstallMode(mode) {
@@ -643,7 +577,6 @@ function applyFilter() {
         record.row.hidden = true;
       }
       state.section.hidden = true;
-      state.count.textContent = String(state.total);
       continue;
     }
 
@@ -660,12 +593,11 @@ function applyFilter() {
     }
 
     state.section.hidden = categoryMatches === 0;
-    state.count.textContent = hasQuery
-      ? `${categoryMatches}/${state.total}`
-      : String(state.total);
     matches += categoryMatches;
   }
 
+  const singleGroup = categoryStates.filter((state) => !state.section.hidden).length === 1;
+  elements.categoryColumns.classList.toggle('single-group', singleGroup);
   elements.emptyState.hidden = matches !== 0;
 
   if (hasQuery) {
@@ -683,7 +615,6 @@ function applyFilter() {
       ? t('result.matched', { matched: matches, total: apps.length })
       : countLabel(apps.length);
 
-  syncCategoryChips();
   updateSelectionTools();
 }
 
@@ -803,12 +734,12 @@ function initializeLanguage() {
 
   onLanguageChange(() => {
     syncThemeLabel();
-    elements.searchInput.placeholder = t('search.placeholder');
-    elements.resultCount.textContent = countLabel(apps.length);
+    localizeSearch();
 
     for (const record of rowRecords) {
       const text = appText(record.app, getLanguage());
       record.row.querySelector('.app-summary').textContent = text.summary;
+      record.row.querySelector('.app-select').title = text.summary;
       record.searchText = buildSearchText(record.app, record.categoryName, text);
       const info = record.row.querySelector('.info-btn');
       if (info) {
@@ -823,11 +754,8 @@ function initializeLanguage() {
       }
     }
 
-    for (const button of elements.presetBar.querySelectorAll('.preset-button')) {
-      button.querySelector('span').textContent = t(`preset.${button.dataset.preset}`);
-    }
-
-    renderCategoryRail();
+    elements.presetBar.replaceChildren();
+    renderPresets();
 
     if (activeDialogId) {
       const app = byId.get(activeDialogId);
@@ -913,19 +841,19 @@ function catalogVerifiedLabel() {
 }
 
 function initializeFooter() {
-  const meta = appData.meta || {};
-
   elements.catalogFootnote.textContent = t('footnote.text', {
     apps: apps.length,
-    categories: categories.length,
-    version: meta.wingetVersion || t('footnote.unknown'),
     date: catalogVerifiedLabel()
   });
 }
 
+function localizeSearch() {
+  elements.searchInput.placeholder = t('search.placeholder', { count: apps.length });
+  elements.languageCode.textContent = getLanguage().toUpperCase();
+}
+
 function initializeSearch() {
-  elements.searchInput.placeholder = t('search.placeholder');
-  elements.resultCount.textContent = countLabel(apps.length);
+  localizeSearch();
 
   for (const category of categories) {
     const option = document.createElement('option');
@@ -935,22 +863,15 @@ function initializeSearch() {
     elements.categorySelect.append(option);
   }
 
-  renderCategoryRail();
-
-  elements.searchInput.addEventListener('input', applyFilter);
-  elements.categorySelect.addEventListener('change', applyFilter);
-
-  elements.categoryRail.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-    const chip = target ? target.closest('.category-chip') : null;
-
-    if (!chip) {
-      return;
-    }
-
-    elements.categorySelect.value = chip.dataset.category || '';
+  function filterFromHeader() {
     applyFilter();
-  });
+    const headerBottom = elements.searchInput.closest('header').getBoundingClientRect().bottom;
+    if (elements.catalog.getBoundingClientRect().top < headerBottom) {
+      elements.catalog.scrollIntoView({ behavior: 'instant' });
+    }
+  }
+  elements.searchInput.addEventListener('input', filterFromHeader);
+  elements.categorySelect.addEventListener('change', filterFromHeader);
 
   elements.clearSearch.addEventListener('click', () => {
     elements.searchInput.value = '';
@@ -983,7 +904,7 @@ function initializeSearch() {
     if (event.key === 'Escape' && document.activeElement === elements.searchInput) {
       if (elements.searchInput.value !== '') {
         elements.searchInput.value = '';
-        applyFilter();
+        filterFromHeader();
       } else {
         elements.searchInput.blur();
       }
